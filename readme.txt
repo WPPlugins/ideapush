@@ -1,0 +1,110 @@
+=== IdeaPush ===
+Contributors: northernbeacheswebsites
+Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=VGVE97KF74FVN
+Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
+Requires at least: 4.0
+Tested up to: 4.9.4
+Stable tag: 1.2
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+IdeaPush is a feature request management system for WordPress 
+
+
+== Description ==
+
+With IdeaPush you can add an awesome feature/idea request system to WordPress. Use IdeaPush to generate new ideas or get feedback from actual users and customers or use it as a support triage system or use it for something else!
+
+Check out the demo page here and submit an idea for the plugin: https://northernbeacheswebsites.com.au/ideapush-feature-requests/
+
+= Rich and extensive notifications =
+Easily activate automatic notifications for the administrator, idea authors or voters for a range of actions. Use our simple but powerful shortcode generator to make your email subject and content dynamic, relevant and personalised.
+
+= Intelligent voting =
+Enable users or guests to vote on ideas with an up vote only or an up and down vote so poor ideas can be buried and good ideas can rise. Place a daily maximum voting limit on voting to prevent misuse. Set a vote threshold for your board so ideas automatically change status when the vote goal is reached.
+
+= Fast idea creation =
+With an accessible form users or guests can create new ideas and assign ideas tags and an attachment. Like votes, new ideas can have a daily limit so things don't get out of control. Eliminate bot ideas with Google reCaptcha support. When new ideas are submitted, ideas can either be automatically published or get assigned a pending status for administrator approval. Upgrade to pro to show suggested ideas to users whilst they write a new idea to prevent duplication. 
+
+= Easy to use and fast setup =
+The admin interface is well organised and provides extensive options for customising the plugin. Create a new board in seconds and add the board shortcode provided to any post or page. 
+
+= Statuses to keep things organised =
+Statuses keep your ideas organised and logical within a typical development workflow. Ideas when created are set to open and are set to reviewed when the vote goal has been reached and can then be changed to approved or declined and then to in progress and completed. Ideas can be edited in the backend like any other WordPress post. Optionally, tags can be used as a secondary categorisation method to better manage ideas.
+
+= Beautiful, dynamic and intuitive user interface =
+Great attention to detail has been made to bring the frontend design to a professional level. IdeaPush is a dynamic Ajax powered interface so ideas move up and down as a vote gets cast. When ideas are sorted to show ideas by the most popular, recent, trending or just your own ideas, new ideas are fetched. Ideas can also be filtered by status or tags to create specific lookups of ideas. 
+
+Or better yet, use our super powerful live search filter to search idea titles, content, authors and tags with search phrase highlighting.
+
+Each idea has its own page and for administrators quick action buttons can bring idea triage to the frontend.
+
+= Other things =
+* The plugin tightly integrates with existing WordPress functions
+* Translate certain ideas in the plugin settings and translate the rest using Poedit
+* Enable or disable comments for ideas
+
+= Upgrade to pro =
+Upgrade to pro to unlock multiple boards and our powerful idea suggestion system to minimise duplicate ideas. The pro version also shows related ideas at the bottom of the single idea page.
+
+Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
+
+
+== Installation ==
+
+There are a few options for installing and setting up this plugin.
+
+= Upload Manually =
+
+1. Download and unzip the plugin
+2. Upload the 'idea-push' folder into the '/wp-content/plugins/' directory
+3. Go to the Plugins admin page and activate the plugin
+
+= Install via the Admin Area =
+
+1. In the admin area go to Plugins > Add New and search for "IdeaPush"
+2. Click install and then click activate
+
+
+== Frequently Asked Questions ==
+
+= Please check out the Support tab in the plugin settings =
+
+
+
+== Screenshots ==
+
+1. The main board display showing the the ideas on the left and the idea creation form on the right
+2. The single idea display with quick edit functions for administrators only
+3. Live searching/filtering
+4. Create a board in seconds
+5. Extensive notification options
+6. Rename statuses
+7. Change the primary color of links and icons
+8. Translate the form fields
+
+
+
+== Changelog ==
+
+= 1.2 =
+* Added close button on search to clear input
+* Re-organised code
+
+= 1.1 =
+* Improved security by sanitizing and validating inputs
+
+= 1.0 =
+* Initial launch of the plugin
+
+== Upgrade Notice ==
+
+= 1.2 =
+* Added close button on search to clear input
+* Re-organised code
+
+= 1.1 =
+* Improved security by sanitizing and validating inputs
+
+= 1.0 =
+* Initial launch of the plugin

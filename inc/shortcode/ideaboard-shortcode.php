@@ -1,0 +1,244 @@
+<?php
+// shortcode
+function idea_push_board_shortcode($atts) {
+    
+    //get options
+    $options = get_option('idea_push_settings');
+    
+    //get query strings
+    if(isset($_GET['showing'])){
+        $defaultShowing = sanitize_text_field($_GET['showing']);
+    } else {
+        $defaultShowing = 'Popular';    
+    }
+    
+    if(isset($_GET['status'])){
+        $defaultStatus = sanitize_text_field($_GET['status']);
+    } else {
+        $defaultStatus = $options['idea_push_change_open_status'];    
+    }
+    
+    if(isset($_GET['tag'])){
+        $defaultTag = sanitize_text_field($_GET['tag']);
+    } else {
+        $defaultTag = 'all';    
+    }
+
+
+    //set a default attribute for board
+    $a = shortcode_atts(array('board' => ''),$atts);
+    
+    //only do something if the board property is populated
+    if(strlen($a['board'])>0){
+        
+        
+        $individualBoardSetting = idea_push_get_board_settings($a['board']);
+        
+        //check if is array, that is, whether a setting was found
+        if(is_array($individualBoardSetting)){
+            
+            
+            //lets create standard variables for the settings
+            $boardId = $individualBoardSetting[0];
+            $boardName = $individualBoardSetting[1];
+            $voteThreshold = $individualBoardSetting[2];
+            $holdIdeas = $individualBoardSetting[3];
+            $showComments = $individualBoardSetting[4];
+            $showTags = $individualBoardSetting[5];
+            $showAttachments = $individualBoardSetting[6];
+            $showBoardTitle = $individualBoardSetting[7];
+            $showVoteTarget = $individualBoardSetting[8];
+            $guestAccess = $individualBoardSetting[9];
+            $downVoting = $individualBoardSetting[10];
+            
+            //lets call this function once and use throughout
+            $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
+            
+            //lets create our holding variable
+            $html = '';
+            
+            
+            $primaryColor = esc_html($options['idea_push_primary_link_colour']);
+            
+            //lets output some css
+            $html .= '<style>
+            
+            .ideapush-container i {color: '.$primaryColor.';}
+            
+            .ideapush-container a {color: '.$primaryColor.';}
+            
+            .submit-new-idea,.submit-new-idea:hover,.submit-new-idea:focus  {background: '.$primaryColor.';}
+            
+            .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover {color: '.$primaryColor.'; border-color: '.$primaryColor.';}
+            
+            .idea-push .ui-button,.idea-push .ui-button:hover,.idea-push .ui-button:focus  {background: '.$primaryColor.'; border-color: '.$primaryColor.';}
+            
+            .idea-push .close-button {color: '.$primaryColor.';, border-color: '.$primaryColor.';}
+            
+            
+            </style>';
+            
+            
+   
+            $html .= '<div class="ideapush-container" data="'.esc_attr($boardId).'">';
+                
+                //header
+                $html .= '<div class="ideapush-container-header">';
+                    
+                    //board title
+                    //only show board title if it is nominated in the settings
+                    if($showBoardTitle == 'Yes'){
+                        $html .= '<h2 class="ideapush-board-title">'.esc_html($boardName).'</h2>';    
+                    }
+            
+                    //board target
+                    //only show board title if it is nominated in the settings
+                    if($showVoteTarget == 'Yes'){
+                        $html .= '<div class="ideapush-vote-target">'.__( 'Get your idea to', 'ideapush' ).' '.esc_html($voteThreshold).' '.__( 'to be reviewed', 'ideapush' ).'</div>';    
+                    }
+            
+                    
+            
+            
+                $html .= '</div>';
+            
+                
+                if($guestAccess == "Yes" || $currentUserId !== false){
+                    $additionalContainerClass = '';   
+                } else {
+                    $additionalContainerClass = ' ideapush-container-ideas-full-width';       
+                }
+            
+                //ideas
+                $html .= '<div class="ideapush-container-ideas'.esc_attr($additionalContainerClass).'">';
+                
+                    $html .= '<div class="ideapush-container-idea-header">'; //put border below me
+                        
+                        //fetch header
+                        $html .= idea_push_header_render_output($a['board'],'');
+                    
+                    $html .= '</div>'; //end header
+            
+            
+                    //dynamic data
+                    $html .= '<ul class="dynamic-idea-listing" data="'.esc_attr($boardId).'">';
+            
+                        //here is where we call the standard function which gets the post according to the criteria set in the header
+                        if($defaultShowing == "Popular" || $defaultShowing == "Recent" || $defaultShowing == "Trending"){
+                        
+                            $defaultShowing = strtolower($defaultShowing);
+                            
+                        } else {
+                            //get current user
+                            $defaultShowing = $currentUserId;
+                        }
+                        
+            
+
+                        if(isset($_GET['status'])){
+                            $defaultStatus = sanitize_text_field($_GET['status']);
+                        } else {
+                            $defaultStatus = $options['idea_push_change_open_status'];    
+                        }
+
+            
+            
+                        if($defaultStatus == $options['idea_push_change_open_status']){
+                            $defaultStatus = 'open';     
+                        } else {
+                            
+                            global $idea_push_the_value_of_the_status;    
+                            
+                           $defaultStatus = $idea_push_the_value_of_the_status;
+     
+                        }    
+                        
+                        if($defaultTag == 'all' || $defaultTag == 'All'){
+                            $defaultTag = 'all';     
+                        } else {
+                            $defaultTag = $tagMatch;    
+                            
+                        }
+
+                        $html .= idea_push_list_items($boardId,$defaultShowing,$defaultStatus,$defaultTag);
+                        
+                    $html .= '</ul>';
+                    
+                    //load more
+//                    $html .= '<a href="#" id="loadMore">Load More</a>';
+                    
+                    
+                    
+                $html .= '</div>';
+            
+                
+            
+                //don't show the whole form section if guest voting new ideas isn't enabled
+                if($guestAccess == "Yes" || $currentUserId !== false){
+                
+                    //form
+                    $html .= '<div class="ideapush-container-form">';
+                    
+                    $html .= idea_push_form_render_output($a['board']);    
+                        
+                    $html .= '</div>'; //end container
+                } //end condition if guest 
+            
+            $html .= '</div>'; //end whole idea page section
+            
+            
+            
+            //output dialogs
+            //published dialog
+            $html .= '<div style="display: none;" id="dialog-idea-published" data="'.__( 'Idea submitted successfully, now showing your ideas', 'ideapush' ).'"></div>';
+            
+            //reviewed dialog
+            $html .= '<div style="display: none;" id="dialog-idea-reviewed" data="'.__( 'Your idea has been submitted and will be reviewed soon', 'ideapush' ).'"></div>';
+            
+            
+            
+            //recaptcha fail dialog
+            $html .= '<div style="display: none;" id="dialog-recaptcha-fail" data="'.__( 'Please make sure the reCAPTCHA is validated and all fields are completed', 'ideapush' ).'"></div>';
+            
+            //file fail dialog
+            $html .= '<div style="display: none;" id="dialog-file-fail" data="'.__( 'Please make sure all fields are completed', 'ideapush' ).'"></div>';
+            
+            //attachment fail dialog
+            $html .= '<div style="display: none;" id="dialog-attachment-fail" data="'.__( 'Please make sure all fields are completed', 'ideapush' ).'"></div>';
+            
+            //login to vote title
+            $html .= '<div style="display: none;" id="dialog-login-to-vote" data="'.__( 'Please enter your name and email to vote', 'ideapush' ).'"></div>';
+            
+            //login to vote required fields
+            $html .= '<div style="display: none;" id="dialog-login-to-vote-required" data="'.__( 'Please ensure all fields are completed and a valid email is entered.', 'ideapush' ).'"></div>';
+            
+            //vote limit dialog
+            $html .= '<div style="display: none;" id="dialog-no-vote" data="'.__( 'You have reached your daily vote limit or voting has been disabled on this board.', 'ideapush' ).'"></div>';
+            
+            //idea limit dialog
+            $html .= '<div style="display: none;" id="dialog-no-idea" data="'.__( 'You have reached your daily idea creation limit or idea creation has been disabled on this board.', 'ideapush' ).'"></div>';
+            
+            
+            
+            return $html;
+            
+            
+            
+        } else {
+            return 'The board number does not exist. Please create a board by going to <a target="_blank" href="'.esc_url(get_admin_url(null,'/edit.php?post_type=idea&page=idea_push_settings')).'">IdeaPush > Settings > Boards</a>.';  
+        }
+
+        
+    } else {
+        //there's no board parameter
+        return 'Please ensure your shortcode parameter has a board number like: <code>[ideapush board="1"]</code>';    
+    }
+    
+    
+ 
+}
+add_shortcode('ideapush', 'idea_push_board_shortcode');
+
+
+
+?>

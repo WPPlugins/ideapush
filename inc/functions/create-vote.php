@@ -1,0 +1,456 @@
+<?php
+
+
+
+
+
+function idea_push_submit_vote(){
+    
+    //voter id
+    $userId = idea_push_sanitization_validation($_POST['userId'],'id');
+    
+    //whether the person clicked on an up or down vote
+    $voteIntent = sanitize_text_field($_POST['voteIntent']);
+    
+    //the idea id
+    $ideaId = idea_push_sanitization_validation($_POST['ideaId'],'id');
+    
+    if($userId == false || $ideaId == false){
+        wp_die();    
+    }
+    
+    
+    
+    //author details
+    $postAuthorId = get_post_field( 'post_author', $ideaId );
+    $postAuthor = get_user_by('id',$postAuthorId);
+    $postAuthorEmail = $postAuthor->user_email;
+    
+    //we need to get the board number so we can see what the voting threshold is
+    $boardId = idea_push_get_board_id_from_post_id($ideaId);
+    
+    //get the options
+    $options = get_option('idea_push_settings');
+
+    $individualBoardSetting = idea_push_get_board_settings($boardId);
+    $voteThreshold = $individualBoardSetting[2];
+    
+    
+    
+    
+    //checks to see if voting is permitted
+    if(idea_push_action_permission($boardId,$userId,'vote')){
+        
+        
+ 
+        //get up and down voters
+        $upVoters = get_post_meta($ideaId,'up-voters',true);
+        $downVoters = get_post_meta($ideaId,'down-voters',true);
+
+
+        //if no array is found lets create an array so the functions can still work ok
+        //we also need to create meta so the other functions can work
+        //otherwise lets explode the comma string into an array
+        if(strlen($upVoters)<1){
+            $upVotersArray = array();
+            update_post_meta($ideaId,'up-voters','');  
+        } else {
+            $upVotersArray = explode(',',$upVoters);    
+        }
+
+        if(strlen($downVoters)<1){
+            $downVotersArray = array();
+            update_post_meta($ideaId,'down-voters','');
+        } else {
+            $downVotersArray = explode(',',$downVoters);   
+        }
+
+
+
+        //start output of return value
+        $returnVariable = '';
+
+
+        //what are the scenarios
+
+        //1. person is voting for something they have already voted for
+        // in which case change the vote by +-1 and remove them from the +-voters
+        //return +-1
+
+
+
+
+        if($voteIntent == 'up'){
+
+
+
+            if(idea_push_check_voter_history($upVotersArray,$userId) == true){
+                //we now need to remove the person from the array    
+                idea_push_add_or_remove_from_array($userId,$ideaId,'remove','up-voters');
+                //we now need to change the vote
+                idea_push_increase_or_decrease_votes(-1,$ideaId);
+
+                $returnVariable .= '-1|1|';
+
+            }
+        } else {
+            //they have downvoted
+            if(idea_push_check_voter_history($downVotersArray,$userId) == true){
+                //we now need to remove the person from the array 
+                idea_push_add_or_remove_from_array($userId,$ideaId,'remove','down-voters');
+                //we now need to change the vote
+                idea_push_increase_or_decrease_votes(1,$ideaId);
+
+                $returnVariable .= '1|2|';
+            }   
+        }
+
+
+
+        //2. person is voting for something they haven't voted for before and they haven't voted for the opposite thing before
+        // in which case change the vote by +-1 and add them to either the +-voters
+        //return +-1
+
+
+
+        if($voteIntent == 'up'){
+
+            if(idea_push_check_voter_history($upVotersArray,$userId) == false && idea_push_check_voter_history($downVotersArray,$userId) == false) {
+                //add them to the array
+                idea_push_add_or_remove_from_array($userId,$ideaId,'add','up-voters');
+                //change the score
+                idea_push_increase_or_decrease_votes(1,$ideaId);
+
+                $returnVariable .= '1|3|';
+            }
+
+
+        } else {
+            //they downvoted
+            if(idea_push_check_voter_history($upVotersArray,$userId) == false && idea_push_check_voter_history($downVotersArray,$userId) == false) {
+                //add them to the array
+                idea_push_add_or_remove_from_array($userId,$ideaId,'add','down-voters');
+                //change the score
+                idea_push_increase_or_decrease_votes(-1,$ideaId);
+
+                $returnVariable .= '-1|4|';
+            }
+        }
+
+
+
+
+        //3. person is voting for something they haven't voted for before and they have voted for the opposite category
+        // in which case change the vote by +-2 and remove them from the current +-voters and add them to the new +-voters
+        //return +-2
+        if($voteIntent == 'up'){
+
+            if(idea_push_check_voter_history($upVotersArray,$userId) == false && idea_push_check_voter_history($downVotersArray,$userId) == true) {
+                //add them to the array
+                idea_push_add_or_remove_from_array($userId,$ideaId,'add','up-voters');
+                idea_push_add_or_remove_from_array($userId,$ideaId,'remove','down-voters');
+                //change the score
+                idea_push_increase_or_decrease_votes(2,$ideaId);
+
+                $returnVariable .= '2|5|';
+            }
+
+
+        } else {
+            //they downvoted
+            if(idea_push_check_voter_history($upVotersArray,$userId) == true && idea_push_check_voter_history($downVotersArray,$userId) == false) {
+                //add them to the array
+                idea_push_add_or_remove_from_array($userId,$ideaId,'add','down-voters');
+                idea_push_add_or_remove_from_array($userId,$ideaId,'remove','up-voters');
+                //change the score
+                idea_push_increase_or_decrease_votes(-2,$ideaId);
+
+                $returnVariable .= '-2|6|';
+            }
+        }
+
+
+
+
+
+
+        //if new vote count is equal or greater than threshold change status from open to reviewed
+        //return status change, return vote change    
+
+        //get the vote score now after all the actions have taken place
+        $ideaScoreNow = get_post_meta($ideaId,'votes',true);
+
+        $returnVariable .= $ideaScoreNow.'|';
+
+        if($ideaScoreNow >= $voteThreshold){
+
+            //change the status
+            wp_set_object_terms($ideaId,'reviewed','status',false);
+
+            //change status from open to reviewed
+            $returnVariable .= 'true|';   
+
+
+            //send admin email if enabled in the settings
+            if(isset($options['idea_push_notification_idea_review'])){
+
+                if(strlen($options['idea_push_notification_email'])>0 && strpos($options['idea_push_notification_email'], '@') !== FALSE){
+
+                    $to = $options['idea_push_notification_email'];
+                    $subject = __( 'A new idea has reached the review stage', 'ideapush' );
+
+                    $postObject = get_post($ideaId);
+
+                    $body = '<strong>'.__( 'Idea Title:', 'ideapush' ).'</strong> </br>';
+
+                    $body .= '<a href="'.get_post_permalink($ideaId).'">'.stripslashes($postObject->post_title).'</a><br></br><br></br>';
+
+
+                    $body .= '<strong>'.__( 'Idea Content:', 'ideapush' ).'</strong> </br>';
+
+                    $body .= stripslashes($postObject->post_content).'<br></br><br></br>';
+
+                    $body .= '<a href="'.get_admin_url().'post.php?post='.$ideaId.'&action=edit">'.__( 'Edit the post here and change the status to either approved or declined', 'ideapush' ).'</a>';
+
+
+                    idea_push_send_email($to,$subject,$body); 
+                    
+                    
+                    do_action('idea_push_idea_review_admin_notification',$ideaId,'SUBJECT: A new idea has reached the review stage CONTENT: Idea Title: '.$postObject->post_title.' Idea Content: '.$postObject->post_content);
+
+                }
+
+            }
+
+
+
+
+            //send status change email to voters and authors
+
+            //lets start with the author
+
+
+            //send email to author if enabled that the status has changed
+            if(isset($options['idea_push_notification_author_idea_change_review_enable'])){
+
+                $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_author_idea_change_review_subject'],'');
+
+                $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_author_idea_change_review_content'],'');
+                
+                do_action('idea_push_idea_vote_author_notification_review',$ideaId,$userId,'SUBJECT: '.$options['idea_push_notification_author_idea_change_review_subject'].' CONTENT: '.$options['idea_push_notification_author_idea_change_review_content']);
+
+                //send email to author on first publush
+                idea_push_send_email($postAuthorEmail,$subject,$body);  
+            }
+
+
+
+            //send email to voters if enabled that the status has changed
+            if(isset($options['idea_push_notification_voter_idea_change_review_enable'])){
+
+                //get positive voters
+                $positiveVoters = get_post_meta($ideaId,'up-voters',true);
+
+                //split the string into an array
+                $positiveVotersArray = explode(',',$positiveVoters);
+
+                //now cycle through each voter
+                foreach($positiveVotersArray as $voter){
+                    if(strlen($voter)>0){
+                        $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_review_subject'],$voter);
+
+                        $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_review_content'],$voter);
+
+                        //get voter email
+                        $voterEmail = get_user_by('id',$voter);    
+                        $voterEmail = $voterEmail->user_email;
+
+                        //send email to author on first publush
+                        idea_push_send_email($voterEmail,$subject,$body);
+                    }
+                }  
+                
+                do_action('idea_push_idea_vote_voter_notification',$ideaId,'SUBJECT: '.$options['idea_push_notification_voter_idea_change_review_subject'].' CONTENT: '.$options['idea_push_notification_voter_idea_change_review_content']);
+                
+                
+            }
+
+            
+            do_action('idea_push_idea_vote_threshold',$ideaId,'STATUS CHANGED FROM: OPEN TO: REVIEWED');
+            
+            
+        } //end vote threshold reached 
+        else {
+            $returnVariable .= 'false|';    
+        }
+
+
+
+        //send notification to author that someone has voted if enabled
+        //and we only want to do this if the vote intent was positive
+        if(isset($options['idea_push_notification_author_voter_voted_enable']) && $voteIntent == 'up' && idea_push_check_voter_history($upVotersArray,$userId) == false){
+
+            //create email
+            $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_author_voter_voted_subject'],$userId);
+
+            $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_author_voter_voted_content'],$userId);
+
+            //send email to author on first publush
+            idea_push_send_email($postAuthorEmail,$subject,$body);
+            
+            do_action('idea_push_idea_vote_author_notification',$ideaId,$userId,'SUBJECT: '.$options['idea_push_notification_author_voter_voted_subject'].' CONTENT: '.$options['idea_push_notification_author_voter_voted_content']);
+
+        }
+
+        echo $returnVariable;
+        
+        
+    } else { 
+        //the voter is not allowed to vote, this could because the max votes is set to 0 or the voter has exceeded the vote limit
+        echo "FAILURE";
+        
+    }
+    
+
+    wp_die(); 
+ 
+}
+
+add_action( 'wp_ajax_submit_vote', 'idea_push_submit_vote' );
+add_action( 'wp_ajax_nopriv_submit_vote', 'idea_push_submit_vote' );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//helper function to change the vote
+function idea_push_increase_or_decrease_votes($voteAmount,$ideaId){
+    //get idea score
+    $ideaScore = get_post_meta($ideaId,'votes',true);
+    $ideaScore = $ideaScore + $voteAmount;
+
+    update_post_meta($ideaId,'votes',$ideaScore);
+
+}
+
+
+
+
+
+//helper function to add or remove someone from an array
+//for $addRemove accepts 'add' or 'remove'
+//for $voterArray it should be either 'up-voters' or 'down-voters'
+function idea_push_add_or_remove_from_array($userId,$ideaId,$addRemove,$voterArray){
+
+    $array = get_post_meta($ideaId,$voterArray,true);
+    $array = explode(',',$array);
+
+    if($addRemove == 'remove'){
+
+        $positionInArray = array_search($userId,$array);
+
+        unset($array,$positionInArray);
+
+    } else {
+        //we are adding to the array
+        array_push($array,$userId);
+
+    }
+
+    //implode the array back into its comma form
+    $implodeArray = implode(',',$array);
+    //lets update the array - there's nothing to return
+    update_post_meta($ideaId,$voterArray,$implodeArray);
+
+}
+
+
+//helper function to check if someone has voted for an idea already
+function idea_push_check_voter_history($checkArray,$userId){
+
+    if(in_array($userId,$checkArray)){
+        return true;   
+    } else {
+        return false; 
+    }
+
+}
+
+
+
+
+
+
+
+//this function checks to see whether a person is able to vote or create an idea
+function idea_push_action_permission($boardId,$userId,$action){
+    
+    //check if user is admin because if they are let them do whatever they want
+    if(user_can($userId, 'manage_options')){
+        return true;    
+    }
+    
+    
+    $individualBoardSetting = idea_push_get_board_settings($boardId);
+
+    //check if we are getting the max votes or ideas per a day
+    if($action == 'vote'){
+        $maxVotes = $individualBoardSetting[11];      
+    } else {
+        $maxVotes = $individualBoardSetting[12];     
+    }
+
+
+
+    //if not set or if it equals the default -1 aka unlimited let them vote
+    if($maxVotes == '' || $maxVotes == -1){
+        return true;
+    }
+
+    //this essentially means voting is disabled so return false
+    if($maxVotes == 0){
+        return false;
+    }
+
+    $transientName = 'ideapush_'.$action.'_'.$boardId.'_'.$userId;
+    $getTransient = get_transient($transientName);
+
+    //the person hasn't voted yet and theres nothing stopping from voting so lets enable them to vote
+    if($getTransient == false){
+
+        set_transient($transientName,1,DAY_IN_SECONDS);
+        return true;  
+
+    } else {
+
+        //if the voter has hit or exceeded the limit don't let them vote
+        if($getTransient >= $maxVotes){
+            return false;
+        } else {
+            set_transient($transientName,$getTransient+1,DAY_IN_SECONDS);
+            return true;
+        }
+    }
+}
+
+
+
+
+
+
+
+?>

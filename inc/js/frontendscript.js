@@ -1,0 +1,1314 @@
+jQuery(document).ready(function ($) {
+       
+    
+ 
+    //do scroll reveal for ideas
+    window.sr = ScrollReveal();
+    sr.reveal('.idea-item',{ duration: 300,scale: 1, });
+    
+    
+    //indicate that the attachment has a file
+    $('body').on('change', '.ideapush-form-idea-attachment',function(e){
+        
+        var fileName = e.target.value.split( '\\' ).pop();
+        
+//        console.log(fileName);
+        
+        $('.ideapush-form-idea-attachment-label').html('<i class="fa fa-picture-o" aria-hidden="true"></i> '+fileName);
+        
+//        console.log($(this).val());
+    });
+    
+    
+    
+    
+    $('body').on('change', '.ideapush-idea-filter select',function(){
+        var thisSelect = $(this);
+        var nextSelectOption = thisSelect.parent().find('.width_option');
+        var nextSelect = thisSelect.parent().find('.width_select');
+        
+ 
+        nextSelectOption.html(
+            thisSelect.find('option:selected').text()
+        );
+        thisSelect.width(nextSelect.width());    
+        
+    });
+
+    
+    
+    function changeFilterSelectWidthsInitial() {
+        var thisSelect = $('.ideapush-sort');
+        var nextSelectOption = thisSelect.parent().find('.width_option');
+        var nextSelect = thisSelect.parent().find('.width_select');
+        
+ 
+        nextSelectOption.html(
+            thisSelect.find('option:selected').text()
+        );
+        thisSelect.width(nextSelect.width());
+    }
+    changeFilterSelectWidthsInitial();
+    
+    
+    function changeFilterSelectWidthsInitialTwo() {
+        var thisSelect = $('.ideapush-status-filter');
+        var nextSelectOption = thisSelect.parent().find('.width_option');
+        var nextSelect = thisSelect.parent().find('.width_select');
+        
+ 
+        nextSelectOption.html(
+            thisSelect.find('option:selected').text()
+        );
+        thisSelect.width(nextSelect.width());
+    }
+    changeFilterSelectWidthsInitialTwo();
+    
+    function changeFilterSelectWidthsInitialThree() {
+        var thisSelect = $('.ideapush-tags-filter');
+        var nextSelectOption = thisSelect.parent().find('.width_option');
+        var nextSelect = thisSelect.parent().find('.width_select');
+        
+ 
+        nextSelectOption.html(
+            thisSelect.find('option:selected').text()
+        );
+        thisSelect.width(nextSelect.width());
+    }
+    changeFilterSelectWidthsInitialThree();
+    
+
+
+  
+    
+    
+  
+    
+    
+    
+    //search functionality
+    $('body').on('keyup', '.ideapush-search-input',function(){
+    
+//        sr.sync();
+        $(".idea-item").show();
+//        sr.sync();
+        
+        //get value of search input and make it uppercase
+        var searchInput = $(this).val().toUpperCase();
+        
+        //only do filter if the search input isn't blank
+        if(searchInput !== '' && searchInput.length > 0){
+        
+            //now lets cycle through the list items
+            $(".idea-item").each(function( index ) {
+
+                var ideaTitle = $(this).find('.idea-title').text();
+                var ideaContent = $(this).find('.idea-item-content').text();
+                var ideaAuthor = $(this).find('.idea-author').text();
+
+                var ideaTag = '';
+                
+                $(this).find('.idea-item-tags a').each(function( index ) {
+                    
+                    var tagText = $(this).text();
+                    ideaTag += tagText; 
+                });
+                
+//                console.log(ideaTag);
+                
+                
+                var ideaTitleUpper = ideaTitle.toUpperCase();
+                var ideaContentUpper = ideaContent.toUpperCase();
+                var ideaAuthorUpper = ideaAuthor.toUpperCase();
+                
+                var ideaTagUpper = ideaTag.toUpperCase();
+                
+//                console.log(ideaTitle);
+//                console.log(ideaContent);
+//                console.log(searchInput);
+                
+                if(ideaTitleUpper.indexOf(searchInput) >= 0 || ideaContentUpper.indexOf(searchInput) >= 0 || ideaAuthorUpper.indexOf(searchInput) >= 0 || ideaTagUpper.indexOf(searchInput) >= 0){
+                    //a match was found
+                    //lets highlight the match to be super cool
+                    
+                    //do title replacement
+                    var titleHighlighting = new RegExp(searchInput, 'gi');
+                    var replacedTitle = ideaTitle.replace(titleHighlighting, function(str) {return '<span class="search-match-found">'+str+'</span>'});
+                    $(this).find('.idea-title').html(replacedTitle);
+                    
+                    
+                    //do content replacement
+                    var contentHighlighting = new RegExp(searchInput, 'gi');
+                    var replacedContent = ideaContent.replace(contentHighlighting, function(str) {return '<span class="search-match-found">'+str+'</span>'});
+                    $(this).find('.idea-item-content').html(replacedContent);
+                    
+                    
+                    //do author replacement
+                    var authorHighlighting = new RegExp(searchInput, 'gi');
+                    var replacedAuthor = ideaAuthor.replace(authorHighlighting, function(str) {return '<span class="search-match-found">'+str+'</span>'});
+                    $(this).find('.idea-author').html(replacedAuthor);
+                    
+                    
+                    //do tag replacement
+                    $(this).find('.idea-item-tags a').each(function( index ) {
+                        
+                        var thisText = $(this).text();
+                        
+                        var tagHighlighting = new RegExp(searchInput, 'gi');
+                        var replacedTag = thisText.replace(tagHighlighting, function(str) {return '<span class="search-match-found">'+str+'</span>'});
+                        $(this).html(replacedTag);
+                    });
+                       
+                    
+                    
+                } else {
+                    //no match was made
+                    $(this).hide();
+                    sr.sync();
+                    
+                }
+                
+
+            });
+            
+        } else {
+            //show everything
+            $(".idea-item").show();
+            
+            //creat variable for all classes we need to remove highlighting from
+            var searchMatchesFound = $('.search-match-found');
+
+            searchMatchesFound.contents().unwrap();
+
+//            sr.sync();
+        }
+        
+        
+    });
+    
+    
+    
+    
+    
+    //when any of the sorting selects change re-render the ideas
+    
+    $('body').on('change', '.ideapush-sort, .ideapush-status-filter, .ideapush-tags-filter',function(){
+        
+//        console.log('I am being triggered');
+        commonReOrderAndReRenderingOfIdeas('');
+    
+    });
+    
+    
+    
+    
+    
+    
+    function commonReOrderAndReRenderingOfIdeas(showing){
+        
+        //lets get the values of all select options
+        
+        //console.log(showing);
+        
+        //sort values
+        if(showing.length > 0){
+            var sortFilter = showing;   
+        } else {
+            var sortFilter = $('.ideapush-sort option:selected').val();
+        }
+        var sortFilterName = $('.ideapush-sort option:selected').text();
+        
+                
+        //status values
+        var statusFilter = $('.ideapush-status-filter option:selected').val();
+        var statusFilterName = $('.ideapush-status-filter option:selected').text();
+        
+        //tag values
+        //because the tags might now be displayed on the page we need to run this check and set the default to all
+        if($('.ideapush-tags-filter option:selected').length){
+            var tagFilter = $('.ideapush-tags-filter option:selected').val();
+            var tagFilterName = $('.ideapush-tags-filter option:selected').text();      
+        } else {
+            var tagFilter = 'all';
+            var tagFilterName = 'All';     
+        }
+        
+        
+        
+        
+
+        
+        
+        
+        
+        //lets change the url parameters to make it easier for people to share certain filters
+        var newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?showing='+sortFilterName+'&status='+statusFilterName+'&tag='+tagFilterName;
+        
+        window.history.pushState({path:newurl},'',newurl);
+        
+
+        var boardNumber = $('.ideapush-container').attr('data');
+        
+//        console.log(sortFilter);
+//        console.log(statusFilter);
+//        console.log(tagFilter);
+//        console.log(boardNumber);
+        
+ 
+        var data = {
+            'action': 'get_new_ideas',
+            'boardNumber': boardNumber,
+            'sortFilter': sortFilter,
+            'statusFilter': statusFilter,
+            'tagFilter': tagFilter, 
+        }; 
+
+        jQuery.ajax({
+        url: get_new_ideas.ajaxurl,
+        type: "POST",
+        data: data,
+//        context: this,    
+        })
+        .done(function(data, textStatus, jqXHR) {
+            
+            //console.log(data);
+            
+            //we need to do these long lookups just in case they have multiple shortcodes on the one page!
+            //in success response lets clear all list items in the ul
+            $('.dynamic-idea-listing').empty();
+            
+            //clear search input
+            $('.ideapush-search-input').val('');
+    
+            //reload scrollreveal
+            $('.dynamic-idea-listing').append(data);
+            
+ 
+        })
+        .fail(function(jqXHR, textStatus, errorThrown) {
+        })
+        .always(function() {
+            /* ... */
+            sr.sync();
+        });
+        
+        
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    //show number of characters remaining on form description area
+    $('.ideapush-form-idea-description').on('keyup', function() {
+//        console.log('I was pressed');
+        
+        var valueOfDescription = $(this).val();
+        var lengthOfDescription = valueOfDescription.length;
+        
+        //only show warning if we are getting close to the limit
+        if(lengthOfDescription>1000){
+            
+            $('.ideapush-form-idea-description-counter').css( "display", "block" );
+            
+            //first lets empty any existing value
+            $('.counter-number').empty();
+
+            $('.counter-number').append(lengthOfDescription);
+
+            if(lengthOfDescription==2000){
+                $('.ideapush-form-idea-description-counter').addClass('too-many-characters-warning');   
+            } else {
+                $('.ideapush-form-idea-description-counter').removeClass('too-many-characters-warning');        
+            }
+        } else {
+            
+            $('.ideapush-form-idea-description-counter').hide();    
+        }
+        
+    });
+    
+    
+    
+    //create tags input
+    function tagsInputInitialisation(){
+        $('.ideapush-form-idea-tags').tagsInput({
+            'width':'100%',
+            'defaultText':$('.ideapush-form-idea-tags').attr('placeholder'), 
+        });      
+    }
+    tagsInputInitialisation();
+    
+    
+    
+    
+    
+    //do voting functionality
+    $('.ideapush-container').on("click", ".idea-vote-container i", function (event) {
+        
+        event.preventDefault();
+//        console.log('I was clicked');
+        
+        
+        //first we need to check if the person is logged in or not
+        var data = {
+            'action': 'is_person_logged_in',
+        };
+
+        jQuery.ajax({
+        url: is_person_logged_in.ajaxurl,
+        type: "POST",
+        data: data,
+        context: this,    
+        })
+        .done(function(data, textStatus, jqXHR) {
+
+            if(data == false){
+                
+                //clear any previous dialog
+                $('.ui-dialog').hide();
+                
+                function myalert(title, text) {
+                var div = $('<div>').html(text).dialog({
+                    title: title,
+                    closeOnEscape: true,
+                    modal: true,
+                    close: function() {
+                        $(this).dialog('destroy').remove();
+                    },
+                    
+                    buttons: [{
+                        text: "Submit",
+                        click: function() {
+                            
+                            
+                            //remove previous error messages
+                            $('.popup-entry-error').remove();
+                            
+                            //get inputs
+                            var firstName = $('.ui-dialog-content .ideapush-form-first-name-popup').val();
+                            var lastName = $('.ui-dialog-content .ideapush-form-last-name-popup').val();
+                            var email = $('.ui-dialog-content .ideapush-form-email-popup').val();
+                            var emailConfirm = $('.ui-dialog-content .ideapush-form-email-confirm-popup').val();
+                            
+  
+                            
+                            if(firstName.length > 0 && lastName.length > 0 && email.length > 0 && email == emailConfirm && email.indexOf('@') > -1){
+                                
+                                //do query
+                                var data = {
+                                    'action': 'create_user',
+                                    'firstName': firstName,
+                                    'lastName': lastName,
+                                    'email': email,
+                                }; 
+                                
+//                                console.log(firstName);
+//                                console.log(lastName);
+//                                console.log(email);
+
+                                jQuery.ajax({
+                                url: create_user.ajaxurl,
+                                type: "POST",
+                                data: data,
+                                context: this,    
+                                })
+                                .done(function(data, textStatus, jqXHR) {
+                                    
+//                                    console.log('user created: '+data);
+                                    
+                                    $(this).dialog('destroy').remove();
+//                                    location.reload();
+                                    
+                                    reRenderHeader('');
+                                    reRenderForm();
+                                       
+                                })
+                                .fail(function(jqXHR, textStatus, errorThrown) {
+                                })
+                                .always(function() {
+                                });
+    
+                                
+                            } else {
+                                $( ".ideapush-form-email-confirm-popup" ).after('<p style="color: #f05d55;" class="popup-entry-error">'+$('#dialog-login-to-vote').attr('data')+'</p>');    
+                            }
+
+                        }},{
+                        text: "Close",
+                        click: function() {
+                            $(this).dialog("close");
+                        },
+                        class: 'close-button'
+                        }     
+                        ]
+                    })
+                };
+
+            myalert($('#dialog-login-to-vote').attr('data'), '<input type="text" class="ideapush-form-first-name-popup" placeholder="First name" maxlength="100" required><input type="text" class="ideapush-form-last-name-popup" placeholder="Last name" maxlength="100" required><input type="email" class="ideapush-form-email-popup" placeholder="Email" maxlength="150" required><input type="email" class="ideapush-form-email-confirm-popup" placeholder="Confirm email" maxlength="150" required>');
+   
+                
+            } else {
+                
+                var userId = data;
+                
+//                console.log('user '+userId+' is logged in');
+                
+                //assess whether negative or positive click was made
+                if($(this).hasClass('vote-up-unvoted')){
+                    var voteIntent = 'up';       
+                } else {
+                    var voteIntent = 'down';        
+                }
+                
+//                console.log(voteIntent);
+                
+                //now we need to get the post id  (lets not get the threshold now because it could be compromised we can get the board number and threshold in php)
+                var ideaId = $(this).parent().attr('data');
+                
+//                console.log(ideaId);
+                
+                //lets do another query
+                var data = {
+                    'action': 'submit_vote',
+                    'userId': userId,
+                    'voteIntent': voteIntent,
+                    'ideaId': ideaId,
+                }; 
+
+                jQuery.ajax({
+                url: submit_vote.ajaxurl,
+                type: "POST",
+                data: data,
+                context: this,    
+                })
+                .done(function(data, textStatus, jqXHR) {
+                    
+                    
+                    
+                    
+                    if(data == 'FAILURE'){
+                        
+                        //the person is not allowed to vote or voting disabled so show a popup
+                        
+                        function myalert(title, text) {
+                        var div = $('<div>').html(text).dialog({          
+                            title: title,
+                            closeOnEscape: true,
+                            modal: true,
+                            close: function() {
+                                $(this).dialog('destroy').remove();
+                            },
+
+                            buttons: [{
+                                text: "Close",
+                                click: function() {
+
+                                $(this).dialog('destroy').remove();
+
+                                }}    
+                                ]
+                            })
+                        };
+
+
+                        $('.ui-dialog').hide();
+                        myalert($('#dialog-no-vote').attr('data'), ''); 
+
+                        
+                        
+                
+                        
+                    } else {
+
+                        //example return 1|3|1|false|
+
+                        //convert string into array
+                        var dataAsArray = data.split('|');
+
+                        var voteScoreChange = dataAsArray[0];
+                        var scenarioUtilised = dataAsArray[1];
+                        var scoreNow = parseInt(dataAsArray[2]);
+                        var statusChange = dataAsArray[3];
+
+                        //lets change the score
+                        var ideaId = $(this).parent().find('.idea-vote-number').text(scoreNow);
+
+                        //lets change the icons
+
+    //                    var parentVoteContainer = $(this).parent();
+
+                        //fas is filled in
+                        //far is line
+                        //fa-thumbs-o-up
+                        if(scenarioUtilised == 1 || scenarioUtilised == 2){
+                
+                            $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-up').addClass('fa-thumbs-o-up');
+                            
+                            
+                            $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-down').addClass('fa-thumbs-o-down');
+
+                        }
+
+
+                        if(scenarioUtilised == 3 || scenarioUtilised == 5){
+                            
+                            $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-o-up').addClass('fa-thumbs-up');
+                                                        
+                            $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-down').addClass('fa-thumbs-o-down');
+                        }
+
+
+                        if(scenarioUtilised == 4 || scenarioUtilised == 6){
+                            
+                            $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-up').addClass('fa-thumbs-o-up');
+                                                        
+                            $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-o-down').addClass('fa-thumbs-down');
+                        }
+
+
+
+
+
+                        //if status changed remove the item
+                        //only do this on the all idea page otherwise it will make the header disapear on the single page
+                        if(statusChange == 'true' && $('body').hasClass('idea-push')){
+                            $(this).parent().parent().parent().slideUp();     
+                        }
+
+
+                        //this for the single page display so we refresh the header because when an idea has reached reviewed we want to show this and prevent them from voting any further
+                        if(statusChange == 'true' && !$('body').hasClass('idea-push')){
+
+
+                            var ideaId = $('.idea-vote-container').attr('data');
+
+
+
+                            //get new header
+                            //get new vote counter
+                            var data = {
+                            'action': 'below_title_header',
+                            'ideaId': ideaId,
+                            }; 
+
+                            jQuery.ajax({
+                                url: below_title_header.ajaxurl,
+                                type: "POST",
+                                data: data,
+                                context: this,    
+                                })
+                                .done(function(data, textStatus, jqXHR) {
+
+                                    //replace vote counter countents
+                                    $('.ideapush-container').html(data);
+
+
+                                }).fail(function(jqXHR, textStatus, errorThrown) {
+                                })
+                                .always(function() {
+                                }); 
+
+
+                        }
+
+
+
+                        //rerender if vote above or below is different
+                        //only do this if they are on the recent tab otherwise there's no need to reorder becuse the other tabs aren't sorted by popularity
+                        if($('.ideapush-sort').val() == 'popular'){
+
+                            if(voteScoreChange > 0){
+
+
+                                var previousScore = parseInt($(this).parent().parent().parent().prev().find('.idea-vote-number').text());
+
+                                if(scoreNow > previousScore){
+
+                                    //reorder
+                                    commonReOrderAndReRenderingOfIdeas('');
+                                }
+
+
+
+                            } else {
+                                //they downvoted so check below
+                                var nextScore = parseInt($(this).parent().parent().parent().next().find('.idea-vote-number').text());
+
+
+                                if(scoreNow < nextScore){
+
+                                    //reorder
+                                    commonReOrderAndReRenderingOfIdeas('');
+                                }
+
+                            }    
+
+                        }
+
+                    }
+
+
+                })
+                .fail(function(jqXHR, textStatus, errorThrown) {
+                })
+                .always(function() {
+                });
+                
+            }
+
+        })
+        .fail(function(jqXHR, textStatus, errorThrown) {
+        })
+        .always(function() {
+        });
+  
+    });
+    
+    
+    
+ 
+    //make the search input wider
+    $('body').on('focus', '.ideapush-search-input',function(){
+        $(this).animate({ width: '+=30' }, 'medium');
+        $(this).next().removeClass('fa-search').addClass('fa-times');
+    })
+        
+    $('body').on('blur', '.ideapush-search-input',function(){
+        $(this).animate({ width: '-=30' }, 'medium');
+    });
+    
+    
+    $('body').on('click', '.ideapush-idea-search .fa-times',function(){
+        $(this).prev().val('');
+        $(this).removeClass('fa-times').addClass('fa-search');
+        $(".idea-item").show();
+        var searchMatchesFound = $('.search-match-found');
+        searchMatchesFound.contents().unwrap();
+    });
+    
+    $('body').on('keyup', '.ideapush-search-input',function(){
+        
+        var inputValue = $(this).val();
+        
+        if(inputValue == ""){
+            $(this).next().removeClass('fa-times').addClass('fa-search');
+            $(".idea-item").show();
+            var searchMatchesFound = $('.search-match-found');
+            searchMatchesFound.contents().unwrap();      
+        }
+
+    });
+    
+    
+    
+    
+    
+    //function to rerender the header
+    function reRenderHeader(showing){
+        
+        //get board number
+         var boardNumber = $('.ideapush-container').attr('data');
+        
+        //do query
+        var data = {
+            'action': 'header_render',
+            'boardNumber': boardNumber,
+            'showing': showing,
+        }; 
+
+        jQuery.ajax({
+        url: header_render.ajaxurl,
+        type: "POST",
+        data: data,
+        context: this,    
+        })
+        .done(function(data, textStatus, jqXHR) {
+            
+            $('.ideapush-container-idea-header').empty();
+            $('.ideapush-container-idea-header').append(data);
+            
+
+            changeFilterSelectWidthsInitial();
+
+            changeFilterSelectWidthsInitialTwo();
+
+            changeFilterSelectWidthsInitialThree();
+   
+            
+        })
+        .fail(function(jqXHR, textStatus, errorThrown) {
+        })
+        .always(function() {
+        });
+ 
+    }
+    
+    
+    
+    //function to rerender the header
+    function reRenderForm(){
+        
+        //get board number
+        var boardNumber = $('.ideapush-container').attr('data');
+        
+        //do query
+        var data = {
+            'action': 'form_render',
+            'boardNumber': boardNumber,
+        }; 
+
+        jQuery.ajax({
+        url: form_render.ajaxurl,
+        type: "POST",
+        data: data,
+        context: this,    
+        })
+        .done(function(data, textStatus, jqXHR) {
+            
+            $('.ideapush-container-form').empty();
+            $('.ideapush-container-form').append(data);
+            
+            tagsInputInitialisation();
+     
+        })
+        .fail(function(jqXHR, textStatus, errorThrown) {
+        })
+        .always(function() {
+        });
+ 
+    }
+    
+    
+    
+    
+    
+    //submit new idea functionality
+    $('body').on('click', '.submit-new-idea',function(event){
+        event.preventDefault();
+        
+        
+        $('.idea-publish-loading').slideDown();
+        
+        
+        
+        function standardFieldCheck(){
+            
+            var errors = 0;
+            
+            var title = $('.ideapush-form-idea-title').val();
+            var description = $('.ideapush-form-idea-description').val();
+            
+            if(title.length < 1 || description.length < 1){
+                errors++; 
+            }
+            
+            
+            
+            if($('.ideapush-form-first-name').length){
+                
+                var firstName = $('.ideapush-form-first-name').val();
+                var lastName = $('.ideapush-form-last-name').val();
+                var email = $('.ideapush-form-email').val();
+                
+                
+                if(firstName.length < 1 || lastName.length < 1 || email.length < 1){ 
+                    errors++;
+                }  
+            }
+            
+            return errors;
+            
+        }
+        
+        
+        
+        
+        
+        
+        function attachmentCheck(){
+            
+            var errors = 0;
+                     
+            if($('.ideapush-form-idea-attachment').length && $('.ideapush-form-idea-attachment').get(0).files.length !== 0){
+            
+                var attachment = $('.ideapush-form-idea-attachment').prop("files")[0];
+                
+                var acceptedFiles = ["image/png", "image/jpg", "image/jpeg", "image/gif"];
+                
+                var attachmentFileType = attachment['type'];
+                
+//                console.log(attachmentFileType);
+                
+                var attachmentSize = attachment['size'];
+                
+                if(attachmentSize <= 2000000 && acceptedFiles.indexOf(attachmentFileType) > -1){
+ 
+                } else { 
+                    errors++;    
+                }
+                 
+            }   
+                  
+            return errors;    
+
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        function showErrorPopup(message){
+            
+            $('.ui-dialog').hide();
+                
+            function myalert(title, text) {
+            var div = $('<div>').html(text).dialog({
+                title: title,
+                closeOnEscape: true,
+                modal: true,
+                close: function() {
+                    $(this).dialog('destroy').remove();
+                },
+
+                buttons: [{
+                    text: "Close",
+                    click: function() {
+
+                    $(this).dialog('destroy').remove();
+
+                    }}    
+                    ]
+                })
+            };
+
+            myalert(message, '');
+            
+        }
+        
+        
+        
+        
+
+        
+        
+        var allClearOfErrors = true;
+        
+        //do recaptcha check
+        if($('.g-recaptcha').length){
+            
+            //get the response value  
+            var response = grecaptcha.getResponse();   
+            
+            
+            
+            
+            
+            
+            if(response.length == 0){
+                allClearOfErrors = false;
+                $('.idea-publish-loading').slideUp();
+                showErrorPopup($('#dialog-recaptcha-fail').attr('data'));
+            }
+            
+        }
+        
+        //do file check
+        
+        if(standardFieldCheck()>0){
+            allClearOfErrors = false;
+            $('.idea-publish-loading').slideUp();
+            showErrorPopup($('#dialog-file-fail').attr('data'));     
+        }
+        
+        //do attachment check
+        if(attachmentCheck()>0){
+            allClearOfErrors = false;
+            $('.idea-publish-loading').slideUp();
+            showErrorPopup($('#dialog-attachment-fail').attr('data'));     
+        }
+        
+        
+        
+
+        
+        if(allClearOfErrors == true){
+
+            //get inputs
+            var title = $('.ideapush-form-idea-title').val();
+            var description = $('.ideapush-form-idea-description').val();
+            
+            //get logged out fields
+            if($('.ideapush-form-first-name').length){
+                var firstName = $('.ideapush-form-first-name').val();
+                var lastName = $('.ideapush-form-last-name').val();
+                var email = $('.ideapush-form-email').val();    
+            } else {
+                var firstName = 'LOGGED-IN';
+                var lastName = 'LOGGED-IN';
+                var email = 'LOGGED-IN';  
+            }
+                        
+            //get tags
+            if($('.ideapush-form-idea-tags').length){
+                var tags = $('.ideapush-form-idea-tags').val();     
+            } else {
+                var tags = '';    
+            }
+            
+            
+            
+        
+            
+
+            //get board number
+            var boardNumber = $('.ideapush-container').attr('data');
+            
+            //get attachment
+            if($('.ideapush-form-idea-attachment').length){
+                var attachment = $('.ideapush-form-idea-attachment').prop("files")[0];    
+            }
+            
+            
+            
+//            console.log(attachment);
+            
+            
+            
+            var form_data = new FormData();
+            form_data.append("action", 'create_idea');
+            form_data.append("boardNumber", boardNumber); 
+            form_data.append("title", title);
+            form_data.append("description", description);
+            form_data.append("firstName", firstName);
+            form_data.append("lastName", lastName);
+            form_data.append("email", email);
+            form_data.append("tags", tags);
+            //only send the attachment if it exists
+            if($('.ideapush-form-idea-attachment').length){
+                form_data.append("attachment", attachment);
+            }
+        
+            //do query
+            jQuery.ajax({
+            url: create_idea.ajaxurl,
+            type: "POST",
+            data: form_data,     
+            context: this,
+            processData: false,
+            contentType: false,
+            cache: false,
+            })
+            .done(function(data, textStatus, jqXHR) {
+
+                //console.log(data);
+                
+                //hide loading
+                $('.idea-publish-loading').slideUp();
+                
+                if(data == 'FAILURE'){
+                        
+                    //the person is not allowed to create an idea or idea creation has been disabled so show a popup
+
+                    function myalert(title, text) {
+                    var div = $('<div>').html(text).dialog({          
+                        title: title,
+                        closeOnEscape: true,
+                        modal: true,
+                        close: function() {
+                            $(this).dialog('destroy').remove();
+                        },
+
+                        buttons: [{
+                            text: "Close",
+                            click: function() {
+
+                            $(this).dialog('destroy').remove();
+
+                            }}    
+                            ]
+                        })
+                    };
+
+
+                    $('.ui-dialog').hide();
+                    myalert($('#dialog-no-idea').attr('data'), ''); 
+                    
+                    
+                
+                } else {
+                    
+                    var returnedData = data.split('|');
+                    var holdIdeas = returnedData[0];
+                    var userID = returnedData[1];
+    //                console.log(data);
+
+                    //first re-render the header that way it doesn't interfere with the change that will happen
+
+                    if(holdIdeas !== 'Yes'){
+                        //we are going to show the my ideas after an idea has been published so the person can see it
+                        //console.log(userID);
+                        
+                        commonReOrderAndReRenderingOfIdeas(userID);
+                        reRenderHeader('My');
+                    }
+
+                    reRenderForm();
+
+
+
+
+                    //create popup
+                    function myalert(title, text) {
+                    var div = $('<div>').html(text).dialog({          
+                        title: title,
+                        closeOnEscape: true,
+                        modal: true,
+                        close: function() {
+                            $(this).dialog('destroy').remove();
+                        },
+
+                        buttons: [{
+                            text: "Close",
+                            click: function() {
+
+                            $(this).dialog('destroy').remove();
+
+                            }}    
+                            ]
+                        })
+                    };
+
+
+
+                    if(holdIdeas == 'Yes'){
+                        var message = $('#dialog-idea-reviewed').attr('data');    
+                    } else {
+                        var message = $('#dialog-idea-published').attr('data');
+                    }
+
+
+
+                    $(document).on("ajaxStop", function (e) {
+                        //hide existing dialog    
+                        $('.ui-dialog').hide();
+                        myalert(message, ''); 
+                    });
+     
+                }
+
+            })
+            .fail(function(jqXHR, textStatus, errorThrown) {
+            })
+            .always(function() {
+            });
+            
+            
+            
+            
+            
+            
+            
+  
+        } //end if recaptcha response is true
+
+    }); //end create idea function
+    
+    
+    
+    $('.ideapush-container').on("click", ".idea-item-delete", function (event) {
+        event.preventDefault();
+//        console.log('I was clicked');
+        
+        
+        //show prompt and confirmation
+        function myalert(title, text) {
+            var div = $('<div>').html(text).dialog({          
+                title: title,
+                closeOnEscape: true,
+                modal: true,
+                close: function() {
+                    $(this).dialog('destroy').remove();
+                },
+
+                buttons: [{
+                    text: "No",
+                    class: 'close-button',
+                    click: function() {
+
+                    $(this).dialog('destroy').remove();
+
+                    }},{
+                    text: "Yes",
+                    click: function() {
+                        
+                    $(this).dialog('destroy').remove();    
+                    
+                    //get the idea id    
+                    var ideaId = $('.idea-item-delete').attr('data');    
+                    
+                    //do query
+                    var data = {
+                        'action': 'delete_idea',
+                        'ideaId': ideaId,
+                    }; 
+
+                    jQuery.ajax({
+                    url: delete_idea.ajaxurl,
+                    type: "POST",
+                    data: data,
+                    context: this,    
+                    })
+                    .done(function(data, textStatus, jqXHR) {
+
+                        console.log(data);
+                        
+                        function myConfirmation(title, text) {
+                            var div = $('<div>').html(text).dialog({          
+                                title: title,
+                                closeOnEscape: true,
+                                modal: true,
+                                close: function() {
+                                    $(this).dialog('destroy').remove();
+                                },
+
+                                buttons: [{
+                                    text: "Close",
+                                    class: 'close-button',
+                                    click: function() {
+
+                                    $(this).dialog('destroy').remove();
+
+                                    }}     
+                                ]
+                            })
+                        };
+                        
+                        
+                        var message = $('#dialog-idea-deleted').attr('data');
+                        
+               
+                        myConfirmation(message, '');
+
+                    })
+                    .fail(function(jqXHR, textStatus, errorThrown) {
+                    })
+                    .always(function() {
+                    });    
+
+                        
+                        
+                        
+
+                    }}     
+                ]
+            })
+        };
+        
+        var message = $('#dialog-idea-delete').attr('data');
+                       
+        myalert(message, '');
+        
+    });
+    
+    
+    
+    
+    
+    
+    //change status
+    $('.ideapush-container').on("click", ".idea-item-statuses", function (event) {
+        event.preventDefault();
+//        console.log('I was clicked');
+        
+        //get data attribute
+        var statusNameToChangeTo = $(this).attr('data');
+        
+        var ideaId = $('.ideapush-container').attr('data');
+        
+        //do query
+        var data = {
+            'action': 'change_status',
+            'status': statusNameToChangeTo,
+            'ideaId': ideaId,
+        }; 
+
+        jQuery.ajax({
+        url: change_status.ajaxurl,
+        type: "POST",
+        data: data,
+        context: this,    
+        })
+        .done(function(data, textStatus, jqXHR) {
+            
+//            console.log(data);
+            
+            var responseAsArray = data.split('|');
+            
+            
+            //lets replace existing status first
+            $('.status-container').html(responseAsArray[0]);
+            
+            $('.status-listing-container').html(responseAsArray[1]);
+            
+            //now we are going to be super fancy and re-render the vote counter when status changes because we don't want people to vote for non-open ideas
+            //hide voting if changing to a non open status
+            
+            var data = {
+            'action': 'update_vote_counter',
+            'status': statusNameToChangeTo,
+            'ideaId': ideaId,
+            }; 
+            
+            jQuery.ajax({
+                url: update_vote_counter.ajaxurl,
+                type: "POST",
+                data: data,
+                context: this,    
+                })
+                .done(function(data, textStatus, jqXHR) {
+                    
+                    //replace vote counter countents
+                    $('.idea-item-left').html(data);
+                
+                
+                }).fail(function(jqXHR, textStatus, errorThrown) {
+                })
+                .always(function() {
+                });        
+                
+            
+            
+            
+            
+        
+        }).fail(function(jqXHR, textStatus, errorThrown) {
+        })
+        .always(function() {
+        });
+         
+    });
+    
+    
+    
+    
+    
+    
+    
+    
+});

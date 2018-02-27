@@ -1,0 +1,434 @@
+<?php
+
+    function idea_push_list_items($boardId,$order,$status,$tag){
+        
+        //get all posts
+        global $post;
+        
+        //get options
+        $options = get_option('idea_push_settings');
+        
+        //get current user
+        $currentUser = idea_push_check_if_non_logged_in_user_is_guest();
+        
+        //get board settings
+        $boardSettings = idea_push_get_board_settings($boardId);
+        
+        //create html holding variable that is returned at the end
+        $html = '';
+        
+        //work out the order
+        if($order=='recent'){
+            $ideaOrder = 'publish_date';
+            $ideaOrderSort = 'DESC';
+            $metaKey = '';
+        } elseif($order=='popular'){
+            $ideaOrder = 'meta_value_num';
+            $ideaOrderSort = 'DESC';
+            $metaKey = 'votes';
+        } elseif($order=='trending'){
+            //it needs to be sorted by trending
+            
+            
+            //we need to get all posts and loop through them, and for each we need to get the date published and work out the amount of days between them and now and divide this by the votes and then update the post meta
+            
+            //in the arguements we will get status but lets not worry about tags
+            $argsTrending = array(
+                'post_type' => 'idea',
+                'post_status' => 'publish',
+                'posts_per_page' => -1,
+                'tax_query' => array(
+                    "relation" => "AND", // important apparently
+                    array(
+                        'taxonomy' => 'boards',
+                        'field'    => 'term_id',
+                        'terms'    => array($boardId)
+                    ),
+                    array(
+                        'taxonomy' => 'status',
+                        'field'    => 'slug',
+                        'terms'    => array($status)
+                    )
+                )
+            );
+            $ideaPostsTrending = get_posts($argsTrending);
+            
+            $todaysDate = new DateTime('now');
+            
+            foreach($ideaPostsTrending as $ideaPostTrending){
+                
+                $postDate = new DateTime($ideaPostTrending->post_date);
+                
+                $dateDifference = $postDate->diff($todaysDate);
+                
+                //we add plus one do division isn't done by 0 if the post was published today
+                $daysDifference = $dateDifference->format('%a')+1;
+                
+                //get amount of votes
+                $amountOfVotes = get_post_meta($ideaPostTrending->ID, 'votes', true );
+                
+                if(empty($amountOfVotes)){
+                    $amountOfVotes = 0;
+                    
+                    //for good measure lets create a votes score - maybe if someone was to manually delete it from the post or something - but it really show be created when first creating the post via the form
+                    update_post_meta($post_id = $ideaPostTrending->ID, $key = 'votes', $value = 0);
+                    
+                }
+                
+                if($amountOfVotes == 0){
+                    $trendScore = 0;
+                } else {
+                    $trendScore = $amountOfVotes/$daysDifference;   
+                }
+                
+                //lets now update the meta
+                update_post_meta( $post_id = $ideaPostTrending->ID, $key = 'trendscore', $value = $trendScore);
+                
+            }
+            
+            
+            
+            $ideaOrder = 'meta_value';
+            $ideaOrderSort = 'DESC';
+            $metaKey = 'trendscore';
+        } else {
+            //the sort/show is my so the $order is the author ID
+            $ideaOrder = 'publish_date';
+            $ideaOrderSort = 'DESC';
+            $metaKey = '';
+        }
+        
+        
+        
+        
+        
+        
+        
+        if($tag=='all'){
+            $tagQuery = array();
+            $tagQuery = '';
+        } else {
+            $tagQuery = array(
+                    'taxonomy' => 'tags',
+                    'field'    => 'term_id',
+                    'terms'    => array($tag)
+                );     
+        }
+        
+        
+        //lets create the query
+        $args = array(
+            'post_type' => 'idea',
+            'post_status' => 'publish',
+            'orderby' => $ideaOrder,
+            'order' => $ideaOrderSort,
+            'posts_per_page' => -1,
+            'meta_key' => $metaKey,
+            'tax_query' => array(
+                "relation" => "AND", // important apparently
+                array(
+                    'taxonomy' => 'boards',
+                    'field'    => 'term_id',
+                    'terms'    => array($boardId)
+                ),
+                array(
+                    'taxonomy' => 'status',
+                    'field'    => 'slug',
+                    'terms'    => array($status)
+                ),$tagQuery
+            )
+        );
+        
+        if($order !== 'popular' && $order !== 'recent' && $order !== 'trending'){
+            //the order is my so lets add an additional author property to the array
+            $args['author'] = $order;
+            
+        }
+        
+        
+        
+        $ideaPosts = get_posts($args);
+        
+        if(empty($ideaPosts)){
+            return '<li class="idea-item">No ideas found matching this criteria.</li>';    
+        }
+        
+        
+        //$boardId,'popular','open','all'
+        foreach($ideaPosts as $ideaPost){
+            $html .= '<li class="idea-item">';
+            
+                //left side
+                $html .= '<div class="idea-item-left">';
+            
+                    $html .= idea_push_vote_part($ideaPost->ID,$status,$boardSettings);
+           
+                $html .= '</div>'; //end left side
+                
+            
+                //right side
+                $html .= '<div class="idea-item-right">';
+                
+                    $html .= '<div class="idea-item-right-inner">';
+                    
+                        //title
+                        $html .= '<a href="'.esc_url(get_post_permalink($ideaPost->ID)).'" class="idea-title">'.esc_html($ideaPost->post_title).'</a>';
+                
+                        
+                        //get the meta
+                        $html .= idea_push_get_idea_meta($ideaPost,$status,$boardSettings);
+                        
+                
+                        
+                        //get the content
+                        $html .= '<div class="idea-item-content-container">';
+                            if(strlen($ideaPost->post_content)>200){
+                                $readMore = '... <a class="idea-read-more" href="'.esc_url(get_post_permalink($ideaPost->ID)).'">'.__('Read more','ideapush').'...</a>';
+                            } else {
+                                $readMore = '';   
+                            }
+    
+                            $html .= '<span class="idea-item-content">'.substr(esc_html($ideaPost->post_content),0,200).'</span>'.$readMore;
+                        $html .= '</div>';
+    
+                
+                        //get attachment and tags
+                        $html .=  idea_push_get_tags_and_attachments($ideaPost->ID);
+                    
+                    $html .= '</div>';
+                $html .= '</div>';
+            
+            $html .= '</li>';    
+            
+        }
+        
+
+        return $html;
+        
+    }
+
+    
+
+
+    function idea_push_fetch_new_list_items(){
+
+        $boardNumber = idea_push_sanitization_validation($_POST['boardNumber'],'id');
+
+
+        if($boardNumber == false){
+            wp_die();      
+        }
+        
+        $sortFilter = $_POST['sortFilter'];
+        $statusFilter = $_POST['statusFilter'];
+        $tagFilter = $_POST['tagFilter'];
+
+        echo idea_push_list_items($boardNumber,$sortFilter,$statusFilter,$tagFilter);
+        
+        wp_die(); 
+
+    } //end function
+    add_action( 'wp_ajax_get_new_ideas', 'idea_push_fetch_new_list_items' );
+    add_action( 'wp_ajax_nopriv_get_new_ideas', 'idea_push_fetch_new_list_items' );
+
+    
+
+    function idea_push_get_tags_and_attachments($postId){
+        
+        $html = '';
+        $html .= '<div class="idea-item-additional-meta">';
+            //do attachments
+            if(get_the_post_thumbnail_url($postId) !== false){
+
+                $html .= '<span class="idea-item-attachment"><i class="fa fa-picture-o" aria-hidden="true"></i>';
+
+                $html .= '<a target="_blank" href="'.esc_url(get_the_post_thumbnail_url($postId)).'" class="idea-item-file">'.__( 'Attachment','ideapush' ).'</a>';   
+
+                $html .= '</span>';    
+
+            }
+
+
+            //do tags
+            $ideaTags = get_the_terms($postId,'tags');
+            //check to see if tags exist
+            if(!empty($ideaTags)){    
+
+                $html .= '<span class="idea-item-tags"><i class="fa fa-tags" aria-hidden="true"></i> ';
+
+                foreach($ideaTags as $ideaTag){
+
+                    $html .= '<a href="'.esc_url(get_site_url()).'/ip-tag/'.$ideaTag->slug.'" class="idea-item-tag">'.esc_html($ideaTag->name).'</a>';    
+                }    
+
+                $html .= '</span>';
+            }
+        
+        $html .= '</div>';
+        return $html;
+
+    }
+
+
+
+
+
+    function idea_push_get_idea_meta($ideaPost,$status,$boardSettings){
+        
+        //get options
+        $options = get_option('idea_push_settings');
+        
+        $html = '';
+        
+        $html .= '<div class="idea-item-meta">';
+                        
+        //date published
+        $html .= '<span class="idea-item-date">'.esc_html(human_time_diff(strtotime($ideaPost->post_date), current_time( 'timestamp' ) )).' '.__( 'ago','ideapush' ).'</span>';
+
+        //author
+        $html .= '<div class="idea-author-container">';
+            $html .= '<img class="idea-author-profile-image" src="'.esc_url(idea_push_get_user_avatar(get_the_author_meta('ID',$ideaPost->post_author))).'" />';
+
+            $html .= '<a href="'.esc_url(get_site_url()).'/author/'.get_the_author_meta('user_login',$ideaPost->post_author).'/?post_type=idea" class="idea-author">'.esc_html(get_the_author_meta('first_name',$ideaPost->post_author)).'</a>';
+        $html .= '</div>';
+
+        //status
+        //here we need to change the status to the translated status, a little painful but yeah
+        
+        $html .= '<span class="status-container">'.idea_push_render_status($status,'ONLY').'</span>';
+
+
+        //comments
+        //we only want to show comments if comments are enabled for this board                    
+        $showComments = $boardSettings[4];
+
+        if($showComments == 'Yes'){
+
+            //change class if no comments
+            if($ideaPost->comment_count == 0){
+                $commentClass = 'no-comments-idea';
+            } else {
+                $commentClass = '';    
+            }
+
+            //comment link
+            
+            if(get_permalink() == get_post_permalink($ideaPost->ID)){
+                $commentLink = '#comments';    
+                
+            } else {
+                
+                $commentLink = esc_url(get_post_permalink($ideaPost->ID)).'/#comments';   
+            }
+            
+            
+            
+            $html .= '<a class="idea-item-comments '.esc_html($commentClass).'" href="'.esc_url($commentLink).'">'.esc_html($ideaPost->comment_count).' <i class="fa fa-comment-o" aria-hidden="true"></i></a>';
+        }
+
+        $html .= '</div>';
+
+        return $html;
+        
+        
+    }
+
+
+
+function idea_push_vote_part($postId,$status,$boardSettings){
+    
+    //get current user
+    $currentUser = idea_push_check_if_non_logged_in_user_is_guest();
+    
+    $html = '';
+    
+    $html .= '<div class="idea-vote-container" data="'.esc_attr($postId).'">';
+    
+        $html .= '<span class="idea-vote-number">'.esc_html(get_post_meta($postId,'votes',true)).'</span>';
+
+        //we only want to show voting for open statuses
+        if($status == 'open'){
+
+
+            //now we need to check whether guest voting is enabled
+            if($boardSettings[9] == "Yes" || $currentUser !== false){
+
+                //get up and down voters
+                $upVoters = get_post_meta($postId,'up-voters',true);
+                $downVoters = get_post_meta($postId,'down-voters',true);
+
+                //if no array is found lets create an array so the functions can still work ok
+                //we also need to create meta so the other functions can work
+                //otherwise lets explode the comma string into an array
+                if(strlen($upVoters)<1){
+                    $upVotersArray = array();
+                } else {
+                    $upVotersArray = explode(',',$upVoters);    
+                }
+
+                if(strlen($downVoters)<1){
+                    $downVotersArray = array();
+                } else {
+                    $downVotersArray = explode(',',$downVoters);   
+                }
+
+
+                if(in_array($currentUser,$upVotersArray) && $currentUser !== false){
+                    $html .= '<i class="fa fa-thumbs-up vote-up-unvoted" aria-hidden="true"></i>';  
+                } else {
+                    $html .= '<i class="fa fa-thumbs-o-up vote-up-unvoted" aria-hidden="true"></i>';     
+                }
+
+
+                $downVoting = $boardSettings[10];
+
+                if($downVoting == 'Yes'){
+
+                    if(in_array($currentUser,$downVotersArray) && $currentUser !== false){
+                        $html .= '<i class="fa fa-thumbs-down vote-down-unvoted" aria-hidden="true"></i>';   
+                   
+                    } else {
+                        $html .= '<i class="fa fa-thumbs-o-down vote-down-unvoted" aria-hidden="true"></i>';
+                    }
+
+                }    
+
+            } //end guest voting check
+
+        } //end open check
+
+    
+
+    $html .= '</div>'; //end vote container
+    
+    return $html;
+    
+}
+
+
+
+function idea_push_update_vote_counter(){
+    
+    $ideaId = idea_push_sanitization_validation($_POST['ideaId'],'id');
+    $status = sanitize_text_field($_POST['status']);
+    
+    if($ideaId == false){
+        wp_die();    
+    }
+    
+    
+    
+    $boardSettings = idea_push_get_board_settings(idea_push_get_board_id_from_post_id($ideaId));
+    
+    
+    echo idea_push_vote_part($ideaId,$status,$boardSettings);
+   
+    wp_die();    
+}
+
+add_action( 'wp_ajax_update_vote_counter', 'idea_push_update_vote_counter' );
+add_action( 'wp_ajax_nopriv_update_vote_counter', 'idea_push_update_vote_counter' );
+
+
+
+?>

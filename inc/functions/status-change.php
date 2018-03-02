@@ -22,76 +22,11 @@ function idea_push_when_post_is_updated($post_ID, $post_after, $post_before){
         //get the user who carried out the action - this is untested
         $currentUser = idea_push_check_if_non_logged_in_user_is_guest();
 
-        //if the statuses are different
-        //if theres no existing status meta this will fire because it returns false
-        if($existingStatus !== $newStatus){
 
-            $statusRenamed = str_replace('-','_',$newStatus);
+        //do common status change function which sends notifications and allows action hooks
+        idea_push_common_status($post_ID,$existingStatus,$newStatus,$currentUser);
+        
 
-            //lets do author notification first
-            if(isset($options['idea_push_notification_author_idea_change_'.$statusRenamed.'_enable'])){
-
-
-                $subject = idea_push_shortcode_replacement($post_ID, $options['idea_push_notification_author_idea_change_'.$statusRenamed.'_subject'],'');
-
-                $body = idea_push_shortcode_replacement($post_ID, $options['idea_push_notification_author_idea_change_'.$statusRenamed.'_content'],'');
-
-                $postAuthorId = get_post_field( 'post_author', $post_ID );
-                $postAuthor = get_user_by('id',$postAuthorId);
-                $postAuthorEmail = $postAuthor->user_email;
-
-                idea_push_send_email($postAuthorEmail,$subject,$body); 
-                
-                
-                do_action('idea_push_idea_status_change_author_notification',$post_ID,$postAuthorId,'SUBJECT: '.$options['idea_push_notification_author_idea_change_'.$statusRenamed.'_subject'].' CONTENT: '.$options['idea_push_notification_author_idea_change_'.$statusRenamed.'_content']);
-
-
-            }
-
-
-
-            //lets do our voters
-            if(isset($options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_enable'])){
-
-                //get positive voters
-                $positiveVoters = get_post_meta($post_ID,'up-voters',true);    
-
-                //split the string into an array
-                $positiveVotersArray = explode(',',$positiveVoters);
-
-
-                foreach($positiveVotersArray as $voter){
-
-                    if(strlen($voter)>0){
-
-                        $subject = idea_push_shortcode_replacement($post_ID, $options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_subject'],$voter);
-
-                        $body = idea_push_shortcode_replacement($post_ID, $options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_content'],$voter);
-
-                        //get voter email
-                        $voterEmail = get_user_by('id',$voter);    
-                        $voterEmail = $voterEmail->user_email;
-
-                        //send email to author on first publush
-                        idea_push_send_email($voterEmail,$subject,$body);  
-                    }
-
-
-                }
-                
-                do_action('idea_push_idea_status_change_voter_notification',$post_ID,'SUBJECT: '.$options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_subject'].' CONTENT: '.$options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_content']);
-
-
-            }
-            
-            do_action('idea_push_idea_status_change',$post_ID,$currentUser,'STATUS CHANGED FROM: '.$existingStatus.' TO: '.$newStatus);
-
-
-            //now lets change the current status meta value    
-            update_post_meta($post_ID,'current-status', $newStatus);
-
-
-        } //end if status has changed
         
         //if there are no votes, let's set this to 0
         $isThereAVote = get_post_meta($post_ID,'votes',true);
@@ -147,87 +82,17 @@ function idea_push_change_status(){
 
             $html .= idea_push_render_status($status,'EXCEPT');
             
-            
-            
-            
-            
+
             //lets do our notifications as well
             //lets check if the statuses are different
             
             $existingStatus = get_post_meta($ideaId,'current-status',true);
-                        
-            if($status !== $existingStatus){
-                
-                $statusRenamed = str_replace('-','_',$status);
-                
-                //lets do author notification first
-                if(isset($options['idea_push_notification_author_idea_change_'.$statusRenamed.'_enable'])){
-
-
-                    $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_author_idea_change_'.$statusRenamed.'_subject'],'');
-
-                    $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_author_idea_change_'.$statusRenamed.'_content'],'');
-
-                    $postAuthorId = get_post_field( 'post_author', $ideaId );
-                    $postAuthor = get_user_by('id',$postAuthorId);
-                    $postAuthorEmail = $postAuthor->user_email;
-
-                    idea_push_send_email($postAuthorEmail,$subject,$body);
-                    
-                    do_action('idea_push_idea_status_change_author_notification',$ideaId,$postAuthorId,'SUBJECT: '.$options['idea_push_notification_author_idea_change_'.$statusRenamed.'_subject'].' CONTENT: '.$options['idea_push_notification_author_idea_change_'.$statusRenamed.'_content']);
-
-
-                }
-
-                
-                //lets do our voters
-                if(isset($options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_enable'])){
-
-                    //get positive voters
-                    $positiveVoters = get_post_meta($ideaId,'up-voters',true);    
-
-                    //split the string into an array
-                    $positiveVotersArray = explode(',',$positiveVoters);
-
-
-                    foreach($positiveVotersArray as $voter){
-
-                        if(strlen($voter)>0){
-
-                            $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_subject'],$voter);
-
-                            $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_content'],$voter);
-
-                            //get voter email
-                            $voterEmail = get_user_by('id',$voter);    
-                            $voterEmail = $voterEmail->user_email;
-
-                            //send email to author on first publush
-                            idea_push_send_email($voterEmail,$subject,$body);  
-                        }
-
-
-                    }
-                    
-                    do_action('idea_push_idea_status_change_voter_notification',$ideaId,'SUBJECT: '.$options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_subject'].' CONTENT: '.$options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_content']);
-                    
-     
-                }
-                
-                
-                do_action('idea_push_idea_status_change',$ideaId,$currentUser,'STATUS CHANGED FROM: '.$existingStatus.' TO: '.$status);
-                
-                
-                
-                //now lets change the current status meta value    
-                update_post_meta($ideaId,'current-status', $status);
-                
-
-                
-            }
             
             
- 
+            //do common status change function which sends notifications and allows action hooks
+            idea_push_common_status($ideaId,$existingStatus,$status,$currentUser);
+            
+
         }
         
     }
@@ -238,6 +103,118 @@ function idea_push_change_status(){
 
 add_action( 'wp_ajax_change_status', 'idea_push_change_status' );
 add_action( 'wp_ajax_nopriv_change_status', 'idea_push_change_status' );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//this function is called in the above 2 functions because the above 2 functions have common tasks relating to when a status changes. One of the functions is called on demand when an admin changes the status from the front end on the single post page, and the other function fires when a post is updated
+function idea_push_common_status($ideaId,$oldStatus,$newStatus,$currentUser){
+    
+    //get the options
+    $options = get_option('idea_push_settings');
+    
+    if($newStatus !== $oldStatus){
+                
+        $statusRenamed = str_replace('-','_',$newStatus);
+        
+        
+        
+        
+        
+        //this action is used for the general status change and not the notifications like the above 2
+        do_action('idea_push_idea_status_change',$ideaId,$currentUser,$oldStatus.'|'.$newStatus);
+        
+        
+        
+        
+        
+        
+
+        //lets do author notification first
+        if(isset($options['idea_push_notification_author_idea_change_'.$statusRenamed.'_enable'])){
+
+
+            $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_author_idea_change_'.$statusRenamed.'_subject'],'');
+
+            $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_author_idea_change_'.$statusRenamed.'_content'],'');
+
+            $postAuthorId = get_post_field( 'post_author', $ideaId );
+            $postAuthor = get_user_by('id',$postAuthorId);
+            $postAuthorEmail = $postAuthor->user_email;
+
+            idea_push_send_email($postAuthorEmail,$subject,$body);
+
+            do_action('idea_push_idea_status_change_author_notification',$ideaId,$options['idea_push_notification_author_idea_change_'.$statusRenamed.'_subject'].'|'.$options['idea_push_notification_author_idea_change_'.$statusRenamed.'_content']);
+
+
+        }
+
+
+        //lets do our voters
+        if(isset($options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_enable'])){
+
+            //get positive voters
+            $positiveVoters = get_post_meta($ideaId,'up-voters',true);    
+
+            //split the string into an array
+            $positiveVotersArray = explode(',',$positiveVoters);
+
+
+            foreach($positiveVotersArray as $voter){
+
+                if(strlen($voter)>0){
+
+                    $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_subject'],$voter);
+
+                    $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_content'],$voter);
+
+                    //get voter email
+                    $voterEmail = get_user_by('id',$voter);    
+                    $voterEmail = $voterEmail->user_email;
+
+                    //send email to author on first publush
+                    idea_push_send_email($voterEmail,$subject,$body);  
+                }
+
+
+            }
+
+            do_action('idea_push_idea_status_change_voter_notification',$ideaId,$options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_subject'].'|'.$options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_content']);
+
+
+        }
+
+        
+
+        //now lets change the current status meta value    
+        update_post_meta($ideaId,'current-status', $newStatus);
+
+    }
+
+    //we dont need to return anything
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

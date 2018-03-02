@@ -17,7 +17,7 @@ $options = get_option('idea_push_settings');
         
         
         
-    <!-- welcome note -->         
+    <!-- welcome and pro note -->         
     <?php    
        
     
@@ -27,8 +27,20 @@ $options = get_option('idea_push_settings');
             
             <p>The plugin is brand spanking new so please be a little patient with things. I am committed to improving the plugin and taking on board ideas - no pun intended. If you do experience an issue please check out the <a class="open-tab" href="#ideapush-support">Support</a> tab and we\'ll try and resolve things. I would also be grateful if you could rate the plugin 5 stars, it\'s a nice way to say thank you! <a target="_blank" href="https://wordpress.org/support/plugin/idea-push/reviews/?rate=5#new-post"><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i></a></p> 
             ', 'ideapush' ) .' 
-        </div>';    
+        </div>'; 
         
+    global $ideapush_is_pro;
+        
+    if($ideapush_is_pro == 'NO'){    
+    echo '<div style="margin-top:20px; padding-bottom: 15px;" class="notice notice-success is-dismissible ideapush-welcome inline">
+            <h3>'.__( 'Upgrade to pro to get awesome features and unlimited boards', 'ideapush' ) .'</h3>
+            '.__( '<p>Upgrade to pro today for an introductory special of just $40! With the pro version of the plugin you can make as many boards as your heart desires. With IdeaPush Pro when users type in a new idea they will get live suggestions of ideas already submitted that relate to their new idea to minimise duplication. On the single idea page it also shows related ideas.</p><p>We have also just launched our brand new idea timeline for IdeaPush Pro which enables you to see all the history of an idea as well as add internal notes and send emails to voters and the idea author!</p> 
+            
+            <a target="_blank" href="https://northernbeacheswebsites.com.au/ideapush-pro/" class="button button-primary pro-button">GO PRO NOW</a>
+            
+            ', 'ideapush' ) .' 
+        </div>';     
+    }
     
     ?>    
         

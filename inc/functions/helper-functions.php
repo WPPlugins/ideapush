@@ -58,7 +58,7 @@ function idea_push_shortcode_replacement($ideaId,$setting,$voterId){
     // 7. replace vote count
     $setting = str_replace('[Vote Count]',get_post_meta($ideaId,'votes',true),$setting);
     
-    //do voter name replacement
+    // 8. do voter name replacement
     if(strlen($voterId)>0){
         
         $voter = get_user_by('id',$voterId);
@@ -70,6 +70,10 @@ function idea_push_shortcode_replacement($ideaId,$setting,$voterId){
         $setting = str_replace('[Voter Last Name]',$voter->last_name,$setting);
   
     }
+    
+    
+    // 9. replace the edit link
+    $setting = str_replace('[Idea Edit Link]',get_admin_url().'post.php?post='.$ideaId.'&action=edit',$setting);
     
 
     return $setting;

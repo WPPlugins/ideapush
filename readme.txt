@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 Requires at least: 4.0
 Tested up to: 4.9.4
-Stable tag: 1.2
+Stable tag: 1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,7 +68,7 @@ There are a few options for installing and setting up this plugin.
 
 == Frequently Asked Questions ==
 
-= Please check out the Support tab in the plugin settings =
+Please check out the Support tab in the plugin settings for FAQ's
 
 
 
@@ -87,6 +87,10 @@ There are a few options for installing and setting up this plugin.
 
 == Changelog ==
 
+= 1.3 =
+* Pro feature - added idea history, internal notes, and ad hoc emails
+* added specification for action hooks for other developers
+
 = 1.2 =
 * Added close button on search to clear input
 * Re-organised code
@@ -98,6 +102,10 @@ There are a few options for installing and setting up this plugin.
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.3 =
+* Pro feature - added idea history, internal notes, and ad hoc emails
+* added specification for action hooks for other developers
 
 = 1.2 =
 * Added close button on search to clear input

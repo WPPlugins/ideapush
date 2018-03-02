@@ -355,7 +355,7 @@ h1 {
 }
 
 
-#ideapush_settings_form .button-primary {
+#ideapush_settings_form .button-primary, .pro-button {
     display: inline-block !important;
     text-decoration: none !important;
     letter-spacing: 3px !important;
@@ -372,6 +372,8 @@ h1 {
     box-shadow: none !important;
     outline: 0px !important;
 }
+
+
 
 #ideapush_settings_form .button-primary:hover {
     opacity: .8;
@@ -707,4 +709,51 @@ h1 {
 
 .idea_page_idea_push_settings .slider.round {
     margin: 0px !important;
+}
+
+
+@media only screen and (min-width: 601px) {
+    .action-hook-column {
+        width: 33%;
+    }
+    .action-name-column {
+        width: 33%;
+    }
+    .action-parameters-column {
+        width: 33%;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .action-hook-column, .action-name-column, .action-parameters-column {
+        width: 100%;
+        display: block;
+    }
+}
+
+.action-reference-table {
+    width: 100%;
+    border-spacing: 0px !important;
+    table-layout: fixed;
+}
+
+.action-reference-table td, .action-reference-table th {
+    border-width: 0 1px 1px 0;
+    border-color: #ddd;
+    border-style: solid;
+}
+
+#ideapush_settings_form .action-reference-table th {
+    border-bottom: 2px solid #24292d;
+    padding: 5px !important;
+    word-wrap: break-word;
+}
+
+#ideapush_settings_form .action-reference-table td {
+    padding: 5px !important;
+    word-wrap: break-word;
+}
+
+.action-reference-table td:last-child, .action-reference-table th:last-child {
+    border-right: 0 !important;
 }

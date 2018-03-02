@@ -28,6 +28,9 @@ function idea_push_settings_init() {
 		'idea_push_notifications' 
 	);
     
+    
+    
+    //admin notification when idea is submitted
     add_settings_field( 
 		'idea_push_notification_idea_submitted','', 
 		'idea_push_notification_idea_submitted_render', 
@@ -36,12 +39,42 @@ function idea_push_settings_init() {
 	);
     
     add_settings_field( 
+		'idea_push_notification_idea_submitted_subject','', 
+		'idea_push_notification_idea_submitted_subject_render', 
+		'notifications', 
+		'idea_push_notifications' 
+	);
+    
+    add_settings_field( 
+		'idea_push_notification_idea_submitted_content','', 
+		'idea_push_notification_idea_submitted_content_render', 
+		'notifications', 
+		'idea_push_notifications' 
+	);
+    
+    
+    
+    //admin notification when idea is ready for review
+    add_settings_field( 
 		'idea_push_notification_idea_review','', 
 		'idea_push_notification_idea_review_render', 
 		'notifications', 
 		'idea_push_notifications' 
 	);
     
+    add_settings_field( 
+		'idea_push_notification_idea_review_subject','', 
+		'idea_push_notification_idea_review_subject_render', 
+		'notifications', 
+		'idea_push_notifications' 
+	);
+    
+    add_settings_field( 
+		'idea_push_notification_idea_review_content','', 
+		'idea_push_notification_idea_review_content_render', 
+		'notifications', 
+		'idea_push_notifications' 
+	);
     
     
     
@@ -561,6 +594,175 @@ function idea_push_ideapush_support_callback(){
                     </div>
                     
                     
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'I am a developer, can I hook into some of the events created by the plugin?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'Yes we have developed a variety of action hooks so you can hook into some of the events created by IdeaPush. Please use the below table to see the action details:', 'ideapush' ); ?>
+                        
+                        <br></br>
+                        <h3>Admin Notification Actions</h3>
+                        
+                        <table class="action-reference-table">
+                            <colgroup>
+                                <col class="action-hook-column">
+                                <col class="action-name-column">
+                                <col class="action-parameters-column">
+                            </colgroup>
+                            <tbody>
+                                <tr>
+                                    <th>Action Hook Purpose</th>
+                                    <th>Action Name</th>
+                                    <th>Action Parameters</th>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">Admin notification when idea is created</td>
+                                    <td class="action-name">idea_push_idea_created_admin_notification</td>
+                                    <td class="action-parameters">$newIdeaId, $content</td>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">Admin notification when vote threshold is reached</td>
+                                    <td class="action-name">idea_push_idea_review_admin_notification</td>
+                                    <td class="action-parameters">$ideaId, $content</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        
+                        <br></br>
+                        <h3>Author Notification Actions</h3>
+                        
+                        <table class="action-reference-table">
+                            <colgroup>
+                                <col class="action-hook-column">
+                                <col class="action-name-column">
+                                <col class="action-parameters-column">
+                            </colgroup>
+                            <tbody>
+                                <tr>
+                                    <th>Action Hook Purpose</th>
+                                    <th>Action Name</th>
+                                    <th>Action Parameters</th>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">Author notification when an idea is published</td>
+                                    <td class="action-name">idea_push_idea_created_published_author_notification</td>
+                                    <td class="action-parameters">$newIdeaId, $content</td>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">Author notification when an idea is pending review for admin approval</td>
+                                    <td class="action-name">idea_push_idea_created_reviewed_author_notification</td>
+                                    <td class="action-parameters">$newIdeaId, $content</td>
+                                </tr>
+                                
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">Author notification when an idea has been voted on</td>
+                                    <td class="action-name">idea_push_idea_vote_author_notification</td>
+                                    <td class="action-parameters">$ideaId, $content</td>
+                                </tr>
+                                
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">Author notification when a vote has been cast and it has now changed the status from open to reviewed</td>
+                                    <td class="action-name">idea_push_idea_vote_author_notification_review</td>
+                                    <td class="action-parameters">$ideaId, $content</td>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">Author notification when a status has changed</td>
+                                    <td class="action-name">idea_push_idea_status_change_author_notification</td>
+                                    <td class="action-parameters">$ideaId, $content</td>
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                
+                
+                
+                
+                        <br></br>
+                        <h3>Voter Notification Actions</h3>
+                        
+                        <table class="action-reference-table">
+                            <colgroup>
+                                <col class="action-hook-column">
+                                <col class="action-name-column">
+                                <col class="action-parameters-column">
+                            </colgroup>
+                            <tbody>
+                                <tr>
+                                    <th>Action Hook Purpose</th>
+                                    <th>Action Name</th>
+                                    <th>Action Parameters</th>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">Voter notification when they cast a vote for something that has reached the review stage</td>
+                                    <td class="action-name">idea_push_idea_vote_voter_notification</td>
+                                    <td class="action-parameters">$ideaId, $content</td>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">Voter notification when the idea they voted on changes status</td>
+                                    <td class="action-name">idea_push_idea_status_change_voter_notification</td>
+                                    <td class="action-parameters">$ideaId, $content</td>
+                                </tr>
+
+     
+                            </tbody>
+                        </table>
+            
+            
+                        <br></br>
+                        <h3>Other Actions</h3>
+                        
+                        <table class="action-reference-table">
+                            <colgroup>
+                                <col class="action-hook-column">
+                                <col class="action-name-column">
+                                <col class="action-parameters-column">
+                            </colgroup>
+                            
+                            <tbody>
+                                <tr>
+                                    <th>Action Hook Purpose</th>
+                                    <th>Action Name</th>
+                                    <th>Action Parameters</th>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">When status has changed</td>
+                                    <td class="action-name">idea_push_idea_status_change</td>
+                                    <td class="action-parameters">$ideaId, $currentUser, $content</td>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">When vote threshold has been achieved</td>
+                                    <td class="action-name">idea_push_idea_vote_threshold</td>
+                                    <td class="action-parameters">$ideaId, $content</td>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">When a vote has been cast</td>
+                                    <td class="action-name">idea_push_vote_cast</td>
+                                    <td class="action-parameters">$ideaId, $userId, $voteIntent, $ideaScoreNow, $voteThreshold</td>
+                                </tr>
+
+     
+                            </tbody>
+                        </table>
+                        <br></br>
+                        <?php _e( 'This specification is still being worked on so please expect changes to occur. Your feedback on this specification is welcome.', 'ideapush' ); ?>
+            
+ 
+                        
+                        
+                    </div>
+                    
+                    
                     
                 </div>  
                 <br></br>
@@ -695,12 +897,71 @@ function idea_push_tab_memory_render() {                                     ide
 }
 
 
-function idea_push_notification_idea_submitted_render() {                                     idea_push_settings_code_generator('idea_push_notification_idea_submitted','Receive admin notifications when any idea is submitted','','checkbox','','','','');   
+
+
+
+
+
+
+
+
+
+
+
+//administrator notification idea submitted
+
+function idea_push_notification_idea_submitted_render() {                                     idea_push_settings_code_generator('idea_push_notification_idea_submitted','Receive admin notifications when any idea is submitted','','checkbox','','','','enable-email-notification-checkbox');   
 }
 
-function idea_push_notification_idea_review_render() {                                     idea_push_settings_code_generator('idea_push_notification_idea_review','Receive admin notifications when an idea is ready for review','','checkbox','','','','');   
+   
+function idea_push_notification_idea_submitted_subject_render() { 
+    
+    $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
+    
+    idea_push_settings_code_generator('idea_push_notification_idea_submitted_subject','Email subject','','shortcode','A new idea has been created: [Idea Title]',$values,'','email-subject');  
 }
 
+function idea_push_notification_idea_submitted_content_render() { 
+    
+    $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name','Idea Edit Link');
+    
+    idea_push_settings_code_generator('idea_push_notification_idea_submitted_content','Email content','','shortcode','A new idea has been created by [Author First Name] [Author Last Name]: [Idea Title] and can be edited here: [Idea Edit Link]. Thank you',$values,'','email-content');  
+}
+
+    
+    
+    
+    
+
+//administrator notification idea ready for review
+
+function idea_push_notification_idea_review_render() {                                     idea_push_settings_code_generator('idea_push_notification_idea_review','Receive admin notifications when an idea is ready for review','','checkbox','','','','enable-email-notification-checkbox');   
+}
+
+
+function idea_push_notification_idea_review_subject_render() { 
+    
+    $values = array('Idea Title','Author First Name','Author Last Name','Vote Count','Board Name');
+    
+    idea_push_settings_code_generator('idea_push_notification_idea_review_subject','Email subject','','shortcode','[Idea Title] has reached the vote threshold',$values,'','email-subject');  
+}
+
+function idea_push_notification_idea_review_content_render() { 
+    
+    $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Vote Count','Board Name','Idea Edit Link');
+    
+    idea_push_settings_code_generator('idea_push_notification_idea_review_content','Email content','','shortcode','The idea [Idea Title] submitted by [Author First Name] [Author Last Name] has reached [Vote Count] so it\'s now ready to be reviewed: [Idea Edit Link]',$values,'','email-content');  
+}
+
+
+
+
+
+
+
+
+//author notifications
+//author idea created published
 function idea_push_notification_author_idea_created_published_enable_render() {  
     
     //($id,$label,$description,$type,$default,$parameter,$importantNote,$rowClass)
@@ -735,6 +996,7 @@ function idea_push_notification_author_idea_created_published_content_render() {
 
 
 
+//author idea created ready for review
 function idea_push_notification_author_idea_created_reviewed_enable_render() {  
     
     idea_push_settings_code_generator('idea_push_notification_author_idea_created_reviewed_enable','Author notification when idea is created and under review','','checkbox','','','','enable-email-notification-checkbox');   
@@ -755,13 +1017,6 @@ function idea_push_notification_author_idea_created_reviewed_content_render() {
     
     idea_push_settings_code_generator('idea_push_notification_author_idea_created_reviewed_content','Email content','','shortcode','Hi [Author First Name], your idea: [Idea Title] has been received and is currently undergoing review. Thank you',$values,'','email-content');  
 }
-
-
-
-
-
-
-
 
 
 

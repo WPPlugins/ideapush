@@ -190,33 +190,31 @@ function idea_push_submit_vote(){
             //change status from open to reviewed
             $returnVariable .= 'true|';   
 
-
+            
+            //lets do our standard action here
+            do_action('idea_push_idea_vote_threshold',$ideaId,$voteThreshold);
+            
+            
+            
             //send admin email if enabled in the settings
             if(isset($options['idea_push_notification_idea_review'])){
 
                 if(strlen($options['idea_push_notification_email'])>0 && strpos($options['idea_push_notification_email'], '@') !== FALSE){
 
                     $to = $options['idea_push_notification_email'];
-                    $subject = __( 'A new idea has reached the review stage', 'ideapush' );
+                    
+                    $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_idea_review_subject'],'');
 
-                    $postObject = get_post($ideaId);
-
-                    $body = '<strong>'.__( 'Idea Title:', 'ideapush' ).'</strong> </br>';
-
-                    $body .= '<a href="'.get_post_permalink($ideaId).'">'.stripslashes($postObject->post_title).'</a><br></br><br></br>';
-
-
-                    $body .= '<strong>'.__( 'Idea Content:', 'ideapush' ).'</strong> </br>';
-
-                    $body .= stripslashes($postObject->post_content).'<br></br><br></br>';
-
-                    $body .= '<a href="'.get_admin_url().'post.php?post='.$ideaId.'&action=edit">'.__( 'Edit the post here and change the status to either approved or declined', 'ideapush' ).'</a>';
+                    $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_idea_review_content'],'');
 
 
                     idea_push_send_email($to,$subject,$body); 
                     
                     
-                    do_action('idea_push_idea_review_admin_notification',$ideaId,'SUBJECT: A new idea has reached the review stage CONTENT: Idea Title: '.$postObject->post_title.' Idea Content: '.$postObject->post_content);
+                    
+                    do_action('idea_push_idea_review_admin_notification',$ideaId,$options['idea_push_notification_idea_review_subject'].'|'.$options['idea_push_notification_idea_review_content']);
+                    
+         
 
                 }
 
@@ -237,7 +235,7 @@ function idea_push_submit_vote(){
 
                 $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_author_idea_change_review_content'],'');
                 
-                do_action('idea_push_idea_vote_author_notification_review',$ideaId,$userId,'SUBJECT: '.$options['idea_push_notification_author_idea_change_review_subject'].' CONTENT: '.$options['idea_push_notification_author_idea_change_review_content']);
+                do_action('idea_push_idea_vote_author_notification_review',$ideaId,$options['idea_push_notification_author_idea_change_review_subject'].'|'.$options['idea_push_notification_author_idea_change_review_content']);
 
                 //send email to author on first publush
                 idea_push_send_email($postAuthorEmail,$subject,$body);  
@@ -270,13 +268,13 @@ function idea_push_submit_vote(){
                     }
                 }  
                 
-                do_action('idea_push_idea_vote_voter_notification',$ideaId,'SUBJECT: '.$options['idea_push_notification_voter_idea_change_review_subject'].' CONTENT: '.$options['idea_push_notification_voter_idea_change_review_content']);
+                do_action('idea_push_idea_vote_voter_notification',$ideaId,$options['idea_push_notification_voter_idea_change_review_subject'].'|'.$options['idea_push_notification_voter_idea_change_review_content']);
                 
                 
             }
 
             
-            do_action('idea_push_idea_vote_threshold',$ideaId,'STATUS CHANGED FROM: OPEN TO: REVIEWED');
+            
             
             
         } //end vote threshold reached 
@@ -298,9 +296,13 @@ function idea_push_submit_vote(){
             //send email to author on first publush
             idea_push_send_email($postAuthorEmail,$subject,$body);
             
-            do_action('idea_push_idea_vote_author_notification',$ideaId,$userId,'SUBJECT: '.$options['idea_push_notification_author_voter_voted_subject'].' CONTENT: '.$options['idea_push_notification_author_voter_voted_content']);
+            do_action('idea_push_idea_vote_author_notification',$ideaId,$options['idea_push_notification_author_voter_voted_subject'].'|'.$options['idea_push_notification_author_voter_voted_content']);
 
         }
+        
+        //we dont actually use this action but lets make it available
+        do_action('idea_push_vote_cast',$ideaId,$userId,$voteIntent,$ideaScoreNow,$voteThreshold);
+        
 
         echo $returnVariable;
         

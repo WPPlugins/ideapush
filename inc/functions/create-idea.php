@@ -149,7 +149,8 @@ function idea_push_create_idea(){
         }
 
 
-
+        //enable custom hook when idea is created
+        do_action('idea_push_after_idea_created',$newIdeaId,$userId,$title);
 
 
 
@@ -159,24 +160,16 @@ function idea_push_create_idea(){
             if(idea_push_is_email_valid($options['idea_push_notification_email'])){
 
                 $to = $options['idea_push_notification_email'];
-                $subject = __( 'A new idea has been submitted', 'ideapush' );
+                
+                
+                $subject = idea_push_shortcode_replacement($newIdeaId, $options['idea_push_notification_idea_submitted_subject'],'');
 
-
-                $body = '<strong>'.__( 'Idea Title:', 'ideapush' ).'</strong> </br>';
-
-                $body .= '<a href="'.get_post_permalink($newIdeaId).'">'.stripslashes($title).'</a><br></br><br></br>';
-
-
-                $body .= '<strong>'.__( 'Idea Content:', 'ideapush' ).'</strong> </br>';
-
-                $body .= stripslashes($description).'<br></br><br></br>';
-
-                $body .= '<a href="'.get_admin_url().'post.php?post='.$newIdeaId.'&action=edit">'.__( 'Edit the post here', 'ideapush' ).'</a>';
-
+                $body = idea_push_shortcode_replacement($newIdeaId, $options['idea_push_notification_idea_submitted_content'],'');
+                
 
                 idea_push_send_email($to,$subject,$body);  
                 
-                do_action('idea_push_idea_created_admin_notification',$newIdeaId,'SUBJECT: A new idea has been submitted CONTENT: Idea Title: '.$title.' Idea Content: '.$description);
+                do_action('idea_push_idea_created_admin_notification',$newIdeaId,$options['idea_push_notification_idea_submitted_subject'].'|'.$options['idea_push_notification_idea_submitted_content']);
                 
 
             }
@@ -204,7 +197,7 @@ function idea_push_create_idea(){
             //send email to author on first publush
             idea_push_send_email($authorEmail,$subject,$body);  
             
-            do_action('idea_push_idea_created_published_author_notification',$newIdeaId,$userId,'SUBJECT: '.$options['idea_push_notification_author_idea_created_published_subject'].' CONTENT: '.$options['idea_push_notification_author_idea_created_published_content']);
+            do_action('idea_push_idea_created_published_author_notification',$newIdeaId,$options['idea_push_notification_author_idea_created_published_subject'].'|'.$options['idea_push_notification_author_idea_created_published_content']);
             
         }
 
@@ -218,15 +211,14 @@ function idea_push_create_idea(){
             //send email to author on first publush
             idea_push_send_email($authorEmail,$subject,$body);
             
-            do_action('idea_push_idea_created_reviewed_author_notification',$newIdeaId,$userId,'SUBJECT: '.$options['idea_push_notification_author_idea_created_reviewed_subject'].' CONTENT: '.$options['idea_push_notification_author_idea_created_reviewed_content']);
+            do_action('idea_push_idea_created_reviewed_author_notification',$newIdeaId,$options['idea_push_notification_author_idea_created_reviewed_subject'].'|'.$options['idea_push_notification_author_idea_created_reviewed_content']);
             
             
 
         }
         
         
-        //enable custom hook when idea is created
-        do_action('idea_push_after_idea_created',$newIdeaId,$userId,$title);
+        
 
         
         

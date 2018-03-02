@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 Requires at least: 4.0
 Tested up to: 4.9.4
-Stable tag: 1.3
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,11 +43,16 @@ Each idea has its own page and for administrators quick action buttons can bring
 * The plugin tightly integrates with existing WordPress functions
 * Translate certain ideas in the plugin settings and translate the rest using Poedit
 * Enable or disable comments for ideas
+* An array of action hooks for other developers to sink their teeth into
 
 = Upgrade to pro =
 Upgrade to pro to unlock multiple boards and our powerful idea suggestion system to minimise duplicate ideas. The pro version also shows related ideas at the bottom of the single idea page.
 
+Now in version 1.3 you can see a the ideas history on the idea edit page and you can add internal notes to the timeline. Keep voters or the author informed on updates to the idea with the ability to send emails from the idea edit screen.
+
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
+
+Learn more: https://northernbeacheswebsites.com.au/ideapush-pro/
 
 
 == Installation ==
@@ -87,6 +92,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 == Changelog ==
 
+= 1.4 =
+* Fixed links to WordPress.org
+
 = 1.3 =
 * Pro feature - added idea history, internal notes, and ad hoc emails
 * added specification for action hooks for other developers
@@ -102,6 +110,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.4 =
+* Fixed links to WordPress.org
 
 = 1.3 =
 * Pro feature - added idea history, internal notes, and ad hoc emails

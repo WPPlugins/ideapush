@@ -36,7 +36,12 @@ function idea_push_form_render_output($boardNumber){
 
             $html .= '<div class="user-profile-container">';
                 $html .= '<img class="user-profile-image" src="'.esc_url(idea_push_get_user_avatar($currentUserId)).'" />';
-
+                
+                //do admin star            
+                if(idea_push_is_user_admin($currentUserId)){
+                    $html .= '<span class="admin-star-outer-large"><i class="fa fa-star admin-star-icon-large" aria-hidden="true"></i></span>';    
+                }
+            
                 $html .= '<a class="user-profile-name" href="'.esc_url(get_site_url()).'/author/'.$userObject->user_login.'/?post_type=idea">'.esc_html($userObject->first_name).'</a>'; 
 
             $html .= '</div>';

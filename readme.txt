@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 Requires at least: 4.0
 Tested up to: 4.9.4
-Stable tag: 1.4
+Stable tag: 1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,7 +33,7 @@ The admin interface is well organised and provides extensive options for customi
 Statuses keep your ideas organised and logical within a typical development workflow. Ideas when created are set to open and are set to reviewed when the vote goal has been reached and can then be changed to approved or declined and then to in progress and completed. Ideas can be edited in the backend like any other WordPress post. Optionally, tags can be used as a secondary categorisation method to better manage ideas.
 
 = Beautiful, dynamic and intuitive user interface =
-Great attention to detail has been made to bring the frontend design to a professional level. IdeaPush is a dynamic Ajax powered interface so ideas move up and down as a vote gets cast. When ideas are sorted to show ideas by the most popular, recent, trending or just your own ideas, new ideas are fetched. Ideas can also be filtered by status or tags to create specific lookups of ideas. 
+Great attention to detail has been made to bring the frontend design to a professional level. IdeaPush is a dynamic Ajax powered interface so ideas move up and down as a vote gets cast. When ideas are sorted to show ideas by the most popular, recent, trending, your own ideas or ideas you have voted on, new ideas are fetched. Ideas can also be filtered by status or tags to create specific lookups of ideas. 
 
 Or better yet, use our super powerful live search filter to search idea titles, content, authors and tags with search phrase highlighting.
 
@@ -92,6 +92,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 == Changelog ==
 
+= 1.5 =
+* Improved UI of All Ideas admin page
+
 = 1.4 =
 * Fixed links to WordPress.org
 
@@ -110,6 +113,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.5 =
+* Improved UI of All Ideas admin page
 
 = 1.4 =
 * Fixed links to WordPress.org

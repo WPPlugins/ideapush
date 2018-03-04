@@ -77,6 +77,9 @@ function idea_push_single_page_below_title($ideaId){
         .single-idea .ui-button, .single-idea .ui-button:hover, .single-idea .ui-button:focus  {background: '.$primaryColor.'; border-color: '.$primaryColor.';}
 
         .single-idea .close-button {color: '.$primaryColor.';, border-color: '.$primaryColor.';}
+        
+        .admin-star-outer {background: '.$primaryColor.';}
+        
         </style>';
     
     

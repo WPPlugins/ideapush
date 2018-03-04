@@ -1,9 +1,9 @@
 <?php
 /*
-*		Plugin Name: IdeaPush
+*		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 1.4
+*		Version: 1.5
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -225,6 +225,7 @@ function idea_push_create_taxonomy_status() {
     'hierarchical' => true,
     'labels' => $labels,
     'show_ui' => true,
+    'show_in_quick_edit' => false,  
     'show_in_menu' => false,
     'show_in_nav_menus' => false,
     'show_admin_column' => true,
@@ -621,7 +622,220 @@ add_filter( 'body_class', 'idea_push_add_body_class' );
 
 
 
+//add notification icon to menu item
 
+add_action( 'admin_menu', 'idea_push_menu_bubble' );
+
+function idea_push_menu_bubble() {
+  global $menu;
+
+  $count = idea_push_count_pending_ideas() + idea_push_count_ideas_review_status();
+
+
+  if ($count > 0) {
+
+    foreach ( $menu as $key => $value ) {
+
+      if ( $menu[$key][2] == 'edit.php?post_type=idea' ) {
+
+        $menu[$key][0] .= ' <span class="update-plugins"><span class="plugin-count">' . $count . '</span></span>';
+
+        return;
+      }
+    }
+  }
+}
+
+
+function idea_push_above_all_ideas_table() {
+        
+    $screen = get_current_screen();
+    
+    if ( $screen->id == 'edit-idea' ) {
+        
+        echo '<style>
+        
+        .idea-tasks div {
+            display: inline-block;
+            background: #fff;
+            padding: 10px;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            margin-right: 10px;
+            margin-top: 10px;
+            margin-bottom: -10px;
+        
+        }
+        
+        .idea-tasks a {
+            text-decoration: none;
+        
+        }
+        
+        .pending-count, .reviewed-count {
+            display: inline-block;
+            vertical-align: top;
+            margin: 1px 0 0 5px;
+            padding: 0 5px;
+            min-width: 7px;
+            height: 17px;
+            border-radius: 11px;
+            background-color: #ca4a1f;
+            color: #fff;
+            font-size: 9px;
+            line-height: 17px;
+            text-align: center;
+            z-index: 26;
+            
+        }
+        
+        .column-status .open {
+            background-color: #4eb5e1;
+            color: #fff !important;
+        }
+        
+        .column-status .in-progress {
+            background-color: #a7a9ac;
+            color: #fff !important;
+        }
+        
+        
+        .column-status .completed {
+            background-color: #414042;
+            color: #fff !important;
+        }
+        
+        .column-status .reviewed {
+            background-color: #fbbf67;
+            color: #fff !important;
+        }
+        
+        .column-status .approved {
+            background-color: #5eb46a;
+            color: #fff !important;
+        }
+        
+        .column-status .declined {
+            background-color: #f05d55;
+            color: #fff !important;
+        }
+        
+        
+        .column-status a {
+            
+            text-transform: uppercase;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            font-size: smaller;
+        }
+        
+        </style>';
+        
+        $pendingEditPage = get_admin_url().'edit.php?post_status=pending&post_type=idea';
+        $reviewEditPage = get_admin_url().'edit.php?post_type=idea&status=reviewed';
+        
+        $countPendingIdeas = idea_push_count_pending_ideas();
+        $countReviewStatus = idea_push_count_ideas_review_status();
+        
+        
+        echo '<div class="idea-tasks">';
+        
+            if($countPendingIdeas > 0){
+                echo '<div class="pending-approval">';
+                    echo '<a href="'.$pendingEditPage.'" class="pending-count-description">'.__( 'Ideas Pending Release', 'ideapush' ).'</a>';
+                    echo '<span class="pending-count">'.$countPendingIdeas.'</span>';
+                echo '</div>';
+            }
+        
+            if($countReviewStatus > 0){
+                echo '<div class="reviewed-status">';
+                    echo '<a href="'.$reviewEditPage.'" class="reviewed-count-description">'.__( 'Ideas Needing Review', 'ideapush' ).'</a>';
+                    echo '<span class="reviewed-count">'.$countReviewStatus.'</span>';
+                echo '</div>';
+            }
+        
+        echo '</div>';
+        
+        
+    }
+    
+ 
+}
+add_action( 'admin_notices', 'idea_push_above_all_ideas_table' );
+
+
+
+
+
+add_filter( 'manage_edit-idea_columns', 'mycustomposttype_columns_definition' ) ;
+
+
+function mycustomposttype_columns_definition( $columns ) {
+    
+  $columns['votes'] = __( 'Votes' ); 
+  unset( $new['taxonomy-status'] );    
+  $columns['status'] = __( 'Status' ); 
+    
+  $customOrder = array('cb','title', 'author','taxonomy-boards' ,'status','taxonomy-tags','votes', 'comments','date');
+
+
+  foreach ($customOrder as $colname)
+    $new[$colname] = $columns[$colname];    
+  return $new;
+}
+
+
+
+
+add_action( 'manage_idea_posts_custom_column' , 'idea_push_vote_column_content', 10, 2 );
+
+function idea_push_vote_column_content( $column, $post_id ) {
+  switch ( $column ) {
+
+    // display a thumbnail photo
+    case 'votes' :
+      echo get_post_meta( $post_id , 'votes' , true ); 
+      break;
+    case 'status' :
+      $getTerms = get_the_terms( $post_id, 'status' );  
+          
+    foreach($getTerms as $term) {
+        $status = $term->name;    
+    }      
+          
+    $className = strtolower($status);   
+    $className = str_replace(" ","-",$className);   
+          
+      echo '<a class="'.$className.'" href="'.get_admin_url().'edit.php?post_type=idea&status='.$className.'">'.$status.'</a>';
+      break;
+
+  }
+}
+
+
+add_filter( 'manage_edit-idea_sortable_columns', 'idea_push_sortable_vote_column' );
+
+function idea_push_sortable_vote_column( $columns ) {
+    $columns['votes'] = 'votes';    
+    return $columns;
+}
+
+
+add_action( 'pre_get_posts', 'idea_push_custom_orderby' );
+
+function idea_push_custom_orderby( $query ) {
+    if ( ! is_admin() )
+    return;
+
+    $orderby = $query->get( 'orderby');
+
+    if ( 'votes' == $orderby ) {
+        $query->set( 'meta_key', 'votes' );
+        $query->set( 'orderby', 'meta_value_num' );
+    }
+    
+}
 
 
 

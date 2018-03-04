@@ -577,8 +577,14 @@ jQuery(document).ready(function ($) {
                             $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-o-down').addClass('fa-thumbs-down');
                         }
 
-
-
+                      
+                        
+                        //if the view is 'My Voted' then if the vote is negative remove it from the view
+                        if($('.ideapush-sort').val() == 'my-voted' && (scenarioUtilised == 4 || scenarioUtilised == 6 || scenarioUtilised == 1 || scenarioUtilised == 2)){
+                            $(this).parent().parent().parent().slideUp();          
+                            
+                        }
+                        
 
 
                         //if status changed remove the item

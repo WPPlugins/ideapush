@@ -365,6 +365,58 @@ add_action( 'wp_ajax_nopriv_form_render', 'idea_push_form_render' );
 
 
 
+//function to count posts pending status
+function idea_push_count_pending_ideas() {
+    
+    $args = array(
+        'numberposts'   => -1,
+        'post_type'     => 'idea',
+        'post_status'   => 'pending',
+    );
+    
+    $count_posts = count( get_posts( $args ) ); 
+    return $count_posts;
+}
+
+//function to count posts pending status
+function idea_push_count_ideas_review_status() {
+    
+    $args = array(
+        'numberposts'   => -1,
+        'post_type'     => 'idea',
+        'post_status'   => 'publish',
+        'tax_query' => array(
+            array(
+                'taxonomy' => 'status',
+                'field'    => 'slug',
+                'terms'    => array('reviewed')
+            )
+        )
+    );
+    
+    $count_posts = count( get_posts( $args ) ); 
+    return $count_posts;
+}
+
+
+
+//gets board id from post id
+function idea_push_is_user_admin($userId){
+    
+    $user = get_user_by('id', $userId);
+    
+    $userRoles = $user->roles;   
+    
+    if(in_array('administrator',$userRoles)){     
+        return true;
+    } else {
+        return false;
+    }
+
+}
+
+
+
 
 
 ?>

@@ -75,6 +75,8 @@ function idea_push_board_shortcode($atts) {
             
             .idea-push .close-button {color: '.$primaryColor.';, border-color: '.$primaryColor.';}
             
+            .admin-star-outer,.admin-star-outer-large {background: '.$primaryColor.';}
+            
             
             </style>';
             
@@ -124,9 +126,9 @@ function idea_push_board_shortcode($atts) {
                     $html .= '<ul class="dynamic-idea-listing" data="'.esc_attr($boardId).'">';
             
                         //here is where we call the standard function which gets the post according to the criteria set in the header
-                        if($defaultShowing == "Popular" || $defaultShowing == "Recent" || $defaultShowing == "Trending"){
+                        if($defaultShowing == "Popular" || $defaultShowing == "Recent" || $defaultShowing == "Trending" || $defaultShowing == "My Voted"){
                         
-                            $defaultShowing = strtolower($defaultShowing);
+                            $defaultShowing = str_replace(" ","-",strtolower($defaultShowing));
                             
                         } else {
                             //get current user

@@ -73,6 +73,8 @@ function idea_push_header_render_output($boardNumber,$showing){
             //only show this option if logged in
             if($currentUserId !== false){
                 $html .= '<option value="'.$currentUserId.'" '.idea_push_check_default_showing('My',$defaultShowing).'>My</option>';
+                
+                $html .= '<option value="my-voted" '.idea_push_check_default_showing('My Voted',$defaultShowing).'>My Voted</option>';
             }
 
 

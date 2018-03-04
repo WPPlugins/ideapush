@@ -18,7 +18,7 @@
         $html = '';
         
         //work out the order
-        if($order=='recent'){
+        if($order=='recent' || $order=='my-voted'){
             $ideaOrder = 'publish_date';
             $ideaOrderSort = 'DESC';
             $metaKey = '';
@@ -156,6 +156,39 @@
         
         //$boardId,'popular','open','all'
         foreach($ideaPosts as $ideaPost){
+        
+             
+        //if the order is set to my-voted then check to see if current user is a positive voter of the id    
+        if($order=='my-voted'){
+            
+            //get positive voters of idea
+            $positiveVoters = get_post_meta($ideaPost->ID,'up-voters',true);
+            
+            
+            //split the string into an array
+            $positiveVotersArray = explode(',',$positiveVoters);
+            
+            //get current user id
+            $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
+            
+            if(!in_array($currentUserId,$positiveVotersArray)){
+                
+                
+                continue;    
+            } 
+
+ 
+        }    
+            
+          
+            
+            
+            
+            
+            
+            
+            
+            
             $html .= '<li class="idea-item">';
             
                 //left side
@@ -198,7 +231,25 @@
                     $html .= '</div>';
                 $html .= '</div>';
             
-            $html .= '</li>';    
+            $html .= '</li>';  
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
             
         }
         
@@ -288,7 +339,13 @@
         //author
         $html .= '<div class="idea-author-container">';
             $html .= '<img class="idea-author-profile-image" src="'.esc_url(idea_push_get_user_avatar(get_the_author_meta('ID',$ideaPost->post_author))).'" />';
-
+        
+            //do admin star            
+            if(idea_push_is_user_admin(get_the_author_meta('ID',$ideaPost->post_author))){
+                $html .= '<span class="admin-star-outer"><i class="fa fa-star admin-star-icon" aria-hidden="true"></i></span>';    
+            }
+            
+        
             $html .= '<a href="'.esc_url(get_site_url()).'/author/'.get_the_author_meta('user_login',$ideaPost->post_author).'/?post_type=idea" class="idea-author">'.esc_html(get_the_author_meta('first_name',$ideaPost->post_author)).'</a>';
         $html .= '</div>';
 

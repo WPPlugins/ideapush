@@ -155,11 +155,13 @@ function idea_push_single_page_below_title($ideaId){
     if(current_user_can('administrator')){
         $custom_content .= '<div class="idea-item-admin-functions">';
             //add admin stuff here
+            $custom_content .= '<div class="idea-item-admin-functions-title-area">';
+                $custom_content .= '<h3 class="admin-functions-heading">'.__( 'Admin Functions', 'ideapush' ).'</h3>';
 
-            $custom_content .= '<h3 class="admin-functions-heading">'.__( 'Admin Functions', 'ideapush' ).'</h3>';
-
-            $custom_content .= '<span class="admin-functions-disclaimer">'.__( 'These quick admin functions are only available to admin users.', 'ideapush' ).'</span>';
-
+                $custom_content .= '<span class="admin-functions-disclaimer">'.__( 'These quick admin functions are only available to admin users.', 'ideapush' ).'</span>';
+            $custom_content .= '</div>';
+            
+            
             $custom_content .= '<div class="idea-statuses-listing">';
                 $custom_content .= __( 'Change status:', 'ideapush' ).' <span class="status-listing-container">'.idea_push_render_status($getStatus[0]->slug,"EXCEPT");
             $custom_content .= '</span></div>';    

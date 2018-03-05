@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 Requires at least: 4.0
 Tested up to: 4.9.4
-Stable tag: 1.6
+Stable tag: 1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,6 +92,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 == Changelog ==
 
+= 1.7 =
+* New archive template for tags
+
 = 1.6 =
 * Changes to CSS
 
@@ -116,6 +119,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.7 =
+* New archive template for tags
 
 = 1.6 =
 * Changes to CSS

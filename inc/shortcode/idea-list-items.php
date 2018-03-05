@@ -380,7 +380,7 @@
             
             
             
-            $html .= '<a class="idea-item-comments '.esc_html($commentClass).'" href="'.esc_url($commentLink).'">'.esc_html($ideaPost->comment_count).' <i class="fa fa-comment-o" aria-hidden="true"></i></a>';
+            $html .= '<a class="idea-item-comments '.esc_html($commentClass).'" href="'.esc_url($commentLink).'">'.esc_html($ideaPost->comment_count).'<i class="fa fa-comment-o comments-icon" aria-hidden="true"></i></a>';
         }
 
         $html .= '</div>';

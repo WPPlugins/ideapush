@@ -400,7 +400,7 @@ function idea_push_count_ideas_review_status() {
 
 
 
-//gets board id from post id
+//checks whether user is an admin
 function idea_push_is_user_admin($userId){
     
     $user = get_user_by('id', $userId);

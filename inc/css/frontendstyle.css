@@ -32,9 +32,11 @@
         margin-left: 40px;     
     }
     
+/*
     .ideapush-idea-search {
         float: right;
     }
+*/
  
 }
 
@@ -250,6 +252,7 @@
     margin-top: 20px; 
     border-width: 0px;
     cursor: pointer;
+    box-sizing: border-box !important;
 }
 
 .ideapush-container .submit-new-idea i {
@@ -482,7 +485,7 @@
     border: 2px solid #ededee;   
     font-family: inherit;
     padding: 10px 10px;
-    box-sizing: border-box;
+    box-sizing: border-box !important;
     width: 100%;
     font-size: inherit;
 }
@@ -622,7 +625,7 @@ content: '';
 
 
 
-.idea-push .ui-dialog-content input, .single-idea .ui-dialog-content input {
+.ideapush-dialog .ui-dialog-content input, .single-idea .ui-dialog-content input {
     margin-bottom: 10px !important;
     background-color: white !important;
     border-radius: 4px !important;
@@ -632,18 +635,18 @@ content: '';
 
 
 
-.idea-push .ui-dialog-titlebar, .single-idea .ui-dialog-titlebar  {
+.ideapush-dialog .ui-dialog-titlebar, .single-idea .ui-dialog-titlebar  {
     font-weight: 300 !important;
     font-size: 24px !important;
     line-height: 1.4;
 }
 
-.idea-push .ui-dialog-content, .single-idea .ui-dialog-content {
+.ideapush-dialog .ui-dialog-content, .single-idea .ui-dialog-content {
     margin-top: 20px;
     margin-bottom: 20px;
 }
 
-.idea-push .ui-dialog, .single-idea .ui-dialog {
+.ideapush-dialog, .single-idea .ui-dialog {
     background: white;
     padding: 20px;
     border-radius: 6px;
@@ -652,7 +655,7 @@ content: '';
     
 }
 
-.idea-push .ui-button, .single-idea .ui-button {
+.ideapush-dialog .ui-button, .single-idea .ui-button {
     display: inline-block;
     text-decoration: none;
     color: #fff;
@@ -670,15 +673,15 @@ content: '';
     border-style: solid;
 }
 
-.idea-push .ui-dialog-titlebar-close, .single-idea .ui-dialog-titlebar-close {
+.ideapush-dialog .ui-dialog-titlebar-close, .single-idea .ui-dialog-titlebar-close {
     display: none !important;
 }
 
-.idea-push .close-button, .single-idea .close-button {
+.ideapush-dialog .close-button, .single-idea .close-button {
     background: white !important;
 }
 
-.idea-push .ui-button, .single-idea .ui-button {
+.ideapush-dialog .ui-button, .single-idea .ui-button {
     margin-right: 10px;
 }
 
@@ -753,7 +756,7 @@ content: '';
     background: #fff;
     padding: 7px 10px;
     border-radius: 4px;
-    border: 2px dashed #e0e0e3 !important;
+    border: 2px solid #ededee !important;
     width: 100%;
     display: block;
     text-align: center;

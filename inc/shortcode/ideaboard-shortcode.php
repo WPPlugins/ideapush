@@ -71,9 +71,9 @@ function idea_push_board_shortcode($atts) {
             
             .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover {color: '.$primaryColor.'; border-color: '.$primaryColor.';}
             
-            .idea-push .ui-button,.idea-push .ui-button:hover,.idea-push .ui-button:focus  {background: '.$primaryColor.'; border-color: '.$primaryColor.';}
+            .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus  {background: '.$primaryColor.'; border-color: '.$primaryColor.';}
             
-            .idea-push .close-button {color: '.$primaryColor.';, border-color: '.$primaryColor.';}
+            .ideapush-dialog .close-button {color: '.$primaryColor.';, border-color: '.$primaryColor.';}
             
             .admin-star-outer,.admin-star-outer-large {background: '.$primaryColor.';}
             

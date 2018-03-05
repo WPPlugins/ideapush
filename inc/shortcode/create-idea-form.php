@@ -25,7 +25,7 @@ function idea_push_form_render_output($boardNumber){
     
     $html = '';
 
-    $html .= '<form class="ideapush-form-inner">';
+    $html .= '<div class="ideapush-form-inner">';
 
     //lets get the users info if they exist
 
@@ -119,9 +119,18 @@ function idea_push_form_render_output($boardNumber){
             $html .= '<input class="ideapush-form-idea-tags" placeholder="'.$ideaTagsPlaceholder.'"></input>';    
         }
 
+    
+    
+    
+    
+    
+    
+    
         //idea attachment
         if($showAttachments == 'Yes'){
 
+       
+            
             if(strlen($options['idea_push_attachment_text'])>0){
                 $attachmentText = esc_html($options['idea_push_attachment_text']);    
             } else {
@@ -130,9 +139,23 @@ function idea_push_form_render_output($boardNumber){
 
             
             
-            $html .= '<input class="ideapush-form-idea-attachment" type="file" name="fileToUpload" id="fileToUpload" accept=".jpg, .jpeg, .png, .gif"><label class="ideapush-form-idea-attachment-label" for="fileToUpload"><i class="fa fa-picture-o" aria-hidden="true"></i> '.$attachmentText.'</label>';
+            
+            $html .= '<input class="ideapush-form-idea-attachment" type="file" name="fileToUpload" id="fileToUpload" accept=".jpg, .jpeg, .png, .gif">';
+            
+            $html .= '<label class="ideapush-form-idea-attachment-label" for="fileToUpload"><i class="fa fa-picture-o" aria-hidden="true"></i> '.$attachmentText.'</label>';
+            
+            
+
 
         }
+    
+    
+    
+    
+    
+    
+    
+    
 
 
         //button
@@ -156,7 +179,11 @@ function idea_push_form_render_output($boardNumber){
         $html .= '<span class="idea-publish-loading" style="display:none;">'.__( 'Hold on', 'ideapush' ).' <i class="fa fa-spinner idea-publish-loading-icon" aria-hidden="true"></i></span>';
     
     
-    $html .= '</form>'; //end inner
+    $html .= '</div>'; //end inner
+    
+    
+    
+    
 
     return $html;
     

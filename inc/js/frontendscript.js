@@ -1,5 +1,9 @@
 jQuery(document).ready(function ($) {
-       
+    
+    
+
+    
+    
     
  
     //do scroll reveal for ideas
@@ -384,6 +388,7 @@ jQuery(document).ready(function ($) {
                     title: title,
                     closeOnEscape: true,
                     modal: true,
+                    dialogClass: 'ideapush-dialog',
                     close: function() {
                         $(this).dialog('destroy').remove();
                     },
@@ -507,6 +512,7 @@ jQuery(document).ready(function ($) {
                             title: title,
                             closeOnEscape: true,
                             modal: true,
+                            dialogClass: 'ideapush-dialog',
                             close: function() {
                                 $(this).dialog('destroy').remove();
                             },
@@ -888,6 +894,7 @@ jQuery(document).ready(function ($) {
                 title: title,
                 closeOnEscape: true,
                 modal: true,
+                dialogClass: 'ideapush-dialog',
                 close: function() {
                     $(this).dialog('destroy').remove();
                 },
@@ -1036,6 +1043,7 @@ jQuery(document).ready(function ($) {
                         title: title,
                         closeOnEscape: true,
                         modal: true,
+                        dialogClass: 'ideapush-dialog',
                         close: function() {
                             $(this).dialog('destroy').remove();
                         },
@@ -1085,6 +1093,7 @@ jQuery(document).ready(function ($) {
                         title: title,
                         closeOnEscape: true,
                         modal: true,
+                        dialogClass: 'ideapush-dialog',
                         close: function() {
                             $(this).dialog('destroy').remove();
                         },
@@ -1148,6 +1157,7 @@ jQuery(document).ready(function ($) {
                 title: title,
                 closeOnEscape: true,
                 modal: true,
+                dialogClass: 'ideapush-dialog',
                 close: function() {
                     $(this).dialog('destroy').remove();
                 },
@@ -1189,6 +1199,7 @@ jQuery(document).ready(function ($) {
                                 title: title,
                                 closeOnEscape: true,
                                 modal: true,
+                                dialogClass: 'ideapush-dialog',
                                 close: function() {
                                     $(this).dialog('destroy').remove();
                                 },

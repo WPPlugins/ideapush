@@ -203,11 +203,22 @@
                 $html .= '<div class="idea-item-right">';
                 
                     $html .= '<div class="idea-item-right-inner">';
+                        
+            
+                            
                     
                         //title
-                        $html .= '<a href="'.esc_url(get_post_permalink($ideaPost->ID)).'" class="idea-title">'.esc_html($ideaPost->post_title).'</a>';
-                
-                        
+                        //if pro option is set
+                        if(!isset($options['idea_push_disable_single_idea_page']) || $options['idea_push_disable_single_idea_page'] !== "1"){
+                            $html .= '<a href="'.esc_url(get_post_permalink($ideaPost->ID)).'" class="idea-title">';
+                        } else {
+                             $html .= '<a class="idea-title">';    
+                        }
+            
+                        $html .= esc_html($ideaPost->post_title);
+                        $html .= '</a>';    
+
+
                         //get the meta
                         $html .= idea_push_get_idea_meta($ideaPost,$status,$boardSettings);
                         
@@ -215,13 +226,32 @@
                         
                         //get the content
                         $html .= '<div class="idea-item-content-container">';
+                        
+                        if(!isset($options['idea_push_disable_single_idea_page']) || $options['idea_push_disable_single_idea_page'] !== "1"){
+                             
                             if(strlen($ideaPost->post_content)>200){
                                 $readMore = '... <a class="idea-read-more" href="'.esc_url(get_post_permalink($ideaPost->ID)).'">'.__('Read more','ideapush').'...</a>';
                             } else {
                                 $readMore = '';   
                             }
     
-                            $html .= '<span class="idea-item-content">'.substr(esc_html($ideaPost->post_content),0,200).'</span>'.$readMore;
+                            $html .= '<span class="idea-item-content">'.substr(strip_tags($ideaPost->post_content),0,200).'</span>'.$readMore;     
+                        } else {
+                            
+                            $html .= '<div id="ideaReadMoreText" style="display: none;">'.__('Read more','ideapush').'</div>';
+                            
+                            $html .= '<div id="ideaReadLessText" style="display: none;">'.__('Read less','ideapush').'</div>';
+                            
+                            $html .= '<span class="idea-item-content idea-item-content-read-more">'.strip_tags($ideaPost->post_content).'</span>';    
+                            
+                        }
+                        
+            
+            
+                            
+            
+            
+            
                         $html .= '</div>';
     
                 
@@ -379,8 +409,20 @@
             }
             
             
+            if(!isset($options['idea_push_disable_single_idea_page']) || $options['idea_push_disable_single_idea_page'] !== "1"){
+                $html .= '<a class="idea-item-comments '.esc_html($commentClass).'" href="'.esc_url($commentLink).'">';  
+            } else {
+                $html .= '<a class="idea-item-comments '.esc_html($commentClass).'" >';     
+            }
             
-            $html .= '<a class="idea-item-comments '.esc_html($commentClass).'" href="'.esc_url($commentLink).'">'.esc_html($ideaPost->comment_count).'<i class="fa fa-comment-o comments-icon" aria-hidden="true"></i></a>';
+            
+            $html .= esc_html($ideaPost->comment_count).'<i class="fa fa-comment-o comments-icon" aria-hidden="true"></i>';
+            
+            
+            $html .= '</a>';    
+           
+            
+            
         }
 
         $html .= '</div>';

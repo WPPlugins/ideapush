@@ -24,9 +24,13 @@ function idea_push_when_post_is_updated($post_ID, $post_after, $post_before){
 
 
         //do common status change function which sends notifications and allows action hooks
-        idea_push_common_status($post_ID,$existingStatus,$newStatus,$currentUser);
         
-
+        //if the existing status is empty the status change didn't actually occur so therefore we dont need to send notifications of add an item to the idea history list
+        if(!empty($existingStatus)){
+            idea_push_common_status($post_ID,$existingStatus,$newStatus,$currentUser);    
+        }
+        
+ 
         
         //if there are no votes, let's set this to 0
         $isThereAVote = get_post_meta($post_ID,'votes',true);

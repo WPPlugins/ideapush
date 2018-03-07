@@ -680,7 +680,7 @@ h1 {
     display: none !important;
 }
 
-.ideapush_append_buttons {
+.ideapush_append_buttons, .ideapush_append_buttons_advanced {
     background: #dfdfdf;
     padding: 4px 5px;
     border-radius: 4px;
@@ -756,4 +756,13 @@ h1 {
 
 .action-reference-table td:last-child, .action-reference-table th:last-child {
     border-right: 0 !important;
+}
+
+#ideapush_settings_form .quicktags-toolbar input {
+/*
+    padding-top: inherit !important;
+    padding-bottom: inherit !important;
+*/
+    padding: 0 8px 1px !important;
+    
 }

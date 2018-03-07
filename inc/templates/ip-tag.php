@@ -41,7 +41,7 @@ get_header(); ?>
             
             .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus  {background: '.$primaryColor.'; border-color: '.$primaryColor.';}
             
-            .ideapush-dialog .close-button {color: '.$primaryColor.';, border-color: '.$primaryColor.';}
+            .ideapush-dialog .close-button, .ideapush-dialog-image .close-button {color: '.$primaryColor.';, border-color: '.$primaryColor.';}
             
             .admin-star-outer,.admin-star-outer-large {background: '.$primaryColor.';}
             
@@ -50,7 +50,9 @@ get_header(); ?>
             
             
             
-            
+            $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
+            $currentUserObject = get_user_by( 'id', $currentUserId);
+            $currentUserRole = $currentUserObject->roles;
             
             
             
@@ -75,57 +77,85 @@ get_header(); ?>
  
                 $boardSettings = idea_push_get_board_settings(idea_push_get_board_id_from_post_id($ideaPost->ID));
                 
-                
+                $showBoardTo = $boardSettings[14];
             
                 
+                if(in_array($showBoardTo, $currentUserRole) || $showBoardTo == "Everyone"){ 
             
             
-            
-                $html = '<li class="idea-item">';
-            
-                //left side
-                $html .= '<div class="idea-item-left">';
-            
-                    $html .= idea_push_vote_part($ideaPost->ID,$status,$boardSettings);
-           
-                $html .= '</div>'; //end left side
-                
-            
-                //right side
-                $html .= '<div class="idea-item-right">';
-                
-                    $html .= '<div class="idea-item-right-inner">';
-                    
-                        //title
-                        $html .= '<a href="'.esc_url(get_post_permalink($ideaPost->ID)).'" class="idea-title">'.get_the_title().'</a>';
-                
-                        
-                        //get the meta
-                        $html .= idea_push_get_idea_meta($ideaPost,$status,$boardSettings);
-                        
-                
-                        
-                        //get the content
-                        $html .= '<div class="idea-item-content-container">';
-                            if(strlen($ideaPost->post_content)>200){
-                                $readMore = '... <a class="idea-read-more" href="'.esc_url(get_post_permalink($ideaPost->ID)).'">'.__('Read more','ideapush').'...</a>';
+                    $html = '<li class="idea-item">';
+
+                    //left side
+                    $html .= '<div class="idea-item-left">';
+
+                        $html .= idea_push_vote_part($ideaPost->ID,$status,$boardSettings);
+
+                    $html .= '</div>'; //end left side
+
+
+                    //right side
+                    $html .= '<div class="idea-item-right">';
+
+                        $html .= '<div class="idea-item-right-inner">';
+
+                            //title
+                            //if pro option is set
+                            if(!isset($options['idea_push_disable_single_idea_page']) || $options['idea_push_disable_single_idea_page'] !== "1"){
+                                $html .= '<a href="'.esc_url(get_post_permalink($ideaPost->ID)).'" class="idea-title">';
                             } else {
-                                $readMore = '';   
+                                 $html .= '<a class="idea-title">';    
                             }
-    
-                            $html .= '<span class="idea-item-content">'.substr(esc_html($ideaPost->post_content),0,200).'</span>'.$readMore;
+
+                            $html .= esc_html($ideaPost->post_title);
+                            $html .= '</a>'; 
+
+
+                            //get the meta
+                            $html .= idea_push_get_idea_meta($ideaPost,$status,$boardSettings);
+
+
+
+                            //get the content
+                            $html .= '<div class="idea-item-content-container">';
+
+                            if(!isset($options['idea_push_disable_single_idea_page']) || $options['idea_push_disable_single_idea_page'] !== "1"){
+
+                                if(strlen($ideaPost->post_content)>200){
+                                    $readMore = '... <a class="idea-read-more" href="'.esc_url(get_post_permalink($ideaPost->ID)).'">'.__('Read more','ideapush').'...</a>';
+                                } else {
+                                    $readMore = '';   
+                                }
+
+                                $html .= '<span class="idea-item-content">'.substr(strip_tags($ideaPost->post_content),0,200).'</span>'.$readMore;     
+                            } else {
+
+                                $html .= '<div id="ideaReadMoreText" style="display: none;">'.__('Read more','ideapush').'</div>';
+
+                                $html .= '<div id="ideaReadLessText" style="display: none;">'.__('Read less','ideapush').'</div>';
+
+                                $html .= '<span class="idea-item-content idea-item-content-read-more">'.strip_tags($ideaPost->post_content).'</span>';    
+
+                            }
+
+
+                            $html .= '</div>';
+
+
+
+                            //get attachment and tags
+                            $html .=  idea_push_get_tags_and_attachments($ideaPost->ID);
+
                         $html .= '</div>';
-    
-                
-                        //get attachment and tags
-                        $html .=  idea_push_get_tags_and_attachments($ideaPost->ID);
-                    
                     $html .= '</div>';
-                $html .= '</div>';
+
+                $html .= '</li>'; 
+                    
+                echo $html;    
+            }
             
-            $html .= '</li>';  
             
-            echo $html;
+            
+            
             
             
             

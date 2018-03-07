@@ -1,14 +1,45 @@
 jQuery(document).ready(function ($) {
     
     
-
+    //button to reveal form
+    $('body').on('click', '.create-idea-form-reveal',function(event){
+       event.preventDefault();
+       $('.ideapush-container-form').slideToggle(); 
+    });
     
+    
+    
+    
+    //enable readmore
+    
+    function readMoreFunctionality(){
+        $('.idea-item-content-read-more').readmore({
+            moreLink: '<a href="#">'+$('#ideaReadMoreText').text()+'</a>', // (raw HTML)
+            lessLink: '<a href="#">'+$('#ideaReadLessText').text()+'</a>', // (raw HTML)
+            sectionCSS: 'display: block; width: 100%;', // (sets the styling of the blocks)
+            heightMargin: 30, // (in pixels, avoids collapsing blocks that are only slightly larger than maxHeight)
+            collapsedHeight: 90
+
+        });    
+        
+    }
+    readMoreFunctionality();
     
     
  
     //do scroll reveal for ideas
-    window.sr = ScrollReveal();
+    if($('.ideapush-scrollable-container').length){
+        window.sr = ScrollReveal({container: '.ideapush-scrollable-container'});    
+    } else {
+        window.sr = ScrollReveal();     
+    }
+    
     sr.reveal('.idea-item',{ duration: 300,scale: 1, });
+    
+    
+    
+    
+    
     
     
     //indicate that the attachment has a file
@@ -286,6 +317,9 @@ jQuery(document).ready(function ($) {
     
             //reload scrollreveal
             $('.dynamic-idea-listing').append(data);
+            
+            //call read more
+            readMoreFunctionality();
             
  
         })
@@ -1323,8 +1357,59 @@ jQuery(document).ready(function ($) {
     
     
     
+  
     
     
+    
+    
+    
+    
+    
+    
+   $('.ideapush-container').on("click", ".idea-item-file", function (event) {
+       
+       event.preventDefault();
+       
+       var imageUrl = $(this).attr('href');
+       
+       $('.ui-dialog').hide();
+       
+       
+        function myalert(text) {
+                var div = $('<div>').html(text).dialog({
+                    closeOnEscape: true,
+                    modal: true,
+                    dialogClass: 'ideapush-dialog-image',
+                    close: function() {
+                        $(this).dialog('destroy').remove();
+                    },
+                    
+                    buttons: [{
+                        text: "Close",
+                        click: function() {
+                            $(this).dialog("close");
+                        },
+                        class: 'close-button'
+                        }     
+                        ]
+                    })
+                };
+
+            myalert('<img style="margin-bottom: 15px;" src="'+imageUrl+'">');
+    
+       
+       
+   });
+    
+    
+    
+    //remove comments from post if no permission granted
+    if($('#remove-comments').length){
+        $('#comments').remove();
+        
+    }
+    
+  
     
     
     

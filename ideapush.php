@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 1.7
+*		Version: 1.11
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -57,8 +57,8 @@ function idea_push_create_custom_post_type() {
         'description'         => __( 'IdeaPush ideas', 'ideapush' ),
         'labels'              => $labels,
         // Features this CPT supports in Post Editor
-//        'supports'            => array( 'title', 'editor', 'author', 'thumbnail', 'comments', 'revisions', 'custom-fields',),
-        'supports'            => array( 'title', 'editor', 'author', 'thumbnail', 'comments', 'revisions',),
+        'supports'            => array( 'title', 'editor', 'author', 'thumbnail', 'comments', 'revisions', 'custom-fields',),
+//        'supports'            => array( 'title', 'editor', 'author', 'thumbnail', 'comments', 'revisions',),
         
         // You can associate this CPT with a taxonomy or custom taxonomy. 
         'taxonomies'          => array( 'idea-boards' ),
@@ -417,6 +417,36 @@ function idea_push_register_admin_styles($hook)
 add_action( 'admin_enqueue_scripts', 'idea_push_register_admin_styles' );
 
 
+
+// Load styles and scripts for the single idea page
+function idea_push_register_admin_styles_single()
+{
+    
+    global $post_type;
+    
+    if('idea' != $post_type)
+    return;
+
+    //css
+
+    //js
+    wp_enqueue_script( 'custom-frontend-script-single-idea', plugins_url( '/inc/js/singleideascript.js', __FILE__ ), array( 'jquery'), '1.0.0');
+
+}
+add_action( 'admin_enqueue_scripts', 'idea_push_register_admin_styles_single' );
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Load frontend  style and scripts
 function idea_push_register_frontend_styles()
 {
@@ -425,12 +455,12 @@ function idea_push_register_frontend_styles()
         
     //css
     wp_enqueue_style( 'tags-input', plugins_url( '/inc/css/jquery.tagsinput.min.css', __FILE__ ));
-    wp_enqueue_style( 'custom-frontend-style-ideapush', plugins_url( '/inc/css/frontendstyle.css', __FILE__ ));
+    wp_enqueue_style( 'custom-frontend-style-ideapush', plugins_url( '/inc/css/frontendstyle.css', __FILE__ ),array(),'1.0.2');
     wp_enqueue_style( 'font-awesome', plugins_url( '/inc/css/font-awesome.min.css', __FILE__ ));
 
 
     //js
-    wp_register_script( 'custom-frontend-script-ideapush', plugins_url( '/inc/js/frontendscript.js', __FILE__ ), array( 'jquery'), '1.0.0');
+    wp_register_script( 'custom-frontend-script-ideapush', plugins_url( '/inc/js/frontendscript.js', __FILE__ ), array( 'jquery'), '1.0.2');
     
     wp_localize_script('custom-frontend-script-ideapush','get_new_ideas', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     wp_localize_script('custom-frontend-script-ideapush','is_person_logged_in', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
@@ -448,6 +478,7 @@ function idea_push_register_frontend_styles()
     
     wp_enqueue_script(array('custom-frontend-script-ideapush'));
     wp_enqueue_script('scroll-reveal', plugins_url('/inc/js/scrollreveal.min.js', __FILE__ ), array( 'jquery'));
+    wp_enqueue_script('read-more', plugins_url('/inc/js/readmore.min.js', __FILE__ ), array( 'jquery'));
     wp_enqueue_script('tags-input-ideapush', plugins_url('/inc/js/jquery.tagsinput.min.js', __FILE__ ), array( 'jquery'));
     wp_enqueue_script('jquery-ui-dialog');
 
@@ -854,6 +885,95 @@ function idea_push_ip_tag_template( $template ) {
     }
 	
 }
+
+
+function idea_push_languages() {
+  load_plugin_textdomain( 'ideapush', false, 'ideapush/inc/languages' );
+}
+add_action('init', 'idea_push_languages');
+
+
+
+
+
+
+add_action( 'pre_get_posts', function ( $query ) {
+    
+    //get options
+    $options = get_option('idea_push_settings'); 
+    
+    //get board configuration
+    $boardConfiguration = $options['idea_push_board_configuration'];
+    
+    //split board configuration
+    $splitBoardConfiguration = explode('||',$boardConfiguration);
+    
+    $boardsToHide = array();
+    
+    //cycle through boards
+    foreach($splitBoardConfiguration as $boardConfig){
+        
+        if(!empty($boardConfig)){
+            
+            $furtherSplitBoardConfiguration = explode('|',$boardConfig);   
+        
+            if($furtherSplitBoardConfiguration[13] == 'Yes'){
+
+                $term = get_term($furtherSplitBoardConfiguration[0], 'boards' );
+                $slug = $term->slug;
+
+                array_push($boardsToHide,$slug);
+            }     
+        }
+ 
+    }
+    
+
+    global $wp_the_query;
+    if($query === $wp_the_query && $query->is_search() && !is_admin()) {
+        $tax_query = array(
+            array(
+                'taxonomy' => 'boards',
+                'field' => 'slug',
+                'terms' => $boardsToHide,
+                'operator' => 'NOT IN',
+            )
+        );
+        $query->set( 'tax_query', $tax_query );
+    }
+    
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+//add custom css to the frontend
+function idea_push_custom_css() {
+    
+    //get options
+    $options = get_option('idea_push_settings'); 
+    
+    
+    if(isset($options['idea_push_custom_css']) && strlen($options['idea_push_custom_css'])>0){  
+
+        wp_enqueue_style( 'custom-frontend-style', plugins_url( '/inc/css/frontendstyle.css', __FILE__ ) );    
+        wp_add_inline_style( 'custom-frontend-style', $options['idea_push_custom_css'] ); 
+
+    }
+        
+}
+add_action( 'wp_enqueue_scripts', 'idea_push_custom_css', 999 );
+
 
 
 

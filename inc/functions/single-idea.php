@@ -10,38 +10,63 @@ function idea_push_add_content_after_title( $content ) {
         $ideaId = get_the_ID();
         
         
-        $custom_content = '<div style="margin-bottom: 20px;" class="ideapush-container" data="'.$ideaId.'">';
+        $getBoard = get_the_terms($ideaId,'boards');
 
+        $getBoardId = $getBoard[0]->term_id;
+
+        $getBoardSettings = idea_push_get_board_settings($getBoardId);
+        
+        $showBoardTo = $getBoardSettings[14];
+        
+        $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
+        
+        $currentUserObject = get_user_by( 'id', $currentUserId);
+        $currentUserRole = $currentUserObject->roles;
+        
+        if(in_array($showBoardTo, $currentUserRole) || $showBoardTo == "Everyone"){
+        
+        
+            $custom_content = '<div style="margin-bottom: 20px;" class="ideapush-container" data="'.$ideaId.'">';
+
+                $custom_content .= idea_push_single_page_below_title($ideaId);
+
+            $custom_content .= '</div>';
+
+
+            //get dialog text
+            //login to vote title
+            $custom_content .= '<div style="display: none;" id="dialog-login-to-vote" data="'.__( 'Please enter your name and email to vote', 'ideapush' ).'"></div>';
+
+            //login to vote required fields
+            $custom_content .= '<div style="display: none;" id="dialog-login-to-vote-required" data="'.__( 'Please ensure all fields are completed and a valid email is entered.', 'ideapush' ).'"></div>';
+
+            //delete idea dialog
+            $custom_content .= '<div style="display: none;" id="dialog-idea-delete" data="'.__( 'Are you sure you want to delete this idea?', 'ideapush' ).'"></div>';
+
+            //idea deleted dialog
+            $custom_content .= '<div style="display: none;" id="dialog-idea-deleted" data="'.__( 'The post has been added to the trash but not permanently deleted.', 'ideapush' ).'"></div>';
+
+            //vote limit dialog
+            $custom_content .= '<div style="display: none;" id="dialog-no-vote" data="'.__( 'You have reached your daily vote limit or voting has been disabled on this board.', 'ideapush' ).'"></div>';
+
+
+
+            $custom_content .= $content;
+
+
+            return $custom_content;
+        
+        } else {
             
-            $custom_content .= idea_push_single_page_below_title($ideaId);
             
-        $custom_content .= '</div>';
-        
-        
-        //get dialog text
-        //login to vote title
-        $custom_content .= '<div style="display: none;" id="dialog-login-to-vote" data="'.__( 'Please enter your name and email to vote', 'ideapush' ).'"></div>';
+            #comments
+            $html = '<style>#comments{display: none!important}</style>';
 
-        //login to vote required fields
-        $custom_content .= '<div style="display: none;" id="dialog-login-to-vote-required" data="'.__( 'Please ensure all fields are completed and a valid email is entered.', 'ideapush' ).'"></div>';
-        
-        //delete idea dialog
-        $custom_content .= '<div style="display: none;" id="dialog-idea-delete" data="'.__( 'Are you sure you want to delete this idea?', 'ideapush' ).'"></div>';
+            $html .= '<div id="remove-comments"></div>';
+            $html .= __( 'Sorry you do not have permission to view this idea.', 'ideapush' );
 
-        //idea deleted dialog
-        $custom_content .= '<div style="display: none;" id="dialog-idea-deleted" data="'.__( 'The post has been added to the trash but not permanently deleted.', 'ideapush' ).'"></div>';
-        
-        //vote limit dialog
-        $custom_content .= '<div style="display: none;" id="dialog-no-vote" data="'.__( 'You have reached your daily vote limit or voting has been disabled on this board.', 'ideapush' ).'"></div>';
-        
-        
-        
-        $custom_content .= $content;
-        
-        
-        return $custom_content;
-        
-        
+            return $html; 
+        }
         
         
     } else {

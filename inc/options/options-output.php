@@ -447,6 +447,13 @@ function idea_push_settings_init() {
 		'idea_push_design' 
 	);
     
+    add_settings_field( 
+		'idea_push_custom_css','', 
+		'idea_push_custom_css_render', 
+		'design', 
+		'idea_push_design' 
+	);
+    
     
     //idea form settings
     register_setting( 'idea_form', 'idea_push_settings' );
@@ -590,7 +597,7 @@ function idea_push_ideapush_support_callback(){
                 <div id="accordion">
                     <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'Why do you recommend putting the shortcode onto a page and not a post?', 'ideapush' ); ?></h3>
                     <div>
-                        <?php _e( 'You can definitely put the shortcode onto a post without any issues, however if you put it onto a page, on the single post we will show a back button/breadcrumb so people can go back to the main board page.', 'ideapush' ); ?>
+                        <?php _e( 'You can definitely put the board shortcode onto a post without any issues, however if you put it onto a page, on the single post we will show a back button/breadcrumb so people can go back to the main board page.', 'ideapush' ); ?>
                     </div>
                     
                     
@@ -762,6 +769,15 @@ function idea_push_ideapush_support_callback(){
                         
                     </div>
                     
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'Things don\'t look great, how I can change that?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'Because the plugin has quite a lot of frontend design your existing theme or other plugins may change the style of IdeaPush. The plugin tries to strike a balance between respecting your existing styles whilst trying to make things look and work ok. Whilst it\'s possible to have settings for every possible thing on the frontend, the plugin would turn into settings overload which can be quite overwhelming to new users of the plugin who may just want to get things up and running quickly. To best resolve styling issues it requires you or someone you know to have <a href="https://www.w3schools.com/css/css_intro.asp" target="_blank">CSS knowledge</a>. You can then enter in custom CSS code into the Custom CSS field on the <a class="open-tab" href="#design">Design</a> tab. To help you with some common CSS changes I have put some quick buttons which implement the CSS code for you beside this field. If you upgrade to IdeaPush Pro I promise I will give you around 15 minutes of my time to implement custom styles to make things look just right.', 'ideapush' ); ?> 
+                    </div>
+
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'Can I have a board show in a fixed height container?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'Whilst it is recommended to have a dedicated page for the board page it is possible to put the board in the middle of other content on your page. To achieve this we need to put the board shortcode inside a div container. For example: <xmp><div class="ideapush-scrollable-container" style="height: 800px;">[ideapush board="###"]</div></xmp></br>You can replace the 800px with whatever height you want.', 'ideapush' ); ?> 
+                    </div>
                     
                     
                 </div>  
@@ -812,8 +828,30 @@ function idea_push_idea_form_callback(){
     <?php
     
 }
+
+
+
+
 function idea_push_boards_callback(){
+    
+    //get user roles and put them into a hidden div
+    $editable_roles = get_editable_roles();
+    
+    $roleData = '';
+    
+    foreach ($editable_roles as $role => $details) {
+        $roleData .= $role.'|';
+        $roleData .= $details['name'].'||';
+    }
+    
+    
+    echo '<div id="idea-push-user-roles" style="display: none;" data="'.$roleData.'"></div>';
+    
+    
     ?>
+
+
+
 
 <tr class="ideapush_settings_row" valign="top">
         <td scope="row" colspan="2">
@@ -852,6 +890,10 @@ function idea_push_boards_callback(){
                 <li><strong><?php _e( 'Enable Down Voting', 'ideapush' ) ?></strong><?php _e( ' - enables someone to vote positively or negatively for an idea.', 'ideapush' ) ?></li>
                 
                 <li><strong><?php _e( 'Max Votes/Ideas Per Day', 'ideapush' ) ?></strong><?php _e( ' - these settings set the limit of the maximum amount of times a user can create an idea or cast a vote. Admin users are excluded from this limit and can create as many ideas or cast as many votes as they would like. A day starts from the first idea created or first vote cast and then spans for 24 hours. A value of minus one or blank means unlimited, a value of zero essentially blocks further idea creation and voting and a positive value sets the upper limit. Any vote contributes to the users vote count, this includes negative votes and votes that are for the same idea or rescinded votes.', 'ideapush' ) ?></li>
+                
+                <li><strong><?php _e( 'Hide From Search', 'ideapush' ) ?></strong><?php _e( ' - whether to hide ideas associated with this board from WordPress\'s search.', 'ideapush' ) ?></li>
+                
+                <li><strong><?php _e( 'Show Board To', 'ideapush' ) ?></strong><?php _e( ' - elect to show the board to only a certain WordPress user role. Please leave on the default "Everyone" option to show to everyone (logged in and logged out visitors).', 'ideapush' ) ?></li>
                 
             </ul>
             
@@ -925,7 +967,7 @@ function idea_push_notification_idea_submitted_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name','Idea Edit Link');
     
-    idea_push_settings_code_generator('idea_push_notification_idea_submitted_content','Email content','','shortcode','A new idea has been created by [Author First Name] [Author Last Name]: [Idea Title] and can be edited here: [Idea Edit Link]. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_idea_submitted_content','Email content','','textarea-advanced','A new idea has been created by [Author First Name] [Author Last Name]: [Idea Title] and can be edited here: [Idea Edit Link]. Thank you',$values,'','email-content');  
 }
 
     
@@ -950,7 +992,7 @@ function idea_push_notification_idea_review_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Vote Count','Board Name','Idea Edit Link');
     
-    idea_push_settings_code_generator('idea_push_notification_idea_review_content','Email content','','shortcode','The idea [Idea Title] submitted by [Author First Name] [Author Last Name] has reached [Vote Count] so it\'s now ready to be reviewed: [Idea Edit Link]',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_idea_review_content','Email content','','textarea-advanced','The idea [Idea Title] submitted by [Author First Name] [Author Last Name] has reached [Vote Count] so it\'s now ready to be reviewed: [Idea Edit Link]',$values,'','email-content');  
 }
 
 
@@ -991,7 +1033,7 @@ function idea_push_notification_author_idea_created_published_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_created_published_content','Email content','','shortcode','Hi [Author First Name], your idea: [Idea Title] has been published and is accessible here: [Idea Link]. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_created_published_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been published and is accessible here: [Idea Link]. Thank you',$values,'','email-content');  
 }
 
 
@@ -1015,7 +1057,7 @@ function idea_push_notification_author_idea_created_reviewed_content_render() {
     
     $values = array('Idea Title','Idea Content','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_created_reviewed_content','Email content','','shortcode','Hi [Author First Name], your idea: [Idea Title] has been received and is currently undergoing review. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_created_reviewed_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been received and is currently undergoing review. Thank you',$values,'','email-content');  
 }
 
 
@@ -1042,7 +1084,7 @@ function idea_push_notification_author_idea_change_review_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Vote Count','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_review_content','Email content','','shortcode','Hi [Author First Name], your idea: [Idea Title] has now reached [Vote Count] votes so it will now be reviewed. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_review_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has now reached [Vote Count] votes so it will now be reviewed. Thank you',$values,'','email-content');  
 }
 
 
@@ -1065,7 +1107,7 @@ function idea_push_notification_author_idea_change_approved_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_approved_content','Email content','','shortcode','Hi [Author First Name], your idea: [Idea Title] has been approved. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_approved_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been approved. Thank you',$values,'','email-content');  
 }
 
 
@@ -1090,7 +1132,7 @@ function idea_push_notification_author_idea_change_declined_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_declined_content','Email content','','shortcode','Hi [Author First Name], your idea: [Idea Title] has been declined. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_declined_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been declined. Thank you',$values,'','email-content');  
 }
 
 
@@ -1112,7 +1154,7 @@ function idea_push_notification_author_idea_change_in_progress_content_render() 
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_in_progress_content','Email content','','shortcode','Hi [Author First Name], your idea: [Idea Title] is currently being worked on. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_in_progress_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] is currently being worked on. Thank you',$values,'','email-content');  
 }
 
 
@@ -1135,7 +1177,7 @@ function idea_push_notification_author_idea_change_completed_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_completed_content','Email content','','shortcode','Hi [Author First Name], your idea: [Idea Title] has been completed. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_completed_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been completed. Thank you',$values,'','email-content');  
 }
 
 
@@ -1159,7 +1201,7 @@ function idea_push_notification_author_voter_voted_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name','Voter First Name','Voter Last Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_voter_voted_content','Email content','','shortcode','Hi [Author First Name], [Voter First Name] just voted on your idea: [Idea Title]. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_voter_voted_content','Email content','','textarea-advanced','Hi [Author First Name], [Voter First Name] just voted on your idea: [Idea Title]. Thank you',$values,'','email-content');  
 }
 
 
@@ -1210,7 +1252,7 @@ function idea_push_notification_voter_idea_change_review_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Voter First Name','Voter Last Name','Author First Name','Author Last Name','Vote Count','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_review_content','Email content','','shortcode','Hi [Voter First Name], an idea you voted on: [Idea Title] has now reached [Vote Count] votes and is now being reviewed. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_review_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] has now reached [Vote Count] votes and is now being reviewed. Thank you',$values,'','email-content');  
 }
 
 
@@ -1233,7 +1275,7 @@ function idea_push_notification_voter_idea_change_approved_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Voter First Name','Voter Last Name','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_approved_content','Email content','','shortcode','Hi [Voter First Name], an idea you voted on: [Idea Title] is now approved. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_approved_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] is now approved. Thank you',$values,'','email-content');  
 }
 
 
@@ -1258,7 +1300,7 @@ function idea_push_notification_voter_idea_change_declined_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Voter First Name','Voter Last Name','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_declined_content','Email content','','shortcode','Hi [Voter First Name], an idea you voted on: [Idea Title] has been declined. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_declined_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] has been declined. Thank you',$values,'','email-content');  
 }
 
 
@@ -1280,7 +1322,7 @@ function idea_push_notification_voter_idea_change_in_progress_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Voter First Name','Voter Last Name','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_in_progress_content','Email content','','shortcode','Hi [Voter First Name], an idea you voted on: [Idea Title] is now being worked on. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_in_progress_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] is now being worked on. Thank you',$values,'','email-content');  
 }
 
 
@@ -1303,7 +1345,7 @@ function idea_push_notification_voter_idea_change_completed_content_render() {
     
     $values = array('Idea Title','Idea Content','Idea Link','Voter First Name','Voter Last Name','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_completed_content','Email content','','shortcode','Hi [Voter First Name], an idea you voted on: [Idea Title] has now been completed. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_completed_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] has now been completed. Thank you',$values,'','email-content');  
 }
 
 
@@ -1339,6 +1381,17 @@ function idea_push_change_completed_status_render() {
 //design settings
 function idea_push_primary_link_colour_render() {                                     idea_push_settings_code_generator('idea_push_primary_link_colour','Primary Colour of Links','It is advised not to pick white as otherwise certain user interface elements will be hidden!','color','#dd3333','','','tooltipcolors');   
 }
+
+
+function idea_push_custom_css_render() {     
+    
+    $values = array(array('Remove hand from idea submit buttom','.submit-new-idea i {display: none !important;}'),array('Hide empty related images','.no-related-image {display: none !important;}'),array('Hide breadcrumbs on single idea page','.idea-item-breadcrumbs {display: none !important;}'),array('Prevent growing search bar','.ideapush-search-input {
+    width: 125px !important;}'));
+    
+    idea_push_settings_code_generator('idea_push_custom_css','Custom CSS','Click on shortcodes or enter your custom CSS to change the look of the plugin.','shortcode-advanced','',$values,'','');   
+    
+}
+
 
 
 //idea form settings
@@ -1433,6 +1486,23 @@ function idea_push_settings_code_generator($id,$label,$description,$type,$defaul
         }       
     }
     
+    if($type == 'textarea-advanced') {
+        echo '</br>';
+        
+        foreach($parameter as $shortcodevalue){
+            echo '<a value="['.$shortcodevalue.']" data="'.$id.'" class="ideapush_append_buttons_advanced">['.$shortcodevalue.']</a>';
+        }       
+    }
+    
+    
+    if($type == 'shortcode-advanced') {
+        echo '</br>';
+        
+        foreach($parameter as $shortcodevalue){
+            echo '<a value="'.$shortcodevalue[1].'" class="ideapush_append_buttons">'.$shortcodevalue[0].'</a>';
+        }       
+    }
+    
     
 
     //the setting    
@@ -1488,20 +1558,39 @@ function idea_push_settings_code_generator($id,$label,$description,$type,$defaul
     }
     
     //textarea
-    if($type == "textarea" || $type == "shortcode"){
+    if($type == "textarea" || $type == "shortcode" || $type == "shortcode-advanced"){
         echo '<textarea cols="46" rows="3" name="idea_push_settings['.$id.']" id="'.$id.'">'.$value.'</textarea>';
     }
     
-    //editor
-    if($type == "editor"){
-        wp_editor(html_entity_decode(stripslashes($value)), $id, $settings = array(
+    
+    //textarea-advanced
+//    if($type == "textarea-advanced"){
+//        wp_editor(html_entity_decode(stripslashes($value)), $id, $settings = array(
+//            'textarea_name' => 'idea_push_settings['.$id.']',
+//            'drag_drop_upload' => true,
+//            'textarea_rows' => 7,  
+//            )
+//        );
+//    }  
+    
+    
+    if($type == "textarea-advanced"){
+        if(isset($value)){    
+            wp_editor(html_entity_decode(stripslashes($value)), $id, $settings = array(
+            'wpautop' => false,    
             'textarea_name' => 'idea_push_settings['.$id.']',
             'drag_drop_upload' => true,
-            'textarea_rows' => 7,  
-            )
-        );
+            'textarea_rows' => 7, 
+            ));    
+        } else {
+            wp_editor("", $id, $settings = array(
+            'wpautop' => false,    
+            'textarea_name' => 'idea_push_settings['.$id.']',
+            'drag_drop_upload' => true,
+            'textarea_rows' => 7,
+            ));         
+        }
     }
-    
     
     //number
     if($type == "number"){

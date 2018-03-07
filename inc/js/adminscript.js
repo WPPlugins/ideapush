@@ -1,6 +1,7 @@
 jQuery(document).ready(function ($) {
     
     
+    
     //make tabs tabs
     $( "#tabs" ).tabs();
     
@@ -96,8 +97,9 @@ jQuery(document).ready(function ($) {
     
 
     //save settings using ajax    
-    $('#ideapush_settings_form').submit(function() {
+    $('#ideapush_settings_form').submit(function(event) {
         
+        event.preventDefault();
         //we need to check whether the boards tab is active and if it is we are going to do some magic first
         
         var activeTab = $('.ui-tabs-active a').text();
@@ -106,12 +108,12 @@ jQuery(document).ready(function ($) {
             runBoardSaveRoutine();
         }
         
-        
+  
         
         
         $('<div class="notice notice-warning is-dismissible settings-loading-message"><p><i class="fa fa-spinner" aria-hidden="true"></i> Please wait while we save the settings...</p></div>').insertAfter('.ideapush-save-all-settings-button');
 
-//        tinyMCE.triggerSave();
+        tinyMCE.triggerSave();
 
         $(this).ajaxSubmit({
             success: function(){
@@ -163,7 +165,7 @@ jQuery(document).ready(function ($) {
                     
                 } else if(response == "NOT-PRO"){
                     
-                    $('<div class="notice notice-warning"><p>Please upgrade to <a href="https://northernbeacheswebsites.com.au/ideapush" target="_blank">Pro</a> to create multiple boards. If you have already purchased the pro version, please activate the plugin by entering your details in the <a class="open-tab" href="#licence_activation">Licence Activation</a> tab.</p></div>').insertAfter('#idea_push_create_board_button');
+                    $('<div class="notice notice-warning"><p>Please upgrade to <a href="https://northernbeacheswebsites.com.au/ideapush" target="_blank">Pro</a> to create multiple boards. If you have already purchased the pro version, please activate the plugin by entering your details in the <a class="open-tab" href="#ideapush_pro">Licence Activation</a> tab.</p></div>').insertAfter('#idea_push_create_board_button');
                     
                     
                     
@@ -184,7 +186,7 @@ jQuery(document).ready(function ($) {
                     
                     
                     //lets push the line item into the ul
-                    $( "#board-settings" ).append( createBoardSettingLineItem(response,boardName,100,'Yes','Yes','Yes','Yes','Yes','Yes','No','No','-1','-1') );
+                    $( "#board-settings" ).append( createBoardSettingLineItem(response,boardName,100,'Yes','Yes','Yes','Yes','Yes','Yes','No','No','-1','-1','No','Everyone') );
                     
                     
                     
@@ -223,7 +225,7 @@ jQuery(document).ready(function ($) {
  
     
     
-    function createBoardSettingLineItem(termId,boardName,voteThreshold,holdIdeas,comments,tags,attachments,boardTitle,voteTarget,guestAccess,downVoting,maxVotes,maxIdeas){
+    function createBoardSettingLineItem(termId,boardName,voteThreshold,holdIdeas,comments,tags,attachments,boardTitle,voteTarget,guestAccess,downVoting,maxVotes,maxIdeas,hideFromSearch,showTo){
         
         function yesNoSelectElement(defaultValue,selectClass){
             
@@ -319,7 +321,59 @@ jQuery(document).ready(function ($) {
                 listItem += '<td><label>Max Ideas Per Day</label></td>';    
                 listItem += '<td><input type="number" min="-1" class="regular-text max-ideas-input" style="width: 150px;" value="'+maxIdeas+'"></td>';
                 listItem += '</tr>'; 
-
+                
+                //sitewide search
+                listItem += '<tr class="hide-from-search">';
+                listItem += '<td><label>Hide From Search</label></td>';
+                listItem += yesNoSelectElement(hideFromSearch,'hide-from-search-select');
+                listItem += '</tr>';
+                
+                //showTo
+                //show only to   
+                //get user roles
+                var userRoles = $('#idea-push-user-roles').attr('data');
+        
+                var userRolesToArray = userRoles.split('||');
+        
+                
+                
+                listItem += '<tr class="show-board-to">';
+                listItem += '<td><label>Show Board To</label></td>';
+                listItem += '<td><select style="width:150px;" class="show-board-to-select">';
+        
+                if(showTo == 'Everyone'){
+                    listItem += '<option value="Everyone" selected="selected">Everyone</option>';    
+                } else {
+                    listItem += '<option value="Everyone">Everyone</option>';       
+                }
+                        
+        
+                for (var i = 0; i < userRolesToArray.length; i++) {
+                    
+                    
+                    var userRoleArray = userRolesToArray[i];
+                    var userRoleArrayFurtherSplit = userRoleArray.split('|');
+                    
+                    if(userRoleArray.length > 0){
+                        
+                        if(showTo == userRoleArrayFurtherSplit[0]){
+                            listItem += '<option value="'+userRoleArrayFurtherSplit[0]+'" selected="selected">'+userRoleArrayFurtherSplit[1]+'</option>';    
+                        } else {
+                            listItem += '<option value="'+userRoleArrayFurtherSplit[0]+'">'+userRoleArrayFurtherSplit[1]+'</option>';    
+                        }
+                            
+                            
+                    }
+ 
+                }
+        
+        
+                
+        
+        
+        
+                listItem += '</select></td>';
+                listItem += '</tr>';
 
                 //copy shortcode and delete board
                 listItem += '<tr class="board-action-buttons">';
@@ -437,8 +491,12 @@ jQuery(document).ready(function ($) {
             var downVoting = $(this).find('.down-voting-select option:selected').text();
             var maxVotes = $(this).find('.max-votes-input').val();
             var maxIdeas = $(this).find('.max-ideas-input').val();
+            var hideFromSearch = $(this).find('.hide-from-search-select option:selected').text();
+            var showTo = $(this).find('.show-board-to-select').val();
             
-            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'||';
+
+            
+            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'||';
             
             data += singleBoardSetting;
             
@@ -485,7 +543,7 @@ jQuery(document).ready(function ($) {
             
             if(furtherSplit[0].length > 0){
             
-                dataToAppend += createBoardSettingLineItem(furtherSplit[0],furtherSplit[1],furtherSplit[2],furtherSplit[3],furtherSplit[4],furtherSplit[5],furtherSplit[6],furtherSplit[7],furtherSplit[8],furtherSplit[9],furtherSplit[10],furtherSplit[11],furtherSplit[12]);
+                dataToAppend += createBoardSettingLineItem(furtherSplit[0],furtherSplit[1],furtherSplit[2],furtherSplit[3],furtherSplit[4],furtherSplit[5],furtherSplit[6],furtherSplit[7],furtherSplit[8],furtherSplit[9],furtherSplit[10],furtherSplit[11],furtherSplit[12],furtherSplit[13],furtherSplit[14]);
             }
             
         }
@@ -496,6 +554,27 @@ jQuery(document).ready(function ($) {
     }
     //run on load
     turnSettingIntoListItems();
+    
+    
+    
+    
+    
+    //adds shortcode button text to tinymce area  
+    $('.ideapush_append_buttons_advanced').click(function () {
+        
+        var attributeValue = $(this).attr('value');
+                
+        var id = $(this).attr('data');
+        
+        var attributeValueWrapped = '<p>'+attributeValue+'</p>';
+        
+        $('#'+id+'_ifr').contents().find("#tinymce p").html( $('#'+id+'_ifr').contents().find("#tinymce p").html() + attributeValueWrapped);
+        
+        $('#'+id+'-editor-container').find("textarea").html( $('#'+id+'-editor-container').find("textarea").html() + attributeValueWrapped);
+        
+
+        
+    });
     
     
 

@@ -1,10 +1,10 @@
 === IdeaPush ===
 Contributors: northernbeacheswebsites
-Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=VGVE97KF74FVN
+Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=BQ7KER3HH4NDN
 Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 Requires at least: 4.0
 Tested up to: 4.9.4
-Stable tag: 1.7
+Stable tag: 1.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,18 +37,20 @@ Great attention to detail has been made to bring the frontend design to a profes
 
 Or better yet, use our super powerful live search filter to search idea titles, content, authors and tags with search phrase highlighting.
 
-Each idea has its own page and for administrators quick action buttons can bring idea triage to the frontend.
+Each idea has its own page for sharing and SEO purposes and for administrators there are quick action buttons on the single idea page to bring idea triage to the frontend. Upgrade to pro to remove the single idea page. 
 
 = Other things =
 * The plugin tightly integrates with existing WordPress functions
-* Translate certain ideas in the plugin settings and translate the rest using Poedit
+* Translate certain things in the plugin settings and translate the rest using Poedit - German has already been done!
 * Enable or disable comments for ideas
 * An array of action hooks for other developers to sink their teeth into
 
 = Upgrade to pro =
 Upgrade to pro to unlock multiple boards and our powerful idea suggestion system to minimise duplicate ideas. The pro version also shows related ideas at the bottom of the single idea page.
 
-Now in version 1.3 you can see a the ideas history on the idea edit page and you can add internal notes to the timeline. Keep voters or the author informed on updates to the idea with the ability to send emails from the idea edit screen.
+Now in version 1.3 you can see an ideas history on the idea edit page and you can add internal notes to the timeline. Keep voters or the author informed on updates to the idea with the ability to send emails from the idea edit screen.
+
+Now in version 1.9 you can remove the single idea page if you want to keep people on the main board page.
 
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
 
@@ -92,6 +94,23 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 == Changelog ==
 
+= 1.11 =
+* Now you can put a board into a container - please see faq for more details
+* pro update - better handling of new idea created idea history item to support backend created ideas
+* improved mobile appearance by reducing the create idea form to a revealable button
+
+= 1.10 =
+* You can now add custom CSS to the plugin via the design settings tab
+* You can edit email content using a WYSIWYG editor
+* You can now hide a board ideas from showing in the sitewide search by the board settings
+* You can now only make a board accessible to a certain user role
+
+= 1.9 =
+* Pro update - you can now remove single idea pages from the pro options
+
+= 1.8 =
+* Image now shows in a popup as oppose to new page
+
 = 1.7 =
 * New archive template for tags
 
@@ -119,6 +138,24 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.11 =
+* Now you can put a board into a container - please see faq for more details
+* pro update - better handling of new idea created idea history item to support backend created ideas
+* improved mobile appearance by reducing the create idea form to a revealable button
+
+= 1.10 =
+* You can now add custom CSS to the plugin via the design settings tab
+* You can edit email content using a WYSIWYG editor
+* You can now hide a board ideas from showing in the sitewide search by the board settings
+* You can now only make a board accessible to a certain user role
+
+
+= 1.9 =
+* Pro update - you can now remove single idea pages from the pro options
+
+= 1.8 =
+* Image now shows in a popup as oppose to new page
 
 = 1.7 =
 * New archive template for tags

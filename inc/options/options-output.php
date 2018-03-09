@@ -778,6 +778,11 @@ function idea_push_ideapush_support_callback(){
                     <div>
                         <?php _e( 'Whilst it is recommended to have a dedicated page for the board page it is possible to put the board in the middle of other content on your page. To achieve this we need to put the board shortcode inside a div container. For example: <xmp><div class="ideapush-scrollable-container" style="height: 800px;">[ideapush board="###"]</div></xmp></br>You can replace the 800px with whatever height you want.', 'ideapush' ); ?> 
                     </div>
+
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'How can I change the status or filter shown on the board by default?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'It is possible to change this by adding a query string to your URL. For example: <strong>https://yourwebsites.com/yourpage/?showing=Popular&status=Reviewed&tag=All</strong>. Just replace "Reviewed" with your desired status name or "Popular" with your desired filter and obviously change the domain and page to your actual domain and board page. You can now put this URL into your WordPress menu if you wanted to by adding a custom URL to the menu.', 'ideapush' ); ?> 
+                    </div>
                     
                     
                 </div>  

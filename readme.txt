@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 Requires at least: 4.0
 Tested up to: 4.9.4
-Stable tag: 1.11
+Stable tag: 1.13
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,8 @@ Each idea has its own page for sharing and SEO purposes and for administrators t
 * Translate certain things in the plugin settings and translate the rest using Poedit - German has already been done!
 * Enable or disable comments for ideas
 * An array of action hooks for other developers to sink their teeth into
+* You can choose to make a board available only to a certain user role or hide a board from WordPress search
+* It's mobile responsive
 
 = Upgrade to pro =
 Upgrade to pro to unlock multiple boards and our powerful idea suggestion system to minimise duplicate ideas. The pro version also shows related ideas at the bottom of the single idea page.
@@ -51,6 +53,10 @@ Upgrade to pro to unlock multiple boards and our powerful idea suggestion system
 Now in version 1.3 you can see an ideas history on the idea edit page and you can add internal notes to the timeline. Keep voters or the author informed on updates to the idea with the ability to send emails from the idea edit screen.
 
 Now in version 1.9 you can remove the single idea page if you want to keep people on the main board page.
+
+Now in version 1.12 you can access the reports menu item and see the amount of ideas, upvotes and downvotes over time as well as this data for individual users over a given time period.
+
+Now in version 1.13 you can get suggested tags and prevent users from creating their own tags and only allow them to add suggested tags instead.
 
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
 
@@ -93,6 +99,13 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 1.13 =
+* new homegrown tag system
+* pro update - tag suggestion and the prevention of custom entered tags
+
+= 1.12 =
+* pro update - you can now see a new reports menu item and see the amount of ideas, upvotes and downvotes over time as well as this data for individual users over a given time period
 
 = 1.11 =
 * Now you can put a board into a container - please see faq for more details
@@ -138,6 +151,13 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.13 =
+* new homegrown tag system
+* pro update - tag suggestion and the prevention of custom entered tags
+
+= 1.12 =
+* pro update - you can now see a new reports menu item and see the amount of ideas, upvotes and downvotes over time as well as this data for individual users over a given time period
 
 = 1.11 =
 * Now you can put a board into a container - please see faq for more details

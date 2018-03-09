@@ -378,17 +378,138 @@ jQuery(document).ready(function ($) {
     });
     
     
-    
-    //create tags input
-    function tagsInputInitialisation(){
-        $('.ideapush-form-idea-tags').tagsInput({
-            'width':'100%',
-            'defaultText':$('.ideapush-form-idea-tags').attr('placeholder'), 
-        });      
-    }
-    tagsInputInitialisation();
+
     
     
+    
+    //do voting functionality
+    $('.ideapush-container').on("click", ".ideapush-form-idea-tags", function (event) {
+        
+        event.preventDefault();
+        $('.ideapush-form-idea-tags-input').focus();
+        
+    });
+    
+    
+    //detect comma or enter function
+    $('.ideapush-container').on("keyup", '.ideapush-form-idea-tags-input', function (e) {
+        if (e.keyCode == 188 || e.keyCode == 13) {
+//            console.log('comma or enter clicked');
+            
+            var data = {
+                'action': 'is_person_able_to_add_tag',
+            };
+
+            jQuery.ajax({
+            url: is_person_able_to_add_tag.ajaxurl,
+            type: "POST",
+            data: data,
+            context: this,    
+            })
+            .done(function(data, textStatus, jqXHR) {
+//                console.log(data);   
+                
+                if(data!=1){
+                    
+//                    console.log('lets do something!'); 
+                    
+                    //get input value
+                    var input = $('.ideapush-form-idea-tags-input');
+                    
+                    var inputValue = input.val().replace(/[^a-zA-Z0-9]/g, '');
+                    
+                    
+                    //check for duplicate tags
+                    
+                    var duplicates = false;
+                    
+                    $( ".successful-tag" ).each(function( index ) {
+                        
+                        var existingTag = $(this).text().toUpperCase();
+                        
+                        if(inputValue.toUpperCase() == existingTag){
+                            duplicates = true;    
+                        }
+                        
+                    });
+
+                    
+                    
+                    if(inputValue !== '' && duplicates == false){
+                        
+                        input.before( '<span class="successful-tag">'+inputValue+'<i class="fa fa-times-circle delete-idea-tag" aria-hidden="true"></i></span>' );
+                    
+                        //clear input
+                        $('.ideapush-form-idea-tags-input').val('');   
+                        
+                        //clear suggestions
+                        if($(".suggested-tags").length){
+                            $( ".suggested-tags" ).empty();    
+                        }
+                        
+                        
+                    }
+                    
+                    if(duplicates == true){
+                        //display message
+                        
+                        //remove previous message
+                        $('.tag-error-message').remove();
+                        
+                        var errorMessageDuplicate = $('.ideapush-form-idea-tags').attr('dataDuplicateError');
+                        
+                        $( '.ideapush-form-idea-tags' ).before( '<p class="tag-error-message">'+errorMessageDuplicate+'</p>' );
+
+
+                        setTimeout(function() {
+                            $('.tag-error-message').slideUp();
+                        }, 3000);    
+                        
+                    }
+                    
+                    
+                    
+                    
+                    
+                } else {
+                    
+                    //remove previous message
+                    $('.tag-error-message').remove();
+                    
+                    //clear input
+                    $('.ideapush-form-idea-tags-input').val('');
+                    
+                    var errorMessage = $('.ideapush-form-idea-tags').attr('dataError');
+                    
+                    //display message
+                    $( '.ideapush-form-idea-tags' ).before( '<p class="tag-error-message">'+errorMessage+'</p>' );
+                    
+                    
+                    setTimeout(function() {
+                        $('.tag-error-message').slideUp();
+                    }, 3000);
+                    
+                    
+                }
+                
+                
+            });
+
+            
+            
+            
+        }
+    });
+    
+   
+    //remove tag
+    $('.ideapush-container').on("click", ".delete-idea-tag", function (event) {
+        
+        event.preventDefault();
+        
+        $(this).parent().remove();
+    
+    });
     
     
     
@@ -826,7 +947,6 @@ jQuery(document).ready(function ($) {
             $('.ideapush-container-form').empty();
             $('.ideapush-container-form').append(data);
             
-            tagsInputInitialisation();
      
         })
         .fail(function(jqXHR, textStatus, errorThrown) {
@@ -1012,12 +1132,22 @@ jQuery(document).ready(function ($) {
             }
                         
             //get tags
-            if($('.ideapush-form-idea-tags').length){
-                var tags = $('.ideapush-form-idea-tags').val();     
-            } else {
-                var tags = '';    
-            }
             
+            var tags = '';
+            
+            $( ".successful-tag" ).each(function( index ) {
+                
+                tags += $(this).text()+',';
+                
+            });
+            
+            
+//            if($('.ideapush-form-idea-tags').length){
+//                var tags = $('.ideapush-form-idea-tags').val();     
+//            } else {
+//                var tags = '';    
+//            }
+//            
             
             
         
@@ -1152,8 +1282,8 @@ jQuery(document).ready(function ($) {
                     }
 
 
-
-                    $(document).on("ajaxStop", function (e) {
+                    $(document).one("ajaxStop", function() {
+//                    $(document).on("ajaxStop", function (e) {
                         //hide existing dialog    
                         $('.ui-dialog').hide();
                         myalert(message, ''); 

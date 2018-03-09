@@ -452,27 +452,14 @@ function idea_push_vote_part($postId,$status,$boardSettings){
             //now we need to check whether guest voting is enabled
             if($boardSettings[9] == "Yes" || $currentUser !== false){
 
-                //get up and down voters
-                $upVoters = get_post_meta($postId,'up-voters',true);
-                $downVoters = get_post_meta($postId,'down-voters',true);
+               
+                $downVotersArray = idea_push_get_voter_array($postId,'down-voters');
+                $upVotersArray = idea_push_get_voter_array($postId,'up-voters');
 
-                //if no array is found lets create an array so the functions can still work ok
-                //we also need to create meta so the other functions can work
-                //otherwise lets explode the comma string into an array
-                if(strlen($upVoters)<1){
-                    $upVotersArray = array();
-                } else {
-                    $upVotersArray = explode(',',$upVoters);    
-                }
-
-                if(strlen($downVoters)<1){
-                    $downVotersArray = array();
-                } else {
-                    $downVotersArray = explode(',',$downVoters);   
-                }
-
-
-                if(in_array($currentUser,$upVotersArray) && $currentUser !== false){
+                
+                
+                
+                if(idea_push_check_voter_history($upVotersArray,$currentUser) && $currentUser !== false){
                     $html .= '<i class="fa fa-thumbs-up vote-up-unvoted" aria-hidden="true"></i>';  
                 } else {
                     $html .= '<i class="fa fa-thumbs-o-up vote-up-unvoted" aria-hidden="true"></i>';     
@@ -482,8 +469,10 @@ function idea_push_vote_part($postId,$status,$boardSettings){
                 $downVoting = $boardSettings[10];
 
                 if($downVoting == 'Yes'){
-
-                    if(in_array($currentUser,$downVotersArray) && $currentUser !== false){
+                    
+                    
+                    
+                    if(idea_push_check_voter_history($downVotersArray,$currentUser) && $currentUser !== false){
                         $html .= '<i class="fa fa-thumbs-down vote-down-unvoted" aria-hidden="true"></i>';   
                    
                     } else {

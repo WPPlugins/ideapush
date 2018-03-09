@@ -34,16 +34,17 @@ jQuery(document).ready(function ($) {
     
     
     //load previous tab when opening settings page
-    if($('#idea_push_tab_memory').val().length > 1) {
-        
-    var tab = $('#idea_push_tab_memory').val();  
-            
-    var index = $(tab).index() - 1;
-    $('#tabs').tabs({
-        active: index
-    });
+    if($('#idea_push_tab_memory').length) {
+        if($('#idea_push_tab_memory').val().length > 1) {
+
+        var tab = $('#idea_push_tab_memory').val();  
+
+        var index = $(tab).index() - 1;
+        $('#tabs').tabs({
+            active: index
+        });
+        }
     }
-    
     
     
     //makes shortcode buttons push values over
@@ -553,7 +554,10 @@ jQuery(document).ready(function ($) {
         
     }
     //run on load
-    turnSettingIntoListItems();
+    if($('#idea_push_board_configuration').length){
+        turnSettingIntoListItems();    
+    }
+    
     
     
     
@@ -575,6 +579,208 @@ jQuery(document).ready(function ($) {
 
         
     });
+    
+    
+    if($('.datepicker').length){    
+        $('.datepicker').datepicker({  
+        dateFormat:"yy-mm-dd",    
+        });   
+    }
+
+    
+    
+    //get reports
+    $('.wrap').on("click","#get-ideapush-reports",function(event) {
+        event.preventDefault();
+        
+        
+        $('.report-body').hide();
+        
+        //user table needs the following:
+        
+        //1. user name (first and last presented as a link to their userprofile), 2. the users role 3. the amount of ideas created 4. the amount of upvotes, 5. the amount of downvotes
+        
+        //note we will show all users
+        
+        var startDate = $('#idea_push_start_date').val();
+        var endDate = $('#idea_push_end_date').val();
+        
+        
+        var data = {
+                'action': 'get_user_table',
+                'startDate': startDate,
+                'endDate': endDate,
+            };
+
+        jQuery.post(ajaxurl, data, function (response) {
+            
+            console.log(response);
+            
+            //split string into array
+            
+            var separaterDataIntoTableAndChart = response.split('$$$');
+            
+            var separateUsers = separaterDataIntoTableAndChart[0].split('||');
+            
+            var holdingArray = [];
+            
+            for (var i = 0; i < separateUsers.length; i++) {
+                
+                var separateData = separateUsers[i].split('|');
+                
+                if(separateData.length>4){
+                    
+                    var arrayToPush = [separateData[0],separateData[1],parseInt(separateData[2]),parseInt(separateData[3]),parseInt(separateData[4])];
+                    
+                    holdingArray.push(arrayToPush);    
+                }
+  
+            }
+            
+            google.charts.load('current', {'packages':['table']});
+            google.charts.setOnLoadCallback(drawTable);
+
+            function drawTable() {
+                var data = new google.visualization.DataTable();
+                data.addColumn('string', 'Name');
+                data.addColumn('string', 'Role');
+                data.addColumn('number', 'Ideas Created');
+                data.addColumn('number', 'Up Votes');
+                data.addColumn('number', 'Down Votes');
+                data.addRows(
+                    holdingArray     
+            );
+
+            var table = new google.visualization.Table(document.getElementById('user-table'));
+
+            table.draw(data, {showRowNumber: false, width: '100%', height: '100%'});
+            }
+            
+            
+            
+         
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            //what we want to do is show a line graph showing ideas, upvotes and downvotes over time
+        
+     
+              var separateDates = separaterDataIntoTableAndChart[1].split('||'); 
+            
+                
+                var lineHoldingArray = [];
+
+                for (var i = 0; i < separateDates.length; i++) {
+
+                    var separateData = separateDates[i].split('|');
+
+                    if(separateData.length>3){
+                        
+                        var date = new Date(separateData[0].replace('-',','));
+                        
+                        var arrayToPush = [date,parseInt(separateData[1]),parseInt(separateData[2]),parseInt(separateData[3])];
+
+                        lineHoldingArray.push(arrayToPush);    
+                    }
+
+                }
+
+            
+            
+
+                console.log(separateDates);
+
+              google.charts.load('current', {'packages':['line']});
+              google.charts.setOnLoadCallback(drawChart);
+
+              function drawChart() {
+
+                  var data = new google.visualization.DataTable();
+
+                  data.addColumn('date', 'Date');
+                  data.addColumn('number', 'Ideas Created');
+                  data.addColumn('number', 'Up Votes');
+                  data.addColumn('number', 'Down Votes');
+
+
+//                data.addRows([
+//                  [new Date(2000,8,5),  1000,      400,      400],
+//                  [new Date(2000,8,6),  1170,      460,      500],
+//                  [new Date(2000,8,7),  660,       1120,      100],
+//                  [new Date(2000,9,2),  1030,      540,      900],
+//                  [new Date(2000,9,6),  1030,      540,      900]
+//                ]);
+                  
+                  data.addRows(lineHoldingArray);
+
+
+
+
+
+                var pageWidth = $('.report-header').width();  
+
+                var options = {
+        //          title: 'Company Performance',
+        //          curveType: 'function',
+                    width: pageWidth,
+                    height: 700,
+                  legend: { position: 'bottom' },
+                    lineWidth: 10,
+                    series: {
+                    0: { color: '#4eb5e1',lineWidth: 10 },
+                    1: { color: '#5eb46a',lineWidth: 10 },
+                    2: { color: '#f05d55',lineWidth: 10 },
+                  },
+                    backgroundColor: 'transparent',
+
+                };
+
+        //        var chart = new google.visualization.LineChart(document.getElementById('activity-line-graph'));
+        //
+        //        chart.draw(data, options);
+
+                  var chart = new google.charts.Line(document.getElementById('activity-line-graph'));
+
+                  chart.draw(data, google.charts.Line.convertOptions(options));
+
+              } //end line graph
+
+
+
+              $('.report-body').show();      
+            
+      
+
+        }); //end response of ajax
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    });
+    
+    
+    
+    
+    
+    
+    
+    
     
     
 

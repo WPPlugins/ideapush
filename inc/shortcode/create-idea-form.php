@@ -109,6 +109,9 @@ function idea_push_form_render_output($boardNumber){
         //show character count here
         $html .= '<span class="ideapush-form-idea-description-counter"><span class="counter-number">0</span>/2000</span>';
 
+    
+    
+    
         //idea tags
         if($showTags == 'Yes'){
             if(strlen($options['idea_push_idea_tags'])>0){
@@ -116,7 +119,16 @@ function idea_push_form_render_output($boardNumber){
             } else {
                 $ideaTagsPlaceholder = 'Tags';
             }
-            $html .= '<input class="ideapush-form-idea-tags" placeholder="'.$ideaTagsPlaceholder.'"></input>';    
+    
+            if(isset($options['idea_push_enable_tag_suggestion'])){
+                $html .= '<div class="suggested-tags"></div>';    
+            }
+
+            
+            
+            $html .= '<div dataError="'.__( 'You can\'t enter custom tags', 'ideapush' ).'" dataDuplicateError="'.__( 'Enter a unique value', 'ideapush' ).'" class="ideapush-form-idea-tags" >';
+            $html .= '<input placeholder="'.$ideaTagsPlaceholder.'" class="ideapush-form-idea-tags-input"></input>';
+            $html .= '</div>';    
         }
 
     

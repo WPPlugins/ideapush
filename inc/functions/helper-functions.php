@@ -222,6 +222,21 @@ add_action( 'wp_ajax_nopriv_is_person_logged_in', 'idea_push_check_if_non_logged
 
 
 
+function idea_push_is_person_able_to_add_tag(){
+    
+    $options = get_option('idea_push_settings');
+
+    $disableUserTagCreation = $options['idea_push_disable_user_tag_creation'];
+    
+    echo $disableUserTagCreation;
+    
+    wp_die(); 
+}
+add_action( 'wp_ajax_is_person_able_to_add_tag', 'idea_push_is_person_able_to_add_tag' );
+add_action( 'wp_ajax_nopriv_is_person_able_to_add_tag', 'idea_push_is_person_able_to_add_tag' );
+
+
+
 
 
 
@@ -413,6 +428,46 @@ function idea_push_is_user_admin($userId){
         return false;
     }
 
+}
+
+
+
+
+//this function returns an array of positive or negative voters but also initialises a meta value or reformulates if it is legacy
+function idea_push_get_voter_array($ideaId,$upOrDown){
+    
+    $existingVoters = get_post_meta($ideaId,$upOrDown,true);
+    
+    if(is_array($existingVoters)){
+            
+            //lets do nothing as everything is good and in the new format
+
+    } elseif (empty($existingVoters)){
+
+        //lets update the meta with an empty array
+        update_post_meta( $ideaId, $upOrDown, array());
+
+    } else {
+
+        //theres existing values but in the older format, so lets put this into the new format
+        //we can consider removing this after sometime
+        $updatedMeta = array();
+        $explodedUsers = explode(',',$existingVoters);
+
+        foreach($explodedUsers as $user){
+            if($user !== ''){
+                $currentTime = current_time( 'timestamp', 0 ); 
+                array_push($updatedMeta,array(intval($user),$currentTime));      
+            }
+        }
+
+        update_post_meta( $ideaId, $upOrDown, $updatedMeta);
+
+    }
+
+    //return updated value
+    return get_post_meta($ideaId,$upOrDown,true);
+ 
 }
 
 

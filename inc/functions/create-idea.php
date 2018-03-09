@@ -63,7 +63,8 @@ function idea_push_create_idea(){
         } else {
             $commentStatus = 'closed';     
         }
-
+        
+        $currentTime = current_time( 'timestamp', 0 );
 
         //now lets actually create the post
         $ideaArray = array(
@@ -75,7 +76,7 @@ function idea_push_create_idea(){
             'post_type'  => 'idea',
             'meta_input'   => array(
             'votes' => '1',
-            'up-voters' => ','.$userId,
+            'up-voters' => array(array($userId,$currentTime)),   
             'current-status' => 'open',    
             ),
         );

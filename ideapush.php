@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 1.11
+*		Version: 1.13
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -387,6 +387,13 @@ if($ideapush_is_pro=="YES"){
 
 
 
+function test(){
+    
+    $current = get_current_screen();
+    print_r($current);
+}
+add_action('admin_init','test');
+
 
 
 
@@ -395,7 +402,9 @@ function idea_push_register_admin_styles($hook)
 {
     
     global $idea_push_wp_settings_page;
-    if($hook != $idea_push_wp_settings_page)
+    global $idea_push_wp_reports_page;
+    
+    if($hook != $idea_push_wp_reports_page && $hook != $idea_push_wp_settings_page )
     return;
 
     //css
@@ -408,6 +417,7 @@ function idea_push_register_admin_styles($hook)
     wp_enqueue_script('jquery-ui-dialog');
     wp_enqueue_script('jquery-ui-accordion'); 
     wp_enqueue_script('jquery-ui-tabs');
+    wp_enqueue_script('jquery-ui-datepicker');
     wp_enqueue_script('jquery-form');
 
     
@@ -454,7 +464,6 @@ function idea_push_register_frontend_styles()
     $options = get_option('idea_push_settings');
         
     //css
-    wp_enqueue_style( 'tags-input', plugins_url( '/inc/css/jquery.tagsinput.min.css', __FILE__ ));
     wp_enqueue_style( 'custom-frontend-style-ideapush', plugins_url( '/inc/css/frontendstyle.css', __FILE__ ),array(),'1.0.2');
     wp_enqueue_style( 'font-awesome', plugins_url( '/inc/css/font-awesome.min.css', __FILE__ ));
 
@@ -473,13 +482,13 @@ function idea_push_register_frontend_styles()
     wp_localize_script('custom-frontend-script-ideapush','change_status', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     wp_localize_script('custom-frontend-script-ideapush','update_vote_counter', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     wp_localize_script('custom-frontend-script-ideapush','below_title_header', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
+    wp_localize_script('custom-frontend-script-ideapush','is_person_able_to_add_tag', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     
     
     
     wp_enqueue_script(array('custom-frontend-script-ideapush'));
     wp_enqueue_script('scroll-reveal', plugins_url('/inc/js/scrollreveal.min.js', __FILE__ ), array( 'jquery'));
     wp_enqueue_script('read-more', plugins_url('/inc/js/readmore.min.js', __FILE__ ), array( 'jquery'));
-    wp_enqueue_script('tags-input-ideapush', plugins_url('/inc/js/jquery.tagsinput.min.js', __FILE__ ), array( 'jquery'));
     wp_enqueue_script('jquery-ui-dialog');
 
     
@@ -973,6 +982,14 @@ function idea_push_custom_css() {
         
 }
 add_action( 'wp_enqueue_scripts', 'idea_push_custom_css', 999 );
+
+
+
+
+
+
+
+
 
 
 

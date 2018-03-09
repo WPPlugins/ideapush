@@ -373,6 +373,27 @@ h1 {
     outline: 0px !important;
 }
 
+.report-header .button-primary {
+    display: inline-block !important;
+    text-decoration: none !important;
+    letter-spacing: 2px !important;
+    border: 2px solid #78c148 !important;
+    color: #fff !important;
+    padding: 5px 9px !important;
+    background: #78c148 !important;
+    font-weight: 600 !important;
+    height: auto !important;
+    border-radius: 5px !important;
+    text-shadow: none !important;
+    line-height: normal !important;
+    text-transform: uppercase !important;
+    box-shadow: none !important;
+    outline: 0px !important;
+    margin-left: 10px;
+    font-size: 12px;
+    vertical-align: inherit;
+}
+
 
 
 #ideapush_settings_form .button-primary:hover {
@@ -442,7 +463,7 @@ h1 {
 }
 
 
-#ideapush_settings_form input, #ideapush_settings_form textarea {
+#ideapush_settings_form input, #ideapush_settings_form textarea, .report-header input {
     border: 2px solid #ccc !important;
     box-shadow: none !important;
     padding-top: 4px !important;
@@ -759,10 +780,52 @@ h1 {
 }
 
 #ideapush_settings_form .quicktags-toolbar input {
-/*
-    padding-top: inherit !important;
-    padding-bottom: inherit !important;
-*/
+
     padding: 0 8px 1px !important;
+    
+}
+
+.idea_page_idea_push_reports h2 {
+    margin-top: 45px !important;
+    font-weight: 300 !important;
+    font-size: 24px !important;
+    color: #425f35 !important;
+    letter-spacing: 1px !important;
+    padding: 0px !important;
+    margin-bottom: 15px !important;
+}
+
+.google-visualization-table td, .google-visualization-table th {
+    text-align: left !important;
+    padding: 6px !important;
+    font-size: 16px;
+}
+
+.google-visualization-table th {
+    background: #0000 !important;
+    border-bottom: 3px solid #425f35 !important;
+    color: #77c148;
+/*    font-size: 16px;*/
+    outline: none !important;
+    
+}
+
+.google-visualization-table-tr-head {
+    background-color: transparent !important;
+    font-weight: bold;
+}
+
+.google-visualization-table-table {
+     background-color: transparent !important;
+    table-layout: fixed !important;
+
+}
+
+.google-visualization-table-sortind {
+    color: #77c148 !important;
+}
+
+.google-visualization-table-tr-odd {
+    background-color: transparent;
     
 }

@@ -39,33 +39,16 @@ function idea_push_submit_vote(){
     
     
     //checks to see if voting is permitted
+    //this may be false if the person has reached their voting threshold
     if(idea_push_action_permission($boardId,$userId,'vote')){
         
         
  
-        //get up and down voters
-        $upVoters = get_post_meta($ideaId,'up-voters',true);
-        $downVoters = get_post_meta($ideaId,'down-voters',true);
-
-
-        //if no array is found lets create an array so the functions can still work ok
-        //we also need to create meta so the other functions can work
-        //otherwise lets explode the comma string into an array
-        if(strlen($upVoters)<1){
-            $upVotersArray = array();
-            update_post_meta($ideaId,'up-voters','');  
-        } else {
-            $upVotersArray = explode(',',$upVoters);    
-        }
-
-        if(strlen($downVoters)<1){
-            $downVotersArray = array();
-            update_post_meta($ideaId,'down-voters','');
-        } else {
-            $downVotersArray = explode(',',$downVoters);   
-        }
-
-
+        //lets get existing voters array - this function reformulates the array value as well
+        $downVotersArray = idea_push_get_voter_array($ideaId,'down-voters');
+        $upVotersArray = idea_push_get_voter_array($ideaId,'up-voters');
+        
+      
 
         //start output of return value
         $returnVariable = '';
@@ -249,18 +232,15 @@ function idea_push_submit_vote(){
                 //get positive voters
                 $positiveVoters = get_post_meta($ideaId,'up-voters',true);
 
-                //split the string into an array
-                $positiveVotersArray = explode(',',$positiveVoters);
-
                 //now cycle through each voter
-                foreach($positiveVotersArray as $voter){
-                    if(strlen($voter)>0){
-                        $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_review_subject'],$voter);
+                foreach($positiveVoters as $voter){
+                    if(strlen($voter[0])>0){
+                        $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_review_subject'],$voter[0]);
 
-                        $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_review_content'],$voter);
+                        $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_review_content'],$voter[0]);
 
                         //get voter email
-                        $voterEmail = get_user_by('id',$voter);    
+                        $voterEmail = get_user_by('id',$voter[0]);    
                         $voterEmail = $voterEmail->user_email;
 
                         //send email to author on first publush
@@ -358,37 +338,59 @@ function idea_push_increase_or_decrease_votes($voteAmount,$ideaId){
 //for $voterArray it should be either 'up-voters' or 'down-voters'
 function idea_push_add_or_remove_from_array($userId,$ideaId,$addRemove,$voterArray){
 
-    $array = get_post_meta($ideaId,$voterArray,true);
-    $array = explode(',',$array);
-
+    $metaValue = get_post_meta($ideaId,$voterArray,true);
+    
+    $currentTime = current_time( 'timestamp', 0 ); 
+    
+    
     if($addRemove == 'remove'){
-
-        $positionInArray = array_search($userId,$array);
-
-        unset($array,$positionInArray);
-
+        //this is more tricky
+        //we have values like array(array(1,time1),array(2,time2),array(3,time3))
+        
+        $counter = 0;
+        
+        foreach($metaValue as $voter){
+            
+            if($voter[0]==$userId){
+                $positionInArray =  $counter;
+                break;
+            }
+            
+            $counter++;  
+        }
+        
+        if(isset($positionInArray)){
+            unset($metaValue,$positionInArray);    
+        }
+        
+        
+        
     } else {
-        //we are adding to the array
-        array_push($array,$userId);
-
+        //we are adding to the array    
+        //at this point the meta value above should be in a good format, that is an array of some sort
+        array_push($metaValue,array($userId,$currentTime));
+        
     }
+    
+    update_post_meta($ideaId,$voterArray,$metaValue);
 
-    //implode the array back into its comma form
-    $implodeArray = implode(',',$array);
-    //lets update the array - there's nothing to return
-    update_post_meta($ideaId,$voterArray,$implodeArray);
 
 }
 
 
 //helper function to check if someone has voted for an idea already
 function idea_push_check_voter_history($checkArray,$userId){
-
-    if(in_array($userId,$checkArray)){
-        return true;   
-    } else {
-        return false; 
+    
+    $returnValue = false;
+    
+    foreach($checkArray as $vote){
+        if($vote[0] == $userId){
+            $returnValue = true;    
+            break;
+        }  
     }
+    
+    return $returnValue;
 
 }
 

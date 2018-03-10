@@ -416,7 +416,7 @@ jQuery(document).ready(function ($) {
                     //get input value
                     var input = $('.ideapush-form-idea-tags-input');
                     
-                    var inputValue = input.val().replace(/[^a-zA-Z0-9]/g, '');
+                    var inputValue = input.val().replace(/[^a-zA-Z0-9 ]/g, '');
                     
                     
                     //check for duplicate tags

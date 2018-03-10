@@ -164,15 +164,17 @@
             //get positive voters of idea
             $positiveVoters = get_post_meta($ideaPost->ID,'up-voters',true);
             
+            $positiveVotersArray = array();
             
-            //split the string into an array
-            $positiveVotersArray = explode(',',$positiveVoters);
+            foreach($positiveVoters as $voter){
+                array_push($positiveVotersArray,$voter[0]);
+            }
+            
             
             //get current user id
             $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
             
             if(!in_array($currentUserId,$positiveVotersArray)){
-                
                 
                 continue;    
             } 

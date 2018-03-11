@@ -594,6 +594,9 @@ function idea_push_ideapush_support_callback(){
                 
                 <h2><?php _e( 'Frequently Asked Questions', 'ideapush' ); ?></h2>
                 
+                <iframe style="margin-top: 20px; margin-bottom: 20px;" width="560" height="315" src="https://www.youtube-nocookie.com/embed/yFaGNbYUiIw?rel=0&amp;showinfo=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                
+                
                 <div id="accordion">
                     <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'Why do you recommend putting the shortcode onto a page and not a post?', 'ideapush' ); ?></h3>
                     <div>

@@ -1,12 +1,13 @@
 === IdeaPush ===
-Contributors: northernbeacheswebsites
-Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=BQ7KER3HH4NDN
-Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
-Requires at least: 4.0
-Tested up to: 4.9.4
-Stable tag: 1.14
-License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+* Contributors: northernbeacheswebsites
+* Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=BQ7KER3HH4NDN
+* Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
+* Requires at least: 4.0
+* Requires PHP: 5.2.4
+* Tested up to: 4.9.4
+* Stable tag: 1.15
+* License: GPLv2 or later
+* License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 IdeaPush is a feature request management system for WordPress 
 
@@ -15,7 +16,11 @@ IdeaPush is a feature request management system for WordPress
 
 With IdeaPush you can add an awesome feature/idea request system to WordPress. Use IdeaPush to generate new ideas or get feedback from actual users and customers or use it as a support triage system or use it for something else!
 
-Check out the demo page here and submit an idea for the plugin: https://northernbeacheswebsites.com.au/ideapush-feature-requests/
+Watch the plugin walkthrough:
+
+[youtube https://www.youtube.com/watch?v=yFaGNbYUiIw]
+
+Check out the [demo page here](https://northernbeacheswebsites.com.au/ideapush-feature-requests/) and submit an idea for the plugin.
 
 = Rich and extensive notifications =
 Easily activate automatic notifications for the administrator, idea authors or voters for a range of actions. Use our simple but powerful shortcode generator to make your email subject and content dynamic, relevant and personalised.
@@ -50,6 +55,8 @@ Each idea has its own page for sharing and SEO purposes and for administrators t
 = Upgrade to pro =
 Upgrade to pro to unlock multiple boards and our powerful idea suggestion system to minimise duplicate ideas. The pro version also shows related ideas at the bottom of the single idea page.
 
+[youtube https://www.youtube.com/watch?v=HD18EijWSHo]
+
 Now in version 1.3 you can see an ideas history on the idea edit page and you can add internal notes to the timeline. Keep voters or the author informed on updates to the idea with the ability to send emails from the idea edit screen.
 
 Now in version 1.9 you can remove the single idea page if you want to keep people on the main board page.
@@ -60,7 +67,7 @@ Now in version 1.13 you can get suggested tags and prevent users from creating t
 
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
 
-Learn more: https://northernbeacheswebsites.com.au/ideapush-pro/
+[Learn more about IdeaPush Pro here](https://northernbeacheswebsites.com.au/ideapush-pro/)
 
 
 == Installation ==
@@ -99,6 +106,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 1.15 =
+* New video which runs through the plugin features in the readme file
 
 = 1.14 =
 * fix for my voted filter not working due to previous update
@@ -155,6 +165,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 == Upgrade Notice ==
 
+= 1.15 =
+* New video which runs through the plugin features in the readme file
+
 = 1.14 =
 * fix for my voted filter not working due to previous update
 
@@ -175,7 +188,6 @@ Please check out the Support tab in the plugin settings for FAQ's
 * You can edit email content using a WYSIWYG editor
 * You can now hide a board ideas from showing in the sitewide search by the board settings
 * You can now only make a board accessible to a certain user role
-
 
 = 1.9 =
 * Pro update - you can now remove single idea pages from the pro options

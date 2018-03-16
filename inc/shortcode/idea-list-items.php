@@ -154,44 +154,59 @@
         }
         
         
-        //$boardId,'popular','open','all'
+        $paginationNumber = $boardSettings[15];
+        
+        //this is used for pagination
+        $ideaNumber = 1;
+        
+        //check if pagination required
+        if(isset($paginationNumber) && $paginationNumber>0){
+            $paginationEnabled = true;
+        } else {
+            $paginationEnabled = false;    
+        }
+        
+
+
+        
+        //loop through each idea
         foreach($ideaPosts as $ideaPost){
         
              
-        //if the order is set to my-voted then check to see if current user is a positive voter of the id    
-        if($order=='my-voted'){
-            
-            //get positive voters of idea
-            $positiveVoters = get_post_meta($ideaPost->ID,'up-voters',true);
-            
-            $positiveVotersArray = array();
-            
-            foreach($positiveVoters as $voter){
-                array_push($positiveVotersArray,$voter[0]);
-            }
-            
-            
-            //get current user id
-            $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
-            
-            if(!in_array($currentUserId,$positiveVotersArray)){
-                
-                continue;    
-            } 
+            //if the order is set to my-voted then check to see if current user is a positive voter of the id    
+            if($order=='my-voted'){
 
- 
-        }    
+                //get positive voters of idea
+                $positiveVoters = get_post_meta($ideaPost->ID,'up-voters',true);
+
+                $positiveVotersArray = array();
+
+                foreach($positiveVoters as $voter){
+                    array_push($positiveVotersArray,$voter[0]);
+                }
+
+
+                //get current user id
+                $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
+
+                if(!in_array($currentUserId,$positiveVotersArray)){
+
+                    continue;    
+                } 
+
+
+            }    
             
           
             
             
+            if($paginationEnabled){
+                $html .= '<li data-page="'.ceil($ideaNumber/$paginationNumber).'" class="idea-item hidden-idea">';    
+            } else {
+                $html .= '<li class="idea-item">';    
+            }    
             
             
-            
-            
-            
-            
-            $html .= '<li class="idea-item">';
             
                 //left side
                 $html .= '<div class="idea-item-left">';
@@ -266,26 +281,43 @@
             $html .= '</li>';  
             
             
+            //add one to the idea number
+            $ideaNumber++;
             
+        } //end loop for each post
+        
+        //do pagination
+        if($paginationEnabled){
             
+            $amountOfPages = ceil($ideaNumber/$paginationNumber);
             
+            $html .= '<li class="idea-pagination">';
             
+                $html .= '<ul class="idea-pagination-listing">';
             
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
+                    for($i=1;$i<=$amountOfPages;$i++){
+                        
+                        if($i == 1){
+                            
+                            $html .= '<li class="idea-page-number active">'.$i.'</li>';    
+                        } else {
+                            
+                            $html .= '<li class="idea-page-number">'.$i.'</li>';    
+                        }
+                        
+                            
+                        
+                    }
+                
+                $html .= '</ul>';
+    
+            $html .= '</li>';    
             
         }
         
-
+        
+        
+        
         return $html;
         
     }

@@ -20,6 +20,13 @@ function idea_push_settings_init() {
 		'notifications', 
 		'idea_push_notifications' 
 	);
+    
+    add_settings_field( 
+		'idea_push_hide_admin_notice','', 
+		'idea_push_hide_admin_notice_render', 
+		'notifications', 
+		'idea_push_notifications' 
+	);
 
 	add_settings_field( 
 		'idea_push_notification_email','', 
@@ -903,6 +910,8 @@ function idea_push_boards_callback(){
                 
                 <li><strong><?php _e( 'Show Board To', 'ideapush' ) ?></strong><?php _e( ' - elect to show the board to only a certain WordPress user role. Please leave on the default "Everyone" option to show to everyone (logged in and logged out visitors).', 'ideapush' ) ?></li>
                 
+                <li><strong><?php _e( 'Pagination Number', 'ideapush' ) ?></strong><?php _e( ' - Choose how many ideas to show per a page. Please set to -1 or 0 if you want to show all ideas in an endless scroll.', 'ideapush' ) ?></li>
+                
             </ul>
             
                 </div>
@@ -1447,6 +1456,15 @@ function idea_push_board_configuration_render(){
     idea_push_settings_code_generator('idea_push_board_configuration','Board Configuration','','text','','','','hidden-row'); 
     
 }
+
+
+//hide admin notice
+function idea_push_hide_admin_notice_render() {     
+    idea_push_settings_code_generator('idea_push_hide_admin_notice','Hide admin notice','','checkbox','','','','hidden-row');   
+}
+
+
+
 
 
 

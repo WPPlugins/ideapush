@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 1.15
+*		Version: 1.16
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -106,6 +106,21 @@ function idea_push_flush_rewrites() {
     add_role( 'idea_push_guest', 'IdeaPush Guest', array( 'read' => true, 'level_0' => true ) );
 
 }
+
+
+
+//add a settings link on the plugin page
+function idea_push_add_settings_link( $links ) {
+    $settings_link = '<a href="edit.php?post_type=idea&page=idea_push_settings">' . __( 'Settings','ideapush' ) . '</a>';
+    $ideas_link = '<a href="edit.php?post_type=idea">' . __( 'All Ideas','ideapush' ) . '</a>';
+    array_unshift( $links, $settings_link );
+    array_unshift( $links, $ideas_link );
+    
+    
+  	return $links;
+}
+$plugin = plugin_basename( __FILE__ );
+add_filter( "plugin_action_links_$plugin", 'idea_push_add_settings_link' );
 
 
 
@@ -985,6 +1000,117 @@ add_action( 'wp_enqueue_scripts', 'idea_push_custom_css', 999 );
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//do pro updates
+//initialise the update check
+if($ideapush_is_pro == 'YES'){
+
+    require 'inc/pro-ip/plugin-update-checker/plugin-update-checker.php';
+    $updateChecker = Puc_v4_Factory::buildUpdateChecker(
+        'https://northernbeacheswebsites.com.au/?update_action=get_metadata&update_slug=ideapush', //Metadata URL.
+        __FILE__, //Full path to the main plugin file.
+        'ideapush' //Plugin slug. Usually it's the same as the name of the directory.
+    );
+
+
+    //add queries to the update call
+    $updateChecker->addQueryArgFilter('filter_update_checks_ideapush');
+    function filter_update_checks_ideapush($queryArgs) {
+
+
+        $pluginSettings = get_option('idea_push_settings');
+
+        if(isset($pluginSettings['idea_push_purchase_email']) && isset($pluginSettings['idea_push_order_id'])){
+
+            $purchaseEmailAddress = $pluginSettings['idea_push_purchase_email'];
+            $orderId = $pluginSettings['idea_push_order_id'];
+            $siteUrl = get_site_url();
+
+            if (!empty($purchaseEmailAddress) &&  !empty($orderId)) {
+                $queryArgs['purchaseEmailAddress'] = $purchaseEmailAddress;
+                $queryArgs['orderId'] = $orderId;
+                $queryArgs['siteUrl'] = $siteUrl;
+                $queryArgs['productId'] = '9719';
+            }
+
+        }
+
+        return $queryArgs;   
+    }
+
+
+
+    // define the puc_request_info_result-<slug> callback 
+    function filter_puc_request_info_result_slug_ideapush( $plugininfo, $result ) { 
+        //get the message from the server and set as transient
+        set_transient('ideapush-update',$plugininfo->{'message'},YEAR_IN_SECONDS * 1);
+
+        return $plugininfo; 
+    }; 
+    add_filter( "puc_request_info_result-ideapush", 'filter_puc_request_info_result_slug_ideapush', 10, 2 ); 
+
+
+
+
+
+
+    $path = plugin_basename( __FILE__ );
+
+    add_action("after_plugin_row_{$path}", function( $plugin_file, $plugin_data, $status ) {
+
+        //get plugin settings
+        $pluginSettings = get_option('idea_push_settings');
+
+
+        if (!empty($pluginSettings['idea_push_purchase_email']) &&  !empty($pluginSettings['idea_push_order_id'])) {
+
+
+
+            //get transient
+            $message = get_transient('ideapush-update');
+
+            if($message !== 'Yes'){
+
+                $purchaseLink = 'https://northernbeacheswebsites.com.au/ideapush-pro/';
+
+                if($message == 'Incorrect Details'){
+                    $displayMessage = 'The Order ID and Purchase ID you entered is not correct. Please double check the details you entered to receive product updates.';    
+                } elseif ($message == 'Licence Expired'){
+                    $displayMessage = 'Your licence has expired. Please <a href="'.$purchaseLink.'" target="_blank">purchase a new licence</a> to receive further updates for this plugin.';    
+                } elseif ($message == 'Website Mismatch') {
+                    $displayMessage = 'This plugin has already been registered on another website using your details. Under the licence terms this plugin can only be used on one website. Please <a href="'.$purchaseLink.'" target="_blank">click here</a> to purchase an additional licence.';    
+                } else {
+                    $displayMessage = '';    
+                }
+
+                echo '<tr class="plugin-update-tr active"><td colspan="3" class="plugin-update colspanchange"><div class="update-message notice inline notice-error notice-alt"><p class="installer-q-icon">'.$displayMessage.'</p></div></td></tr>';
+
+            }
+
+        } else {
+
+            echo '<tr class="plugin-update-tr active"><td colspan="3" class="plugin-update colspanchange"><div class="update-message notice inline notice-error notice-alt"><p class="installer-q-icon">Please enter your Order ID and Purchase ID in the plugin settings to receive automatics updates.</p></div></td></tr>';
+
+        }
+
+
+    }, 10, 3 );
+
+
+}
 
 
 

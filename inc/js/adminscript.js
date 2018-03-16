@@ -187,7 +187,7 @@ jQuery(document).ready(function ($) {
                     
                     
                     //lets push the line item into the ul
-                    $( "#board-settings" ).append( createBoardSettingLineItem(response,boardName,100,'Yes','Yes','Yes','Yes','Yes','Yes','No','No','-1','-1','No','Everyone') );
+                    $( "#board-settings" ).append( createBoardSettingLineItem(response,boardName,100,'Yes','Yes','Yes','Yes','Yes','Yes','No','No','-1','-1','No','Everyone','-1') );
                     
                     
                     
@@ -226,7 +226,7 @@ jQuery(document).ready(function ($) {
  
     
     
-    function createBoardSettingLineItem(termId,boardName,voteThreshold,holdIdeas,comments,tags,attachments,boardTitle,voteTarget,guestAccess,downVoting,maxVotes,maxIdeas,hideFromSearch,showTo){
+    function createBoardSettingLineItem(termId,boardName,voteThreshold,holdIdeas,comments,tags,attachments,boardTitle,voteTarget,guestAccess,downVoting,maxVotes,maxIdeas,hideFromSearch,showTo,pagination){
         
         function yesNoSelectElement(defaultValue,selectClass){
             
@@ -368,18 +368,35 @@ jQuery(document).ready(function ($) {
  
                 }
         
-        
+                listItem += '</select></td>';
+                listItem += '</tr>';
                 
         
         
         
-                listItem += '</select></td>';
-                listItem += '</tr>';
-
+                //pagination
+                listItem += '<tr class="pagination">';
+                listItem += '<td><label>Pagination Number</label></td>'; 
+        
+                //set initial value if unset
+                if(pagination == null){ 
+                    pagination = -1;    
+                }
+        
+                listItem += '<td><input type="number" min="-1" max="200" class="regular-text pagination-input" style="width: 150px;" value="'+pagination+'"></td>';
+                listItem += '</tr>'; 
+            
+            
+        
+        
                 //copy shortcode and delete board
                 listItem += '<tr class="board-action-buttons">';
                 listItem += '<td colspan="2"><button style="margin-right:6px;" class="copy-board-shortcode button-secondary" data-clipboard-text="[ideapush board=&quot;'+termId+'&quot;]" data="'+termId+'">Copy Shortcode</button><button class="delete-board button-secondary-red" data="'+termId+'">Delete Board</button></td>';
                 listItem += '</tr>';
+        
+        
+                
+        
         
             listItem += '</table>'; 
         listItem += '</li>';
@@ -494,10 +511,10 @@ jQuery(document).ready(function ($) {
             var maxIdeas = $(this).find('.max-ideas-input').val();
             var hideFromSearch = $(this).find('.hide-from-search-select option:selected').text();
             var showTo = $(this).find('.show-board-to-select').val();
-            
+            var pagination = $(this).find('.pagination-input').val();
 
             
-            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'||';
+            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'|'+pagination+'||';
             
             data += singleBoardSetting;
             
@@ -544,7 +561,7 @@ jQuery(document).ready(function ($) {
             
             if(furtherSplit[0].length > 0){
             
-                dataToAppend += createBoardSettingLineItem(furtherSplit[0],furtherSplit[1],furtherSplit[2],furtherSplit[3],furtherSplit[4],furtherSplit[5],furtherSplit[6],furtherSplit[7],furtherSplit[8],furtherSplit[9],furtherSplit[10],furtherSplit[11],furtherSplit[12],furtherSplit[13],furtherSplit[14]);
+                dataToAppend += createBoardSettingLineItem(furtherSplit[0],furtherSplit[1],furtherSplit[2],furtherSplit[3],furtherSplit[4],furtherSplit[5],furtherSplit[6],furtherSplit[7],furtherSplit[8],furtherSplit[9],furtherSplit[10],furtherSplit[11],furtherSplit[12],furtherSplit[13],furtherSplit[14],furtherSplit[15]);
             }
             
         }
@@ -761,21 +778,33 @@ jQuery(document).ready(function ($) {
         
         
         
+    }); //end get reports
+    
+    
+    
+    
+    
+    
+    
+    //permanently hide notice
+    $('.wrap').on("click",".ideapush-welcome .notice-dismiss", function(event){
+        
+        event.preventDefault();
         
         
+        //check the checkbox
+        $('#idea_push_hide_admin_notice').prop('checked',true);
         
-        
-        
-        
-        
-        
+        //save the settings
+        $('#ideapush_settings_form').ajaxSubmit({
+            success: function(){
+                console.log('Settings saved');
+            }
+        });
         
         
         
     });
-    
-    
-    
     
     
     

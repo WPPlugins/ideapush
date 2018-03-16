@@ -80,11 +80,14 @@ function idea_push_board_shortcode($atts) {
 
                 .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus  {background: '.$primaryColor.'; border-color: '.$primaryColor.';}
 
-                .ideapush-dialog .close-button, .ideapush-dialog-image .close-button {color: '.$primaryColor.';, border-color: '.$primaryColor.';}
+                .ideapush-dialog .close-button, .ideapush-dialog-image .close-button {color: '.$primaryColor.'; border-color: '.$primaryColor.';}
 
                 .admin-star-outer,.admin-star-outer-large {background: '.$primaryColor.';}
                 
                 .create-idea-form-reveal,.create-idea-form-reveal:hover,.create-idea-form-reveal:focus {background: '.$primaryColor.';}
+                
+                
+                .idea-page-number.active,.idea-page-number:hover {color: '.$primaryColor.'; border-color: '.$primaryColor.';} 
 
 
                 </style>';

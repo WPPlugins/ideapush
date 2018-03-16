@@ -41,7 +41,7 @@ get_header(); ?>
             
             .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus  {background: '.$primaryColor.'; border-color: '.$primaryColor.';}
             
-            .ideapush-dialog .close-button, .ideapush-dialog-image .close-button {color: '.$primaryColor.';, border-color: '.$primaryColor.';}
+            .ideapush-dialog .close-button, .ideapush-dialog-image .close-button {color: '.$primaryColor.'; border-color: '.$primaryColor.';}
             
             .admin-star-outer,.admin-star-outer-large {background: '.$primaryColor.';}
             

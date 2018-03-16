@@ -28,14 +28,17 @@ jQuery(document).ready(function ($) {
     
  
     //do scroll reveal for ideas
-    if($('.ideapush-scrollable-container').length){
-        window.sr = ScrollReveal({container: '.ideapush-scrollable-container'});    
-    } else {
-        window.sr = ScrollReveal();     
+    
+    //only do if there's no pagination
+    if(!$('.idea-pagination').length){
+        if($('.ideapush-scrollable-container').length){
+            window.sr = ScrollReveal({container: '.ideapush-scrollable-container'});    
+        } else {
+            window.sr = ScrollReveal();     
+        }
+
+        sr.reveal('.idea-item',{ duration: 300,scale: 1, });
     }
-    
-    sr.reveal('.idea-item',{ duration: 300,scale: 1, });
-    
     
     
     
@@ -125,7 +128,8 @@ jQuery(document).ready(function ($) {
     $('body').on('keyup', '.ideapush-search-input',function(){
     
 //        sr.sync();
-        $(".idea-item").show();
+        //show all ideas
+        $(".idea-item").removeClass('hidden-idea'); 
 //        sr.sync();
         
         //get value of search input and make it uppercase
@@ -198,8 +202,12 @@ jQuery(document).ready(function ($) {
                     
                 } else {
                     //no match was made
-                    $(this).hide();
-                    sr.sync();
+                    $(this).addClass('hidden-idea'); 
+                    
+                    if(!$('.idea-pagination').length){
+                        sr.sync();    
+                    }
+                    
                     
                 }
                 
@@ -207,8 +215,25 @@ jQuery(document).ready(function ($) {
             });
             
         } else {
-            //show everything
-            $(".idea-item").show();
+            
+            
+            
+            
+            
+            //show appropiate page items
+            if($('.idea-pagination').length){
+
+                var activePageNumber = parseInt($('.idea-page-number.active').text());
+
+                showPageItems(activePageNumber);    
+                
+            } else {
+                //show everything
+                $(".idea-item").removeClass('hidden-idea');
+            }
+            
+            
+            
             
             //creat variable for all classes we need to remove highlighting from
             var searchMatchesFound = $('.search-match-found');
@@ -216,6 +241,7 @@ jQuery(document).ready(function ($) {
             searchMatchesFound.contents().unwrap();
 
 //            sr.sync();
+
         }
         
         
@@ -318,6 +344,12 @@ jQuery(document).ready(function ($) {
             //reload scrollreveal
             $('.dynamic-idea-listing').append(data);
             
+            //show page one items
+            if($('.idea-pagination').length){
+                showPageItems(1);
+            } 
+            
+            
             //call read more
             readMoreFunctionality();
             
@@ -327,7 +359,13 @@ jQuery(document).ready(function ($) {
         })
         .always(function() {
             /* ... */
-            sr.sync();
+            
+            
+        if(!$('.idea-pagination').length){
+            sr.sync();    
+        }
+            
+            
         });
         
         
@@ -852,28 +890,55 @@ jQuery(document).ready(function ($) {
         $(this).next().removeClass('fa-search').addClass('fa-times');
     })
         
-    $('body').on('blur', '.ideapush-search-input',function(){
-        $(this).animate({ width: '-=30' }, 'medium');
-    });
     
     
-    $('body').on('click', '.ideapush-idea-search .fa-times',function(){
+    
+    $('body').on('mousedown', '.ideapush-idea-search .fa-times',function(){
+        
+//        console.log('I was clicked!!!!!!!');
+        
         $(this).prev().val('');
         $(this).removeClass('fa-times').addClass('fa-search');
-        $(".idea-item").show();
+        
+        
+                
+        //show appropiate page items
+        if($('.idea-pagination').length){
+
+            var activePageNumber = parseInt($('.idea-page-number.active').text());
+
+            showPageItems(activePageNumber);    
+
+        } else {
+            //show everything
+            $(".idea-item").removeClass('hidden-idea');
+        }
+
+        
+        
         var searchMatchesFound = $('.search-match-found');
         searchMatchesFound.contents().unwrap();
     });
+    
+    
+    $('body').on('blur', '.ideapush-search-input',function(event){
+        
+//        console.log(event.target);
+        
+        $(this).animate({ width: '-=30' }, 'medium');
+        $(this).next().removeClass('fa-times').addClass('fa-search'); 
+    });
+    
+    
     
     $('body').on('keyup', '.ideapush-search-input',function(){
         
         var inputValue = $(this).val();
         
         if(inputValue == ""){
-            $(this).next().removeClass('fa-times').addClass('fa-search');
-            $(".idea-item").show();
-            var searchMatchesFound = $('.search-match-found');
-            searchMatchesFound.contents().unwrap();      
+            $(this).next().removeClass('fa-times').addClass('fa-search');  
+        } else {
+            $(this).next().removeClass('fa-search').addClass('fa-times');       
         }
 
     });
@@ -1538,6 +1603,104 @@ jQuery(document).ready(function ($) {
         $('#comments').remove();
         
     }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    //show page one of list items initially
+    function showPageItems(pageNumber){
+        
+        //hide all ideas
+//        $(".idea-item").addClass('hidden-idea'); 
+
+        
+//        console.log(pageNumber);
+        
+        $(".idea-item").each(function() {
+            
+            
+//            $(this).css('display','none');
+            
+            
+            if($(this).attr('data-page') == pageNumber){
+                
+//                console.log('a match was found');
+//                $(this).slideDown();
+                $(this).removeClass('hidden-idea');
+//                $(this).css( "display", "table" );
+            } else {
+                
+                $(this).addClass('hidden-idea');
+//                $(this).css( "display", "none" );
+                
+            }
+            
+        });    
+        
+    }
+    
+    
+    
+    if($('.idea-pagination').length){
+        showPageItems(1);    
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    //do page number click
+    jQuery.fn.extend(
+    {
+      scrollTo : function(speed, easing)
+      {
+        return this.each(function()
+        {
+          var targetOffset = $(this).offset().top;
+          $('html,body').animate({scrollTop: targetOffset}, speed, easing);
+        });
+      }
+    });
+
+    
+    
+    
+    $('body').on('click', '.idea-page-number',function(event){
+        event.preventDefault();
+        
+        //scroll to top
+        $('.ideapush-container-idea-header').scrollTo(300);
+        
+        //get target page number
+        
+        var targetPage = parseInt($(this).text());
+        
+        
+        showPageItems(targetPage);
+
+        
+        //remove existing active class
+        $('.idea-page-number').removeClass('active');
+        
+        //add active class to clicked item
+        
+        $(this).addClass('active');
+        
+   
+    });
+    
     
   
     

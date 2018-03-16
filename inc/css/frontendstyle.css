@@ -1190,3 +1190,29 @@ input.ideapush-form-idea-tags-input {
     padding-bottom: 5px;
     padding-left: 1px;
 }
+
+.idea-pagination {
+    list-style: none !important;
+}
+
+.idea-page-number {
+    list-style: none !important;
+    display: inline-block;
+    color: #a7a9ac;
+    cursor: pointer;
+    border: 2px solid #e6e7e8;
+    border-radius: 4px;
+    line-height: initial !important;
+    padding: 4px 10px;
+    margin: 30px 2px 0px;
+}
+
+.idea-pagination-listing {
+    margin-left: 0px !important;
+    text-align: center;
+    
+}
+
+.hidden-idea {
+    display: none !important;  
+}

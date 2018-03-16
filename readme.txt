@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.4
-* Stable tag: 1.15
+* Stable tag: 1.16
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,11 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 == Changelog ==
 
+= 1.16 =
+* Now ideaboards can be paginated! Please check out the new board setting for this 
+* Admin notice is now permanently dismissable
+* Improvements to search
+
 = 1.15 =
 * New video which runs through the plugin features in the readme file
 
@@ -164,6 +169,11 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.16 =
+* Now ideaboards can be paginated! Please check out the new board setting for this 
+* Admin notice is now permanently dismissable
+* Improvements to search
 
 = 1.15 =
 * New video which runs through the plugin features in the readme file

@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.5
-* Stable tag: 1.21
+* Stable tag: 1.22
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 == Changelog ==
 
+= 1.22 =
+* minor styling bug fixes
+
 = 1.21 =
 * minor bug fix around display of list items where no ideas would show even though ideas existed under specific conditions
 * minor bug fix around the amount of pages shown in the pagination
@@ -190,6 +193,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.22 =
+* minor styling bug fixes
 
 = 1.21 =
 * minor bug fix around display of list items where no ideas would show even though ideas existed under specific conditions

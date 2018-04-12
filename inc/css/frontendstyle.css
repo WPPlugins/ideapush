@@ -411,7 +411,7 @@
 
 
 .ideapush-container .idea-item-tag, .ideapush-container .idea-item-file {
-    display: inline;
+    display: inline-block;
     border: 2px solid #bcbec0;
     color: #a7a9ac;
     margin-right: 4px;
@@ -423,6 +423,8 @@
     font-weight: 600;
     font-size: 12px;
     text-decoration: none !important;
+    line-height: normal;
+    margin-bottom: 4px;
 }
 
 .idea-item-content-container {
@@ -453,8 +455,8 @@
     box-shadow: none;
 }
 
-.width_select {
- display : none !important;
+.ideapush-idea-filter .width_select {
+ display : none;
 } 
 
 

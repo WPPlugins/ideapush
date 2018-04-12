@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 1.16
+*		Version: 1.21
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -17,7 +17,7 @@ $ideapush_is_pro = "NO";
 
 //the first YES/NO in the array is if the feature is pro, the second YES/NO in the array is if a save settings button is necessary
 global $ideapush_pro_features;
-$ideapush_pro_features = array('Boards' => array('NO','YES'),'Notifications' => array('NO','YES'), 'Statuses' => array('NO','YES'), 'Design' => array('NO','YES'), 'Idea Form' => array('NO','YES'), 'IdeaPush Support' => array('NO','NO'),'IdeaPush Pro' => array('YES','YES'));
+$ideapush_pro_features = array('Boards' => array('NO','YES'),'Notifications' => array('NO','YES'), 'Statuses' => array('NO','YES'), 'Design' => array('NO','YES'), 'Idea Form' => array('NO','YES'), 'IdeaPush Support' => array('NO','NO'),'IdeaPush Pro' => array('YES','YES'),'Integrations' => array('YES','YES'));
 
 //get plugin version number
 function idea_push_plugin_get_version() {
@@ -102,8 +102,13 @@ function idea_push_flush_rewrites() {
 	idea_push_create_custom_post_type();
 	flush_rewrite_rules();
     
+    
+    remove_role( 'idea_push_guest' );
+    
     //lets also create a new user role for guests
-    add_role( 'idea_push_guest', 'IdeaPush Guest', array( 'read' => true, 'level_0' => true ) );
+//    add_role( 'idea_push_guest', 'IdeaPush Guest', array( 'read' => true, 'level_0' => true, 'manage_tags' => true,'edit_tags' => true) );
+    
+    add_role( 'idea_push_guest', 'IdeaPush Guest', array( 'read' => true, 'level_0' => true));
 
 }
 
@@ -203,6 +208,12 @@ function idea_push_create_taxonomy_tags() {
     'update_count_callback' => '_update_post_term_count',
     'query_var' => true,
     'rewrite' => array( 'slug' => 'ip-tag' ),
+//    'capabilities' => array (
+//                'manage_terms' => 'read', //by default only admin
+//                'edit_terms' => 'manage_tags',
+//                'delete_terms' => 'manage_tags',
+//                'assign_terms' => 'edit_tags' 
+//                ),  
   ));
        
 }
@@ -479,12 +490,12 @@ function idea_push_register_frontend_styles()
     $options = get_option('idea_push_settings');
         
     //css
-    wp_enqueue_style( 'custom-frontend-style-ideapush', plugins_url( '/inc/css/frontendstyle.css', __FILE__ ),array(),'1.0.2');
+    wp_enqueue_style( 'custom-frontend-style-ideapush', plugins_url( '/inc/css/frontendstyle.css', __FILE__ ),array(),'1.20.0');
     wp_enqueue_style( 'font-awesome', plugins_url( '/inc/css/font-awesome.min.css', __FILE__ ));
 
 
     //js
-    wp_register_script( 'custom-frontend-script-ideapush', plugins_url( '/inc/js/frontendscript.js', __FILE__ ), array( 'jquery'), '1.0.2');
+    wp_register_script( 'custom-frontend-script-ideapush', plugins_url( '/inc/js/frontendscript.js', __FILE__ ), array( 'jquery'), '1.20.0');
     
     wp_localize_script('custom-frontend-script-ideapush','get_new_ideas', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     wp_localize_script('custom-frontend-script-ideapush','is_person_logged_in', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
@@ -827,17 +838,19 @@ add_filter( 'manage_edit-idea_columns', 'mycustomposttype_columns_definition' ) 
 
 
 function mycustomposttype_columns_definition( $columns ) {
+
+    $new = array();
     
-  $columns['votes'] = __( 'Votes' ); 
-  unset( $new['taxonomy-status'] );    
-  $columns['status'] = __( 'Status' ); 
-    
-  $customOrder = array('cb','title', 'author','taxonomy-boards' ,'status','taxonomy-tags','votes', 'comments','date');
+$columns['votes'] = __( 'Votes','ideapush'); 
+unset( $new['taxonomy-status'] );    
+$columns['status'] = __( 'Status','ideapush'); 
+
+$customOrder = array('cb','title', 'author','taxonomy-boards' ,'status','taxonomy-tags','votes', 'comments','date');
 
 
-  foreach ($customOrder as $colname)
+foreach ($customOrder as $colname)
     $new[$colname] = $columns[$colname];    
-  return $new;
+return $new;
 }
 
 

@@ -258,7 +258,14 @@
     border-width: 0px;
     cursor: pointer;
     box-sizing: border-box !important;
+    outline:0;
 }
+
+.submit-new-idea:focus {
+    outline:0;
+}
+
+
 
 .ideapush-container .submit-new-idea i {
     color: #fff;
@@ -442,10 +449,12 @@
     border: 0px solid #0000;
     outline: none !important;
     font-size: inherit;
+    display: inline-block;
+    box-shadow: none;
 }
 
 .width_select {
- display : none;
+ display : none !important;
 } 
 
 
@@ -643,12 +652,15 @@ content: '';
 }
 
 
-
+.ideapush-dialog .ui-widget-header, .ideapush-dialog .ui-widget-content {
+    border-width: 0px !important;
+}
 
 .ideapush-dialog .ui-dialog-titlebar, .single-idea .ui-dialog-titlebar  {
     font-weight: 300 !important;
     font-size: 24px !important;
     line-height: 1.4;
+    background: #0000 !important;
 }
 
 .ideapush-dialog-image .ui-dialog-titlebar {
@@ -670,7 +682,8 @@ content: '';
     border-radius: 6px;
     box-shadow: 0px 0px 18px 2px rgba(0,0,0,.3);
     outline: none !important;
-    
+    z-index: 9999 !important;
+    border-width: 0px !important;
 }
 
 .ideapush-dialog .ui-button, .single-idea .ui-button, .ideapush-dialog-image .ui-button {
@@ -1215,4 +1228,13 @@ input.ideapush-form-idea-tags-input {
 
 .hidden-idea {
     display: none !important;  
+}
+
+.no-ideas-message {
+    display: table !important;  
+    
+}
+
+select.ideapush-status-filter:focus {
+    background: none !important;
 }

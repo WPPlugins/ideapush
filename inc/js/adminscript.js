@@ -2,6 +2,22 @@ jQuery(document).ready(function ($) {
     
     
     
+    //selectively hide and show integrations depending on selection
+     $('#idea_push_integration_service :selected').each(function () {
+        var selectValue = $(this).val();
+        $("#integrations .integration-setting").hide();
+        $("."+selectValue).show();
+    });
+    
+    
+    $('#idea_push_integration_service').change(function () {
+        var selectValue = $(this).val();
+        $("#integrations .integration-setting").hide();
+        $("."+selectValue).show();  
+    });
+    
+    
+    
     //make tabs tabs
     $( "#tabs" ).tabs();
     
@@ -126,6 +142,13 @@ jQuery(document).ready(function ($) {
                 setTimeout(function() {
                     $('.settings-saved-message').slideUp();
                 }, 3000);
+                
+                //if the page is the integrations tab refresh the page so that we can see the connector finalisation button
+                if(activeTab == "Integrations "){
+                    location.reload();
+                }
+
+                
 
             }
         });
@@ -808,9 +831,63 @@ jQuery(document).ready(function ($) {
     
     
     
+   
+    $('.wrap').on("click",".zendesk-finalisation",function(event) {
+        event.preventDefault();
+        
+        
+        $('<div class="notice notice-warning is-dismissible zendesk-loading-message"><p><i class="fa fa-spinner" aria-hidden="true"></i> Please wait while we carry out these actions on your Zendesk account...</p></div>').insertAfter('.zendesk-finalisation');
+        
+        var data = {
+            'action': 'zendesk_finalisation',
+
+        };
+
+        jQuery.post(ajaxurl, data, function (response) {
+
+            console.log(response);
+  
+            $('.zendesk-loading-message').remove();
+
+            $('<div class="notice notice-success is-dismissible zendesk-saved-message"><p>The actions on your Zendesk account have been completed. There is no need to save the settings.</p></div>').insertAfter('.zendesk-finalisation');
+
+            setTimeout(function() {
+                $('.zendesk-saved-message').slideUp();
+            }, 5000);
+            
+
+        }); //end jquery post
+
+        
+        
+    
+    }); //end zendesk finalisation
     
     
     
+    //this checks to make sure the unique phrase is unique
+    $('body').on('keyup', '#idea_push_zendesk_unique_phrase',function(){
+        
+        var inputValue = $(this).val();
+        var hasNumber = /\d/;
+        var specialCharacters = /[ !@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/;
+        
+        
+        if(inputValue.length < 8 || inputValue.indexOf(' ') >= 0 || hasNumber.test(inputValue) == false || /[a-z]/i.test(inputValue) == false || specialCharacters.test(inputValue) == false){
+            
+            $('.unique-phrase-message').remove();
+            
+            $('<div class="notice notice-error is-dismissible unique-phrase-message inline"><p>Please ensure you enter a phrase which has letters, numbers, special characters (like an underscore for example) and is at least 8 characters long and does not have spaces.</p></div>').insertAfter('#idea_push_zendesk_unique_phrase');    
+            
+        } else {
+            $('.unique-phrase-message').slideUp();
+            
+        }
+       
+        
+        
+        
+    });
     
 
     

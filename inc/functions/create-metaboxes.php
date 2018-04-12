@@ -62,7 +62,10 @@ add_action( 'save_post_idea', 'idea_push_save_votes_metabox', 10, 2 );
 function idea_push_status_metabox( $post ) {
     //Get taxonomy and terms
     $taxonomy = 'status';
- 
+    
+    //get options
+    $options = get_option('idea_push_settings'); 
+    
     //Set up the taxonomy object and get terms
     $tax = get_taxonomy($taxonomy);
     $terms = get_terms($taxonomy,array('hide_empty' => 0));
@@ -83,10 +86,33 @@ function idea_push_status_metabox( $post ) {
         <div id="<?php echo $taxonomy; ?>-all" class="tabs-panel">
             <ul id="<?php echo $taxonomy; ?>checklist" class="list:<?php echo $taxonomy?> categorychecklist form-no-clear">
                 <?php   foreach($terms as $term){
+                    
+                    //remove disabled statuses
+                    
+                    if(isset($options['idea_push_disable_approved_status']) && $term->slug == 'approved'){
+                        continue;
+                    }
+        
+                    if(isset($options['idea_push_disable_declined_status']) && $term->slug == 'declined'){
+                        continue;
+                    }
+        
+                    if(isset($options['idea_push_disable_inprogress_status']) && $term->slug == 'in-progress'){
+                        continue;
+                    }
+        
+                    if(isset($options['idea_push_disable_completed_status']) && $term->slug == 'completed'){
+                        continue;
+                    }
+        
+
                     $id = $taxonomy.'-'.$term->term_id;
                     echo "<li id='$id'><label class='selectit'>";
                     echo "<input type='radio' id='in-$id' name='{$name}'".checked($current,$term->term_id,false)."value='$term->term_id' />$term->name<br />";
                    echo "</label></li>";
+        
+        
+        
                 }?>
            </ul>
         </div>

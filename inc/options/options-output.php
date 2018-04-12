@@ -437,6 +437,34 @@ function idea_push_settings_init() {
 		'idea_push_statuses' 
 	);
     
+    add_settings_field( 
+		'idea_push_disable_approved_status','', 
+		'idea_push_disable_approved_status_render', 
+		'statuses', 
+		'idea_push_statuses' 
+	);
+    
+    add_settings_field( 
+		'idea_push_disable_declined_status','', 
+		'idea_push_disable_declined_status_render', 
+		'statuses', 
+		'idea_push_statuses' 
+	);
+    
+    add_settings_field( 
+		'idea_push_disable_inprogress_status','', 
+		'idea_push_disable_inprogress_status_render', 
+		'statuses', 
+		'idea_push_statuses' 
+	);
+    
+    add_settings_field( 
+		'idea_push_disable_completed_status','', 
+		'idea_push_disable_completed_status_render', 
+		'statuses', 
+		'idea_push_statuses' 
+	);
+    
     
     //design settings
     register_setting( 'design', 'idea_push_settings' );
@@ -580,7 +608,7 @@ function idea_push_statuses_callback(){
                 
                 
                 <div style="font-weight: 600;" class="notice notice-info inline">
-                    <p><?php _e( 'These settings update the status names - this only changes the status names in the front end of idea board and not in the admin area.', 'ideapush' ); ?></p>
+                    <p><?php _e( 'These settings update the status names - this only changes the status names in the front end of idea board and not in the admin area. You can also remove some of the default statuses.', 'ideapush' ); ?></p>
                 </div>
             </div>
         </td>
@@ -767,6 +795,16 @@ function idea_push_ideapush_support_callback(){
                                     <td class="action-name">idea_push_vote_cast</td>
                                     <td class="action-parameters">$ideaId, $userId, $voteIntent, $ideaScoreNow, $voteThreshold</td>
                                 </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">When an idea has been published</td>
+                                    <td class="action-name">idea_push_after_idea_created</td>
+                                    <td class="action-parameters">$newIdeaId, $userId, $title, $description</td>
+                                </tr>
+                                
+                            
+                                
+                                
 
      
                             </tbody>
@@ -1462,6 +1500,24 @@ function idea_push_board_configuration_render(){
 function idea_push_hide_admin_notice_render() {     
     idea_push_settings_code_generator('idea_push_hide_admin_notice','Hide admin notice','','checkbox','','','','hidden-row');   
 }
+
+
+
+
+function idea_push_disable_approved_status_render() {                                     idea_push_settings_code_generator('idea_push_disable_approved_status','Disable the approved status','','checkbox','','','','');   
+}
+
+function idea_push_disable_declined_status_render() {                                     idea_push_settings_code_generator('idea_push_disable_declined_status','Disable the declined status','','checkbox','','','','');   
+}
+
+function idea_push_disable_inprogress_status_render() {                                     idea_push_settings_code_generator('idea_push_disable_inprogress_status','Disable the in progress status','','checkbox','','','','');   
+}
+
+function idea_push_disable_completed_status_render() {                                     idea_push_settings_code_generator('idea_push_disable_completed_status','Disable the completed status','','checkbox','','','','');   
+}
+
+
+
 
 
 

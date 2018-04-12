@@ -4,8 +4,8 @@
 * Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
-* Tested up to: 4.9.4
-* Stable tag: 1.16
+* Tested up to: 4.9.5
+* Stable tag: 1.21
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,10 @@ Now in version 1.12 you can access the reports menu item and see the amount of i
 
 Now in version 1.13 you can get suggested tags and prevent users from creating their own tags and only allow them to add suggested tags instead.
 
+Now in version 1.17 enjoy a fully fledged integration with Zendesk! 
+
+Now in version 1.20 send voters and idea creators to MailChimp 
+
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
 
 [Learn more about IdeaPush Pro here](https://northernbeacheswebsites.com.au/ideapush-pro/)
@@ -106,6 +110,23 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 1.21 =
+* minor bug fix around display of list items where no ideas would show even though ideas existed under specific conditions
+* minor bug fix around the amount of pages shown in the pagination
+* more forced CSS styling
+
+= 1.20 =
+* pro feature - now integrate with MailChimp and send voters and idea creators to a list of your choice
+
+= 1.19 =
+* Made the create idea button on mobile view now inherit the translation in the plugin settings
+
+= 1.18 =
+* Now you can remove statuses: approved, declined, in progress and completed from the statuses tab in the plugin settings 
+
+= 1.17 =
+* pro feature - now integrate IdeaPush with Zendesk
 
 = 1.16 =
 * Now ideaboards can be paginated! Please check out the new board setting for this 
@@ -169,6 +190,23 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.21 =
+* minor bug fix around display of list items where no ideas would show even though ideas existed under specific conditions
+* minor bug fix around the amount of pages shown in the pagination
+* more forced CSS styling
+
+= 1.20 =
+* pro feature - now integrate with MailChimp and send voters and idea creators to a list of your choice
+
+= 1.19 =
+* Made the create idea button on mobile view now inherit the translation in the plugin settings
+
+= 1.18 =
+* Now you can remove statuses: approved, declined, in progress and completed from the statuses tab in the plugin settings 
+
+= 1.17 =
+* pro feature - now integrate IdeaPush with Zendesk
 
 = 1.16 =
 * Now ideaboards can be paginated! Please check out the new board setting for this 

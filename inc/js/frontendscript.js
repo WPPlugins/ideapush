@@ -332,6 +332,16 @@ jQuery(document).ready(function ($) {
         })
         .done(function(data, textStatus, jqXHR) {
             
+            
+            if($('.idea-pagination').length){
+                var activePageNumber = parseInt($('.idea-page-number.active').text());
+            } else {
+                //we need to do this else condition in case the previous filter brought no results and hence no pagination was created
+                var activePageNumber = 1;    
+            }
+            
+            
+            
             //console.log(data);
             
             //we need to do these long lookups just in case they have multiple shortcodes on the one page!
@@ -346,8 +356,18 @@ jQuery(document).ready(function ($) {
             
             //show page one items
             if($('.idea-pagination').length){
-                showPageItems(1);
+                
+//                console.log(activePageNumber);
+                
+                showPageItems(activePageNumber);
+                $('.idea-page-number').removeClass('active');
+                $('.idea-page-'+activePageNumber).addClass('active');
+                
+                
             } 
+            
+            
+            
             
             
             //call read more

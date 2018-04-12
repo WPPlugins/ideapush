@@ -171,6 +171,7 @@ function idea_push_check_if_non_logged_in_user_is_guest(){
                             
         $current_user = wp_get_current_user();
         
+        //returns current user id
         $userIpMatchFound =  $current_user->ID;
                             
     } else {
@@ -191,6 +192,7 @@ function idea_push_check_if_non_logged_in_user_is_guest(){
             $userIP = get_user_meta($userID,'ip_address',true);
 
             if($userIP == $currentVisitorIP){
+                //returns user id from lookup
                 $userIpMatchFound = $userID;
                 break;    
             }
@@ -226,7 +228,11 @@ function idea_push_is_person_able_to_add_tag(){
     
     $options = get_option('idea_push_settings');
 
-    $disableUserTagCreation = $options['idea_push_disable_user_tag_creation'];
+    if(isset($options['idea_push_disable_user_tag_creation'])){
+        $disableUserTagCreation = $options['idea_push_disable_user_tag_creation'];  
+    } else {
+        $disableUserTagCreation = '';    
+    }
     
     echo $disableUserTagCreation;
     

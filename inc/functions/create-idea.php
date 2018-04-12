@@ -75,11 +75,21 @@ function idea_push_create_idea(){
             'comment_status'  => $commentStatus,
             'post_type'  => 'idea',
             'meta_input'   => array(
-            'votes' => '1',
-            'up-voters' => array(array($userId,$currentTime)),   
-            'current-status' => 'open',    
+                'votes' => '1',
+                'up-voters' => array(array($userId,$currentTime)),   
+                'current-status' => 'open', 
+                'frontend-created' => 'true', 
             ),
         );
+        
+        //this code below does not work because guests dont have the right capability and I couldn't figure out how to give them this capability
+//        if(!empty($tags)){
+//            $ideaArray['tax_input'] = array('tags'=>$tags);  
+//        }
+        
+
+        
+        
 
         $newIdeaId = wp_insert_post($ideaArray);
 
@@ -98,11 +108,11 @@ function idea_push_create_idea(){
 
         //do attachment
 
-        $uploadedFile = $_FILES['attachment']; 
+        if(isset($_FILES['attachment'])){
+            
+            $uploadedFile = $_FILES['attachment']; 
 
-        if(isset($uploadedFile)){
-
-                if ( ! function_exists( 'wp_handle_upload' ) ) {
+            if ( ! function_exists( 'wp_handle_upload' ) ) {
                 require_once( ABSPATH . 'wp-admin/includes/file.php' );
             }
 
@@ -151,7 +161,8 @@ function idea_push_create_idea(){
 
 
         //enable custom hook when idea is created
-        do_action('idea_push_after_idea_created',$newIdeaId,$userId,$title);
+        //we have disabled this because we are going to put this in the pro end of the plugin in the post transition status that way the event will fire for both ideas created in the front and BACK end
+        do_action('idea_push_after_idea_created',$newIdeaId,$userId,$title,$description);
 
 
 

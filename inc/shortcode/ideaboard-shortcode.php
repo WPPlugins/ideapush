@@ -53,13 +53,36 @@ function idea_push_board_shortcode($atts) {
             $showBoardTo = $individualBoardSetting[14];
             
             //lets call this function once and use throughout
+            //this function will reutn the user id or false
+            
             $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
             
-            $currentUserObject = get_user_by( 'id', $currentUserId);
-            $currentUserRole = $currentUserObject->roles;
+            //echo 'The user id is: '.$currentUserId.'</br>'; 
+            
+            //checking whether the user exists or not
+            if($currentUserId !== false){
+                $currentUserObject = get_user_by( 'id', $currentUserId);
+                $currentUserRole = $currentUserObject->roles;
+                
+                //echo 'The user roles are: '.implode(",", $currentUserRole).'</br>'; 
+                
+                //the error is saying the currentuserrole is not an array and it's null
+                
+                if(in_array($showBoardTo, $currentUserRole)){
+                    $userRoleCheck = true;
+                } else {
+                    $userRoleCheck = false;   
+                }
+                
+            } else {
+                $userRoleCheck = false;     
+            }
+            
+
+            
             
             //only show the board if the person is allowed to see it
-            if(in_array($showBoardTo, $currentUserRole) || $showBoardTo == "Everyone"){
+            if($userRoleCheck || $showBoardTo == "Everyone"){
  
                 //lets create our holding variable
                 $html = '';
@@ -74,7 +97,7 @@ function idea_push_board_shortcode($atts) {
 
                 .ideapush-container a {color: '.$primaryColor.';}
 
-                .submit-new-idea,.submit-new-idea:hover,.submit-new-idea:focus  {background: '.$primaryColor.';}
+                .submit-new-idea,.submit-new-idea:hover,.submit-new-idea:focus  {background: '.$primaryColor.' !important;}
 
                 .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover {color: '.$primaryColor.'; border-color: '.$primaryColor.';}
 
@@ -190,7 +213,14 @@ function idea_push_board_shortcode($atts) {
                     //don't show the whole form section if guest voting new ideas isn't enabled
                     if($guestAccess == "Yes" || $currentUserId !== false){
                         
-                        $html .= '<button class="create-idea-form-reveal">'.__( 'Create an idea', 'ideapush' ).'</button>';
+
+                        if(strlen($options['idea_push_submit_button'])>0){
+                            $ideaButtonText = esc_html($options['idea_push_submit_button']);    
+                        } else {
+                            $ideaButtonText = __( 'Create an idea', 'ideapush' ); 
+                        }
+                        
+                        $html .= '<button class="create-idea-form-reveal">'.$ideaButtonText.'</button>';
                         
                         //form
                         $html .= '<div class="ideapush-container-form">';

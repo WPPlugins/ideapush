@@ -150,7 +150,7 @@
         $ideaPosts = get_posts($args);
         
         if(empty($ideaPosts)){
-            return '<li class="idea-item">No ideas found matching this criteria.</li>';    
+            return '<li class="idea-item no-ideas-message">'.__('No ideas found matching this criteria','ideapush').'</li>';    
         }
         
         
@@ -289,7 +289,7 @@
         //do pagination
         if($paginationEnabled){
             
-            $amountOfPages = ceil($ideaNumber/$paginationNumber);
+            $amountOfPages = ceil(($ideaNumber-1)/$paginationNumber);
             
             $html .= '<li class="idea-pagination">';
             
@@ -299,10 +299,10 @@
                         
                         if($i == 1){
                             
-                            $html .= '<li class="idea-page-number active">'.$i.'</li>';    
+                            $html .= '<li class="idea-page-number active idea-page-'.$i.'">'.$i.'</li>';    
                         } else {
                             
-                            $html .= '<li class="idea-page-number">'.$i.'</li>';    
+                            $html .= '<li class="idea-page-number idea-page-'.$i.'">'.$i.'</li>';    
                         }
                         
                             

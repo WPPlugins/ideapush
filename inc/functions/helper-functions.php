@@ -287,17 +287,29 @@ function idea_push_get_board_settings($boardId){
 //gets the user avatar
 function idea_push_get_user_avatar($userId){
 
-    $avatarArgs = array( 
-                    'size' => 70, 
-                    'default' => 404, 
-                ); 
+//    $avatarArgs = array( 
+//                    'size' => 70, 
+//                    'default' => 404, 
+//                ); 
+//
+//
+//    $imageUrl = get_avatar_url($userId,$avatarArgs);
+//
+//    $checkForError = wp_remote_post($imageUrl);
+    
+ 
+//    if(wp_remote_retrieve_response_code( $checkForError ) == 404 ){
+//
+//        $imageUrl = plugins_url( '../images/default-image.png', __FILE__ );
+//
+//    }
+    
+    
+    $imageUrl = get_user_meta($userId, 'ideaPushImage', true);
+    
+    
 
-
-    $imageUrl = get_avatar_url($userId,$avatarArgs);
-
-    $checkForError = wp_remote_post($imageUrl);
-
-    if(wp_remote_retrieve_response_code( $checkForError ) == 404 ){
+    if(empty($imageUrl)){
 
         $imageUrl = plugins_url( '../images/default-image.png', __FILE__ );
 

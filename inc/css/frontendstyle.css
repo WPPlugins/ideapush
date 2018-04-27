@@ -248,7 +248,7 @@
     display: block;
 }
 
-.submit-new-idea {
+.submit-new-idea, .update-user-profile {
     font-weight: 300;
     border-radius: 4px;
     font-size: 16px;
@@ -263,13 +263,13 @@
     outline:0;
 }
 
-.submit-new-idea:focus {
+.submit-new-idea:focus, .update-user-profile:focus {
     outline:0;
 }
 
 
 
-.ideapush-container .submit-new-idea i {
+.ideapush-container .submit-new-idea i, .ideapush-container .update-user-profile i {
     color: #fff;
     font-size: 18px;
 }
@@ -723,7 +723,7 @@ content: '';
 }
 
 
-.ideapush-container .ideapush-form-idea-attachment-label i {
+.ideapush-container .ideapush-form-idea-attachment-label i, .ideapush-container .ideapush-user-profile-attachment-label i {
     color: #a7a9ac;
 }
 
@@ -779,14 +779,14 @@ content: '';
 }
 
 
-.ideapush-form-idea-attachment {
+.ideapush-form-idea-attachment, .ideapush-user-profile-attachment  {
 	opacity: 0;
 	position: absolute;
 	z-index: 99999;
     width: max-content !important;
 }
 
-.ideapush-form-idea-attachment-label {
+.ideapush-form-idea-attachment-label, .ideapush-user-profile-attachment-label {
     background: #fff;
     padding: 7px 10px;
     border-radius: 4px;
@@ -1243,4 +1243,25 @@ input.ideapush-form-idea-tags-input {
 
 select.ideapush-status-filter:focus {
     background: none !important;
+}
+
+.user-profile-detail, .user-profile-image-container {
+    display: inline-block;
+}
+
+.user-profile-edit {
+    display: block;
+    font-size: 12px !important;
+    margin-top: -5px;
+    opacity: .6;
+}
+
+.user-profile-detail {
+    vertical-align: top;
+}
+
+
+.user-profile-edit-form {
+    margin: 30px 0px;
+    display: none;
 }

@@ -97,8 +97,11 @@ function idea_push_board_shortcode($atts) {
 
                 .ideapush-container a {color: '.$primaryColor.';}
 
-                .submit-new-idea,.submit-new-idea:hover,.submit-new-idea:focus  {background: '.$primaryColor.' !important;}
+                .submit-new-idea,.submit-new-idea:hover,.submit-new-idea:focus, .update-user-profile,.update-user-profile:hover,.update-user-profile:focus   {background: '.$primaryColor.' !important;}
 
+
+                
+        
                 .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover {color: '.$primaryColor.'; border-color: '.$primaryColor.';}
 
                 .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus  {background: '.$primaryColor.'; border-color: '.$primaryColor.';}
@@ -263,6 +266,9 @@ function idea_push_board_shortcode($atts) {
 
                 //idea limit dialog
                 $html .= '<div style="display: none;" id="dialog-no-idea" data="'.__( 'You have reached your daily idea creation limit or idea creation has been disabled on this board.', 'ideapush' ).'"></div>';
+                
+                //user profile error
+                $html .= '<div style="display: none;" id="dialog-user-profile-error" data="'.__( 'Please ensure a first and last is completed and your email is a valid email.', 'ideapush' ).'"></div>';
 
 
 

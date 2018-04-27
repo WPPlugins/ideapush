@@ -8,6 +8,149 @@ jQuery(document).ready(function ($) {
     });
     
     
+    //button to reveal user edit form
+    $('body').on('click', '.user-profile-edit',function(event){
+       event.preventDefault();
+       $('.user-profile-edit-form').slideToggle(); 
+    });
+    
+    
+    //update-user-profile
+    $('body').on('click', '.update-user-profile',function(event){
+        event.preventDefault();
+        
+//        console.log('I was clicked');
+        
+//        $('.user-profile-loading').slideDown();
+        
+        
+        var firstName = $('.ideapush-form-first-name-edit').val();
+        var lastName = $('.ideapush-form-last-name-edit').val();
+        var email = $('.ideapush-form-email-edit').val();
+        
+        
+        
+        
+        if(firstName.length > 0 && lastName.length > 0 && email.length > 0 && email.indexOf('@') > -1){
+                                
+            //do query
+            var data = {
+                'action': 'update_user_profile',
+                'firstName': firstName,
+                'lastName': lastName,
+                'email': email,
+            }; 
+            
+            
+            
+            
+            //get attachment
+            if($('.ideapush-user-profile-attachment').length){
+                var attachment = $('.ideapush-user-profile-attachment').prop("files")[0];    
+            }
+            
+            
+            
+//            console.log(attachment);
+            
+            
+            
+            var form_data = new FormData();
+            form_data.append("action", 'update_user_profile');
+            form_data.append("firstName", firstName);
+            form_data.append("lastName", lastName);
+            form_data.append("email", email);
+            //only send the attachment if it exists
+            if($('.ideapush-user-profile-attachment').length){
+                form_data.append("attachment", attachment);
+            }
+        
+            //do query
+            jQuery.ajax({
+            url: update_user_profile.ajaxurl,
+            type: "POST",
+            data: form_data,     
+            context: this,
+            processData: false,
+            contentType: false,
+            cache: false,
+            }).done(function(data, textStatus, jqXHR) {
+
+
+//                console.log(data);
+                
+                reRenderHeader('');
+                reRenderForm();
+                commonReOrderAndReRenderingOfIdeas('');
+                
+                
+                $('.user-profile-edit-form').slideToggle();
+                
+
+            })
+            .fail(function(jqXHR, textStatus, errorThrown) {
+            })
+            .always(function() {
+            });
+            
+            
+//            $('.user-profile-loading').slideUp();
+
+        } else {
+            
+//            $('.user-profile-loading').slideUp();
+            
+            
+            function showErrorPopup(message){
+            
+                $('.ui-dialog').hide();
+
+                function myalert(title, text) {
+                var div = $('<div>').html(text).dialog({
+                    title: title,
+                    closeOnEscape: true,
+                    modal: true,
+                    dialogClass: 'ideapush-dialog',
+                    close: function() {
+                        $(this).dialog('destroy').remove();
+                    },
+
+                    buttons: [{
+                        text: "Close",
+                        click: function() {
+
+                        $(this).dialog('destroy').remove();
+
+                        }}    
+                        ]
+                    })
+                };
+
+                myalert(message, '');
+
+            }
+            showErrorPopup($('#dialog-user-profile-error').attr('data'));
+
+            
+            
+        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+         
+    
+    });
+    
     
     
     //enable readmore
@@ -53,6 +196,19 @@ jQuery(document).ready(function ($) {
 //        console.log(fileName);
         
         $('.ideapush-form-idea-attachment-label').html('<i class="fa fa-picture-o" aria-hidden="true"></i> '+fileName);
+        
+//        console.log($(this).val());
+    });
+    
+    
+    //indicate that the attachment has a file
+    $('body').on('change', '.ideapush-user-profile-attachment',function(e){
+        
+        var fileName = e.target.value.split( '\\' ).pop();
+        
+//        console.log(fileName);
+        
+        $('.ideapush-user-profile-attachment-label').html('<i class="fa fa-picture-o" aria-hidden="true"></i> '+fileName);
         
 //        console.log($(this).val());
     });

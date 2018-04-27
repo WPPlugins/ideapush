@@ -35,21 +35,62 @@ function idea_push_form_render_output($boardNumber){
             $userObject = get_user_by('id',$currentUserId);
 
             $html .= '<div class="user-profile-container">';
-                $html .= '<img class="user-profile-image" src="'.esc_url(idea_push_get_user_avatar($currentUserId)).'" />';
-                
-                //do admin star            
-                if(idea_push_is_user_admin($currentUserId)){
-                    $html .= '<span class="admin-star-outer-large"><i class="fa fa-star admin-star-icon-large" aria-hidden="true"></i></span>';    
-                }
             
-                $html .= '<a class="user-profile-name" href="'.esc_url(get_site_url()).'/author/'.$userObject->user_login.'/?post_type=idea">'.esc_html($userObject->first_name).'</a>'; 
+                
+                $html .= '<div class="user-profile-image-container">';
+                    $html .= '<img class="user-profile-image" src="'.esc_url(idea_push_get_user_avatar($currentUserId)).'" />';
 
+                    //do admin star            
+                    if(idea_push_is_user_admin($currentUserId)){
+                        $html .= '<span class="admin-star-outer-large"><i class="fa fa-star admin-star-icon-large" aria-hidden="true"></i></span>';    
+                    }
+                
+                $html .= '</div>';
+            
+                $html .= '<div class="user-profile-detail">';
+                
+                    $html .= '<a class="user-profile-name" href="'.esc_url(get_site_url()).'/author/'.$userObject->user_login.'/?post_type=idea">'.esc_html($userObject->first_name).'</a>'; 
+
+                    //edit link
+                    $html .= '<a class="user-profile-edit" href="#">'.__( 'Edit', 'ideapush' ).'</a>'; 
+            
+                $html .= '</div>';
+            
+            
+                $html .= '<div class="user-profile-edit-form">';
+                    //first name
+                    $html .= '<input type="text" class="ideapush-form-first-name-edit" value="'.esc_html($userObject->first_name).'" maxlength="100" required>';     
+
+                    //last name
+                    $html .= '<input type="text" class="ideapush-form-last-name-edit"  maxlength="100" value="'.esc_html($userObject->last_name).'" required>'; 
+
+                    //email
+                    $html .= '<input type="email" class="ideapush-form-email-edit" value="'.esc_html($userObject->user_email).'" maxlength="150" required>'; 
+            
+                    //image
+                    $html .= '<input class="ideapush-user-profile-attachment" type="file" name="fileToUpload" id="userProfileImage" accept=".jpg, .jpeg, .png, .gif">';
+            
+                    $html .= '<label class="ideapush-user-profile-attachment-label" for="userProfileImage"><i class="fa fa-picture-o" aria-hidden="true"></i> Update image</label>';
+            
+                    //submit
+                    $html .= '<button class="update-user-profile">'.__( 'Update', 'ideapush' ).' <i class="fa fa-hand-o-right" aria-hidden="true"></i></button>';
+                $html .= '</div>';
+            
+                    //display loading
+//                    $html .= '<span class="user-profile-loading" style="display:none;">'.__( 'Hold on', 'ideapush' ).' <i class="fa fa-spinner idea-publish-loading-icon" aria-hidden="true"></i></span>';
+            
+            
+            
+            
+            
             $html .= '</div>';
 
         }
-
-
-
+    
+        
+           
+    
+    
         //form title
         if(strlen($options['idea_push_form_title'])>0){
             $formTitle = $options['idea_push_form_title'];    
@@ -73,6 +114,9 @@ function idea_push_form_render_output($boardNumber){
 
                 //email
                 $html .= '<input type="email" class="ideapush-form-email" placeholder="'.__( 'Email', 'ideapush' ).'" maxlength="150" required>'; 
+                
+                
+                
 
             }
 

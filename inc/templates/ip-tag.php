@@ -45,6 +45,8 @@ get_header(); ?>
             
             .admin-star-outer,.admin-star-outer-large {background: '.$primaryColor.';}
             
+            .idea-page-number.active,.idea-page-number:hover {color: '.$primaryColor.'; border-color: '.$primaryColor.';} 
+            
             
             </style>';
             
@@ -54,6 +56,20 @@ get_header(); ?>
             $currentUserObject = get_user_by( 'id', $currentUserId);
             $currentUserRole = $currentUserObject->roles;
             
+            $boardSettings = idea_push_get_board_settings(idea_push_get_board_id_from_post_id($ideaPost->ID));
+            
+            $paginationNumber = $boardSettings[15];
+        
+            //this is used for pagination
+            $ideaNumber = 1;
+
+            //check if pagination required
+            if(isset($paginationNumber) && $paginationNumber>0){
+                $paginationEnabled = true;
+            } else {
+                $paginationEnabled = false;    
+            }
+
             
             
             echo '<div class="ideapush-container">';
@@ -75,7 +91,7 @@ get_header(); ?>
                 $status = strtolower(str_replace(" ","-",$status));
                 
  
-                $boardSettings = idea_push_get_board_settings(idea_push_get_board_id_from_post_id($ideaPost->ID));
+                
                 
                 $showBoardTo = $boardSettings[14];
             
@@ -83,7 +99,11 @@ get_header(); ?>
                 if(in_array($showBoardTo, $currentUserRole) || $showBoardTo == "Everyone"){ 
             
             
-                    $html = '<li class="idea-item">';
+                    if($paginationEnabled){
+                        $html = '<li data-page="'.ceil($ideaNumber/$paginationNumber).'" class="idea-item hidden-idea">';    
+                    } else {
+                        $html = '<li class="idea-item">';    
+                    }   
 
                     //left side
                     $html .= '<div class="idea-item-left">';
@@ -149,6 +169,8 @@ get_header(); ?>
                     $html .= '</div>';
 
                 $html .= '</li>'; 
+                
+                $ideaNumber++;    
                     
                 echo $html;    
             }
@@ -161,6 +183,40 @@ get_header(); ?>
             
 			// End the loop.
 			endwhile;
+            
+            
+            //do pagination
+            if($paginationEnabled){
+
+                $amountOfPages = ceil(($ideaNumber-1)/$paginationNumber);
+
+                $html = '<li class="idea-pagination">';
+
+                    $html .= '<ul class="idea-pagination-listing">';
+
+                        for($i=1;$i<=$amountOfPages;$i++){
+
+                            if($i == 1){
+
+                                $html .= '<li class="idea-page-number active idea-page-'.$i.'">'.$i.'</li>';    
+                            } else {
+
+                                $html .= '<li class="idea-page-number idea-page-'.$i.'">'.$i.'</li>';    
+                            }
+
+
+
+                        }
+
+                    $html .= '</ul>';
+
+                $html .= '</li>'; 
+
+                echo $html;    
+
+            }
+            
+            
             
             echo '</ul></div>';
             

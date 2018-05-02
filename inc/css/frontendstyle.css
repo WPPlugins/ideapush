@@ -234,6 +234,7 @@
 .ideapush-container a {
     text-decoration: none;
     box-shadow: none !important;
+    line-height: initial;
 }
 
 .user-profile-name {
@@ -1264,4 +1265,9 @@ select.ideapush-status-filter:focus {
 .user-profile-edit-form {
     margin: 30px 0px;
     display: none;
+}
+
+.user-profile-name {
+    margin: 9px 0px 7px !important;
+    display: block;
 }

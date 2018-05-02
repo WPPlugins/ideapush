@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.5
-* Stable tag: 1.24
+* Stable tag: 1.25
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,10 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 == Changelog ==
 
+= 1.25 =
+* styling improvements
+* fixed issue with tag page when using pagination
+
 = 1.24 =
 * now you can update your user profile from the frontend with the new edit button beside the user image
 
@@ -199,6 +203,10 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.25 =
+* styling improvements
+* fixed issue with tag page when using pagination
 
 = 1.24 =
 * now you can update your user profile from the frontend with the new edit button beside the user image

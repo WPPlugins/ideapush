@@ -248,6 +248,12 @@ function idea_push_board_shortcode($atts) {
 
                 //recaptcha fail dialog
                 $html .= '<div style="display: none;" id="dialog-recaptcha-fail" data="'.__( 'Please make sure the reCAPTCHA is validated and all fields are completed', 'ideapush' ).'"></div>';
+                
+                //math fail dialog
+                $html .= '<div style="display: none;" id="dialog-math-fail" data="'.__( 'You did not enter in a correct math value', 'ideapush' ).'"></div>';
+                
+                //honey fail dialog
+                $html .= '<div style="display: none;" id="dialog-honey-fail" data="'.__( 'It looks like you could be a robot, or alternatively please turn off any form autofill you have setup', 'ideapush' ).'"></div>';
 
                 //file fail dialog
                 $html .= '<div style="display: none;" id="dialog-file-fail" data="'.__( 'Please make sure all fields are completed', 'ideapush' ).'"></div>';

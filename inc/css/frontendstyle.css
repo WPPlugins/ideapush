@@ -514,6 +514,10 @@
     font-size: initial;
 }
 
+
+.ideapush-form-idea-attachment-label {
+    margin-bottom: 10px;
+}
 /*.ideapush-container .ideapush-container-form input {*/
 /*    height:42px;*/
 /*}*/
@@ -1270,4 +1274,8 @@ select.ideapush-status-filter:focus {
 .user-profile-name {
     margin: 9px 0px 7px !important;
     display: block;
+}
+
+.ideapush-form-extended-description {
+    display: none !important;
 }

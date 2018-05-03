@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.5
-* Stable tag: 1.25
+* Stable tag: 1.26
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,10 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 == Changelog ==
 
+= 1.26 =
+* In this version we have removed Google ReCaptcha protection and replaced it with our own protection method which should not only reduce spam submissions but increase loading speed and be significantly easier to implement for users. Please go to the plugin settings under the 'Idea Form' tab and enable the new option: 'Enable Bot Protection'.
+
+
 = 1.25 =
 * styling improvements
 * fixed issue with tag page when using pagination
@@ -203,6 +207,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.26 =
+* In this version we have removed Google ReCaptcha protection and replaced it with our own protection method which should not only reduce spam submissions but increase loading speed and be significantly easier to implement for users. Please go to the plugin settings under the 'Idea Form' tab and enable the new option: 'Enable Bot Protection'.
 
 = 1.25 =
 * styling improvements

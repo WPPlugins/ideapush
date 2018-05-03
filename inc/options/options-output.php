@@ -541,9 +541,16 @@ function idea_push_settings_init() {
 		'idea_push_idea_form' 
 	);
     
+//    add_settings_field( 
+//		'idea_push_recaptcha_site_key','', 
+//		'idea_push_recaptcha_site_key_render', 
+//		'idea_form', 
+//		'idea_push_idea_form' 
+//	);
+    
     add_settings_field( 
-		'idea_push_recaptcha_site_key','', 
-		'idea_push_recaptcha_site_key_render', 
+		'idea_push_enable_bot_protection','', 
+		'idea_push_enable_bot_protection_render', 
 		'idea_form', 
 		'idea_push_idea_form' 
 	);
@@ -1481,6 +1488,12 @@ function idea_push_submit_button_render() {
 function idea_push_recaptcha_site_key_render() { 
     idea_push_settings_code_generator('idea_push_recaptcha_site_key','reCAPTCHA Site Key','If you would like to enable Google reCAPTCHA on the registration form please enter in your reCAPTCHA Site Key in this setting. You can get your reCAPTCHA V2 key from <a target="_blank" href="https://www.google.com/recaptcha/admin#list">here</a>. If left blank no reCAPTCHA will be used.','text','','','','');  
 }
+
+function idea_push_enable_bot_protection_render() { 
+    idea_push_settings_code_generator('idea_push_enable_bot_protection','Enable Bot Protection','By checking this option we will add a math problem and honeypot to the form to reduce spam.','checkbox','','','','');  
+}
+
+
 
 
 

@@ -1317,22 +1317,52 @@ jQuery(document).ready(function ($) {
         
         var allClearOfErrors = true;
         
-        //do recaptcha check
-        if($('.g-recaptcha').length){
-            
-            //get the response value  
-            var response = grecaptcha.getResponse();   
+        //do math and honeypot
+        if($('.ideapush-form-math-problem').length){
             
             
+            //get submitted value
+            var submittedMathValue = parseInt($('.ideapush-form-math-problem').val());
+            
+            //get first number
+            var firstNumber = $('.ideapush-form-math-problem').attr('data-number-one');
+            
+            //get second number
+            var secondNumber = $('.ideapush-form-math-problem').attr('data-number-two');
+            
+            //get sign
+            var sign = $('.ideapush-form-math-problem').attr('data-sign');
+            
+            //if the sign is an x make it a multiply symbol for calculation
+            if(sign == 'x'){
+                sign = '*';    
+            }
+            
+            var calculation = eval(firstNumber+sign+secondNumber); 
+            
+//            console.log(calculation);
+//            console.log(submittedMathValue);
             
             
-            
-            
-            if(response.length == 0){
+            if(submittedMathValue !== calculation){
                 allClearOfErrors = false;
                 $('.idea-publish-loading').slideUp();
-                showErrorPopup($('#dialog-recaptcha-fail').attr('data'));
+                showErrorPopup($('#dialog-math-fail').attr('data'));
+                
+            } 
+            
+            
+            var honeyPot = $('.ideapush-form-extended-description').val();
+            
+            if(honeyPot.length > 0){
+                allClearOfErrors = false;
+                $('.idea-publish-loading').slideUp();
+                showErrorPopup($('#dialog-honey-fail').attr('data'));        
             }
+
+            
+            
+            
             
         }
         
@@ -1545,7 +1575,7 @@ jQuery(document).ready(function ($) {
             
             
   
-        } //end if recaptcha response is true
+        } //end of error check
 
     }); //end create idea function
     

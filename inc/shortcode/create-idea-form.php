@@ -221,12 +221,51 @@ function idea_push_form_render_output($boardNumber){
             $ideaButtonText = 'Push';
         }
         
-        if(strlen($options['idea_push_recaptcha_site_key'])>0){
-
-            $html .= '<div class="g-recaptcha" data-sitekey="'.esc_html($options['idea_push_recaptcha_site_key']).'"></div>';    
+    
+    
+    
+        //enhanced bot protection
+        if(isset($options['idea_push_enable_bot_protection']) && $options['idea_push_enable_bot_protection'] == 1){
+            
+            
+            function randonNumberBetweenOneAndTen(){
+                return rand(1,10);     
+            }
+            
+            function randomSigngenerator(){
+                
+                $randomNumber = rand(1,3);   
+                
+                if($randomNumber==1){
+                    return "+"; 
+                }
+                
+                if($randomNumber==2){
+                    return "-"; 
+                }
+                
+                if($randomNumber==3){
+                    return "x"; 
+                }
+                
+            }
+            
+            
+            
+            $firstNumber = randonNumberBetweenOneAndTen();
+            $secondNumber = randonNumberBetweenOneAndTen();    
+            $sign = randomSigngenerator();
+            
+            $html .= '<input data-number-one="'.$firstNumber.'" data-number-two="'.$secondNumber.'" data-sign="'.$sign.'" type="number" class="ideapush-form-math-problem" placeholder="'.$firstNumber.' '.$sign.' '.$secondNumber.'" required>';    
+            
+            
+            $html .= '<input type="text" class="ideapush-form-extended-description" placeholder="Please enter an extended description of the idea" required>'; 
         }
         
         
+    
+    
+    
     
         $html .= '<button class="submit-new-idea">'.$ideaButtonText.' <i class="fa fa-hand-o-right" aria-hidden="true"></i></button>';
         

@@ -1279,3 +1279,7 @@ select.ideapush-status-filter:focus {
 .ideapush-form-extended-description {
     display: none !important;
 }
+
+.ideapush-form-email-edit {
+    display: block;
+}

@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.5
-* Stable tag: 1.26
+* Stable tag: 1.27
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ Easily activate automatic notifications for the administrator, idea authors or v
 Enable users or guests to vote on ideas with an up vote only or an up and down vote so poor ideas can be buried and good ideas can rise. Place a daily maximum voting limit on voting to prevent misuse. Set a vote threshold for your board so ideas automatically change status when the vote goal is reached.
 
 = Fast idea creation =
-With an accessible form users or guests can create new ideas and assign ideas tags and an attachment. Like votes, new ideas can have a daily limit so things don't get out of control. Eliminate bot ideas with Google reCaptcha support. When new ideas are submitted, ideas can either be automatically published or get assigned a pending status for administrator approval. Upgrade to pro to show suggested ideas to users whilst they write a new idea to prevent duplication. 
+With an accessible form users or guests can create new ideas and assign ideas tags and an attachment. Like votes, new ideas can have a daily limit so things don't get out of control. Eliminate bot ideas with built-in honeypot and math problem protection. When new ideas are submitted, ideas can either be automatically published or get assigned a pending status for administrator approval. Upgrade to pro to show suggested ideas to users whilst they write a new idea to prevent duplication. 
 
 = Easy to use and fast setup =
 The admin interface is well organised and provides extensive options for customising the plugin. Create a new board in seconds and add the board shortcode provided to any post or page. 
@@ -110,6 +110,10 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 1.27 =
+* Small readme file update
+* Bug fix for drag and drop image upload for profile picture edit
 
 = 1.26 =
 * In this version we have removed Google ReCaptcha protection and replaced it with our own protection method which should not only reduce spam submissions but increase loading speed and be significantly easier to implement for users. Please go to the plugin settings under the 'Idea Form' tab and enable the new option: 'Enable Bot Protection'.
@@ -207,6 +211,10 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 1.27 =
+* Small readme file update
+* Bug fix for drag and drop image upload for profile picture edit
 
 = 1.26 =
 * In this version we have removed Google ReCaptcha protection and replaced it with our own protection method which should not only reduce spam submissions but increase loading speed and be significantly easier to implement for users. Please go to the plugin settings under the 'Idea Form' tab and enable the new option: 'Enable Bot Protection'.

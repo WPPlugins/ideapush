@@ -838,6 +838,11 @@ function idea_push_ideapush_support_callback(){
                     <div>
                         <?php _e( 'It is possible to change this by adding a query string to your URL. For example: <strong>https://yourwebsites.com/yourpage/?showing=Popular&status=Reviewed&tag=All</strong>. Just replace "Reviewed" with your desired status name or "Popular" with your desired filter and obviously change the domain and page to your actual domain and board page. You can now put this URL into your WordPress menu if you wanted to by adding a custom URL to the menu.', 'ideapush' ); ?> 
                     </div>
+
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'Links appear to be broken for some reason, how can I fix this?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'This could happen for a couple of reasons. The first thing you should do is resave the <a href="'.get_admin_url(null, 'options-permalink.php' ).'">permalinks</a> of your site - this can fix most issues. It is possible you might have accidently deleted a board and recreated it again and this dissociates ideas with the board. If this occurs ideas need to be manually re-assigned to their respective board from the <a href="'.get_admin_url(null, 'edit.php?post_type=idea' ).'">ideas</a> page. It is possible to bulk reassign ideas using the WordPress bulk select and edit functionality.', 'ideapush' ); ?> 
+                    </div>
                     
                     
                 </div>  
@@ -956,6 +961,19 @@ function idea_push_boards_callback(){
                 <li><strong><?php _e( 'Show Board To', 'ideapush' ) ?></strong><?php _e( ' - elect to show the board to only a certain WordPress user role. Please leave on the default "Everyone" option to show to everyone (logged in and logged out visitors).', 'ideapush' ) ?></li>
                 
                 <li><strong><?php _e( 'Pagination Number', 'ideapush' ) ?></strong><?php _e( ' - Choose how many ideas to show per a page. Please set to -1 or 0 if you want to show all ideas in an endless scroll.', 'ideapush' ) ?></li>
+                
+                
+                <li><strong><?php _e( 'Enable Challenge', 'ideapush' ) ?></strong><?php _e( ' - By enabling challenges you can set a time and date which will be the end time/date of your challenge and at this time users won\'t be able to create any more ideas or cast votes. You can also set a victory condition of your challenge. Challenges can be used to incentivise good ideas, voting and idea creation and to work within project deadlines.', 'ideapush' ) ?></li>
+                
+                <li><strong><?php _e( 'Challenge Victory', 'ideapush' ) ?></strong><?php _e( ' - "Most Votes" is the person who created ideas that received the most votes (it\'s not the person who voted the most), "Most Ideas" is the person who created the most ideas (if creating a large amount of ideas is your goal make sure your "Max idea per day" option is set to -1), "Popular Idea" is the person who created the idea with the most votes.', 'ideapush' ) ?></li>
+                
+                <li><strong><?php _e( 'Challenge Date', 'ideapush' ) ?></strong><?php _e( ' - The date the challenge expires.', 'ideapush' ) ?></li>
+                
+                <li><strong><?php _e( 'Challenge Time', 'ideapush' ) ?></strong><?php _e( ' - The time of the day on the chosen date the challenge will expire.', 'ideapush' ) ?></li>
+                
+                <li><strong><?php _e( 'Challenge Message', 'ideapush' ) ?></strong><?php _e( ' - A message that shows above the board describing the challenge. Use the shortcodes [expiry] and [expiry-countdown] to display the date and/or a countdown in your challenge description. This message is hidden once the challenge has expired.', 'ideapush' ) ?></li>
+                
+                <li><strong><?php _e( 'Challenge Vic. Message', 'ideapush' ) ?></strong><?php _e( ' - (Challenge Victory Message) A message that shows once the challenge has expired above the board. Use the shortcodes [winner-name] and [win-number] to display the victor name(s) and the number that they achieved (this could be the amount of aggregated votes, the amount of ideas created or the amount of votes for the winning idea).', 'ideapush' ) ?></li>
                 
             </ul>
             

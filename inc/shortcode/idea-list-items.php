@@ -481,39 +481,55 @@ function idea_push_vote_part($postId,$status,$boardSettings){
 
         //we only want to show voting for open statuses
         if($status == 'open'){
-
+            
+            
 
             //now we need to check whether guest voting is enabled
-            if($boardSettings[9] == "Yes" || $currentUser !== false){
-
-               
-                $downVotersArray = idea_push_get_voter_array($postId,'down-voters');
-                $upVotersArray = idea_push_get_voter_array($postId,'up-voters');
-
+            if( $boardSettings[9] == "Yes" || $currentUser !== false ){
                 
+                global $ideapush_is_pro;
                 
-                
-                if(idea_push_check_voter_history($upVotersArray,$currentUser) && $currentUser !== false){
-                    $html .= '<i class="fa fa-thumbs-up vote-up-unvoted" aria-hidden="true"></i>';  
-                } else {
-                    $html .= '<i class="fa fa-thumbs-o-up vote-up-unvoted" aria-hidden="true"></i>';     
+                //only get the following settings if pro
+                if($ideapush_is_pro == 'YES'){
+                    $enableChallenge = $boardSettings[16];
+                    $challengeDate = $boardSettings[18];
+                    $challengeTime = $boardSettings[19];
                 }
+                
+                
+                //do challenge check
+                if(($ideapush_is_pro == 'NO') || (!isset($enableChallenge)) || ($ideapush_is_pro == 'YES' && $enableChallenge == 'No') || ($ideapush_is_pro == 'YES' && $enableChallenge == 'Yes' && strtotime(current_time('mysql')) < strtotime($challengeDate.' '.$challengeTime.':00'))){
+               
+                    $downVotersArray = idea_push_get_voter_array($postId,'down-voters');
+                    $upVotersArray = idea_push_get_voter_array($postId,'up-voters');
 
-
-                $downVoting = $boardSettings[10];
-
-                if($downVoting == 'Yes'){
-                    
-                    
-                    
-                    if(idea_push_check_voter_history($downVotersArray,$currentUser) && $currentUser !== false){
-                        $html .= '<i class="fa fa-thumbs-down vote-down-unvoted" aria-hidden="true"></i>';   
-                   
+                    if(idea_push_check_voter_history($upVotersArray,$currentUser) && $currentUser !== false){
+                        $html .= '<i class="fa fa-thumbs-up vote-up-unvoted" aria-hidden="true"></i>';  
                     } else {
-                        $html .= '<i class="fa fa-thumbs-o-down vote-down-unvoted" aria-hidden="true"></i>';
+                        $html .= '<i class="fa fa-thumbs-o-up vote-up-unvoted" aria-hidden="true"></i>';     
                     }
 
-                }    
+
+                    $downVoting = $boardSettings[10];
+
+                    if($downVoting == 'Yes'){
+
+
+
+                        if(idea_push_check_voter_history($downVotersArray,$currentUser) && $currentUser !== false){
+                            $html .= '<i class="fa fa-thumbs-down vote-down-unvoted" aria-hidden="true"></i>';   
+
+                        } else {
+                            $html .= '<i class="fa fa-thumbs-o-down vote-down-unvoted" aria-hidden="true"></i>';
+                        }
+
+                    }  
+                
+                
+                } //end challenge check
+                
+                
+                
 
             } //end guest voting check
 

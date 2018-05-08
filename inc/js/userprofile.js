@@ -1,11 +1,11 @@
 jQuery(document).ready(function ($) {    
     
-    
-    //console.log('hey do you see me?');
-    
+        
     //makes image upload field 
-   $('#wpwrap').on("click",".idea_push_custom_user_profile_image", function(e){
-        e.preventDefault();
+   $('#wpwrap').on("click",".idea_push_custom_user_profile_image", function(event){
+        event.preventDefault();
+       
+        //console.log('I was clicked');
         
         var previousInput = $(this).prev(); 
        

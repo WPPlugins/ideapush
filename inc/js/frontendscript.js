@@ -1911,5 +1911,65 @@ jQuery(document).ready(function ($) {
   
     
     
+    //do countdown if countdown exists
+    if($('#challenge-countdown').length){
+        
+        var countDownTimeAndDate = $('#challenge-countdown').attr('data-expiry');
+        var currentTimeAndDate = $('#challenge-countdown').attr('data-now');
+        
+        //console.log(countDownTimeAndDate);
+        
+        var countDown = new Date(countDownTimeAndDate).getTime();
+        var now = new Date(currentTimeAndDate).getTime();
+        
+        
+        
+        var x = setInterval(function() {
+
+            
+            
+            //console.log(now);
+
+            // Find the distance between now an the count down date
+            var distance = countDown - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            var message = '';
+            
+            if(days != 0){
+                message += days + "d ";       
+            }
+            
+            if(hours != 0){
+                message += hours + "h ";       
+            }
+            
+            if(minutes != 0){
+                message += minutes + "m ";       
+            }
+            
+            message += seconds + "s";
+                
+            
+            $('#challenge-countdown').empty();
+            $('#challenge-countdown').append(message);    
+            
+            now = now+1000;
+            //console.log(now);
+            
+        }, 1000);
+        
+        
+        
+    }
+    
+    
+    
+    
     
 });

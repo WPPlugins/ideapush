@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.5
-* Stable tag: 1.27
+* Stable tag: 2.0
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,7 +67,9 @@ Now in version 1.13 you can get suggested tags and prevent users from creating t
 
 Now in version 1.17 enjoy a fully fledged integration with Zendesk! 
 
-Now in version 1.20 send voters and idea creators to MailChimp 
+Now in version 1.20 send voters and idea creators to MailChimp.
+
+Now in version 2.0 create challenges so ideas and votes can only be cast before the expiry date.
 
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
 
@@ -110,6 +112,11 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 2.0 =
+* Pro feature - the introduction of challenges!
+* Bug fix - now you can edit other users profile image from the backend
+* Bug fix - issue with creating a new ideas from backend on behalf of guest users
 
 = 1.27 =
 * Small readme file update
@@ -211,6 +218,11 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 2.0 =
+* Pro feature - the introduction of challenges!
+* Bug fix - now you can edit other users profile image from the backend
+* Bug fix - issue with creating a new ideas from backend on behalf of guest users
 
 = 1.27 =
 * Small readme file update

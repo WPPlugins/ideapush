@@ -72,9 +72,9 @@ $options = get_option('idea_push_settings');
             global $ideapush_is_pro;
             
             if ($ideapush_is_pro == "YES" && $proFeature == "YES"){ 
-                $iconOutput = '<i class="fa fa-unlock" aria-hidden="true"></i>';    
+                $iconOutput = '<i id="is-pro-check" class="fa fa-unlock" aria-hidden="true"></i>';    
             } elseif ($proFeature == "YES") {
-                $iconOutput = '<i class="fa fa-lock" aria-hidden="true"></i>'; 
+                $iconOutput = '<i id="is-pro-check" class="fa fa-lock" aria-hidden="true"></i>'; 
             } else {
                 $iconOutput = '';   
             }

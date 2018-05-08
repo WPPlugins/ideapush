@@ -620,6 +620,7 @@ h1 {
     width: max-content;
     display: inline-block;
     margin-right: 10px;
+    vertical-align: top;
 }
 
 #board-settings label {

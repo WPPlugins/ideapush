@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 1.27
+*		Version: 2.0
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -103,14 +103,23 @@ function idea_push_flush_rewrites() {
 //	flush_rewrite_rules();
     
     
-    remove_role( 'idea_push_guest' );
     
-    //lets also create a new user role for guests
-//    add_role( 'idea_push_guest', 'IdeaPush Guest', array( 'read' => true, 'level_0' => true, 'manage_tags' => true,'edit_tags' => true) );
     
-    add_role( 'idea_push_guest', 'IdeaPush Guest', array( 'read' => true, 'level_0' => true));
+
 
 }
+
+
+//run on activating the plugin
+function idea_push_plugin_activate() {
+
+    remove_role( 'idea_push_guest' );
+
+    
+    add_role( 'idea_push_guest', 'IdeaPush Guest', array('read' => true, 'level_1' => true ));
+}
+register_activation_hook( __FILE__, 'idea_push_plugin_activate' );
+
 
 
 
@@ -439,7 +448,7 @@ function idea_push_register_admin_styles($hook)
     global $idea_push_wp_settings_page;
     global $idea_push_wp_reports_page;
     
-    if('profile.php' == $pagenow){
+    if('profile.php' == $pagenow || 'user-edit.php' == $pagenow){
         //display on user profile page
         wp_enqueue_media();  
         wp_enqueue_script( 'user-profile-script-ideapush', plugins_url( '/inc/js/userprofile.js', __FILE__ ), array( 'jquery' ));
@@ -616,8 +625,7 @@ function idea_push_add_taxonomy_item() {
     } else {
         
         echo 'TERM-EXISTS';
-        
-    
+
     }
     
     //die

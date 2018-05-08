@@ -492,4 +492,6 @@ function idea_push_get_voter_array($ideaId,$upOrDown){
 
 
 
+
+
 ?>

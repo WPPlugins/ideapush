@@ -5,6 +5,9 @@ function idea_push_board_shortcode($atts) {
     //get options
     $options = get_option('idea_push_settings');
     
+    //get is pro
+    global $ideapush_is_pro;
+    
     //get query strings
     if(isset($_GET['showing'])){
         $defaultShowing = sanitize_text_field($_GET['showing']);
@@ -51,6 +54,19 @@ function idea_push_board_shortcode($atts) {
             $guestAccess = $individualBoardSetting[9];
             $downVoting = $individualBoardSetting[10];
             $showBoardTo = $individualBoardSetting[14];
+            
+            //only get the following settings if pro
+            if($ideapush_is_pro == 'YES'){
+                $enableChallenge = $individualBoardSetting[16];
+                $challengeVictory = $individualBoardSetting[17];
+                $challengeDate = $individualBoardSetting[18];
+                $challengeTime = $individualBoardSetting[19];
+                $challengeMessage = $individualBoardSetting[20];
+                $challengeVictoryMessage = $individualBoardSetting[21];    
+            }
+            
+            
+            
             
             //lets call this function once and use throughout
             //this function will reutn the user id or false
@@ -114,7 +130,9 @@ function idea_push_board_shortcode($atts) {
                 
                 
                 .idea-page-number.active,.idea-page-number:hover {color: '.$primaryColor.'; border-color: '.$primaryColor.';} 
-
+                
+                
+                .ideapush-container .challenge-message-box {border-color: '.$primaryColor.'; background-color: '.$primaryColor.';}
 
                 </style>';
 
@@ -137,8 +155,7 @@ function idea_push_board_shortcode($atts) {
                             $html .= '<div class="ideapush-vote-target">'.__( 'Get your idea to', 'ideapush' ).' '.esc_html($voteThreshold).' '.__( 'to be reviewed', 'ideapush' ).'</div>';    
                         }
 
-
-
+                
 
                     $html .= '</div>';
 
@@ -153,6 +170,17 @@ function idea_push_board_shortcode($atts) {
                     $html .= '<div class="ideapush-container-ideas'.esc_attr($additionalContainerClass).'">';
 
                         $html .= '<div class="ideapush-container-idea-header">'; //put border below me
+                
+                            //show challenge box    
+                            if($ideapush_is_pro == 'YES' && isset($enableChallenge) && $enableChallenge == 'Yes' && strtotime(current_time('mysql')) <= strtotime($challengeDate.' '.$challengeTime.':00') ){
+                                $html .= idea_push_challenge_message($individualBoardSetting);  
+                            }
+
+                            //show challenge vicotry box    
+                            if($ideapush_is_pro == 'YES' && isset($enableChallenge) && $enableChallenge == 'Yes' && strtotime(current_time('mysql')) > strtotime($challengeDate.' '.$challengeTime.':00') ){
+                                $html .= idea_push_challenge_victory_message($individualBoardSetting);  
+                            }
+                            
 
                             //fetch header
                             $html .= idea_push_header_render_output($a['board'],'');
@@ -217,20 +245,26 @@ function idea_push_board_shortcode($atts) {
                     if($guestAccess == "Yes" || $currentUserId !== false){
                         
 
-                        if(strlen($options['idea_push_submit_button'])>0){
-                            $ideaButtonText = esc_html($options['idea_push_submit_button']);    
-                        } else {
-                            $ideaButtonText = __( 'Create an idea', 'ideapush' ); 
-                        }
-                        
-                        $html .= '<button class="create-idea-form-reveal">'.$ideaButtonText.'</button>';
-                        
-                        //form
-                        $html .= '<div class="ideapush-container-form">';
-                        
-                        $html .= idea_push_form_render_output($a['board']);    
+                        //only show the whole form section if not pro or challenge enabled and challenge expiry hasn't been reached
+                        if(($ideapush_is_pro == 'NO') || (!isset($enableChallenge)) || ($ideapush_is_pro == 'YES' && $enableChallenge == 'No') || ($ideapush_is_pro == 'YES' && $enableChallenge == 'Yes' && strtotime(current_time('mysql')) < strtotime($challengeDate.' '.$challengeTime.':00'))      ){
+                           
+                            if(strlen($options['idea_push_submit_button'])>0){
+                                $ideaButtonText = esc_html($options['idea_push_submit_button']);    
+                            } else {
+                                $ideaButtonText = __( 'Create an idea', 'ideapush' ); 
+                            }
 
-                        $html .= '</div>'; //end container
+                            $html .= '<button class="create-idea-form-reveal">'.$ideaButtonText.'</button>';
+
+                            //form
+                            $html .= '<div class="ideapush-container-form">';
+
+                                $html .= idea_push_form_render_output($a['board']);    
+
+                            $html .= '</div>'; //end container    
+                             
+                        }
+                            
                     } //end condition if guest 
 
                 $html .= '</div>'; //end whole idea page section

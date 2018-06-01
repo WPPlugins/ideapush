@@ -29,7 +29,7 @@ function idea_push_header_render_output($boardNumber,$showing){
     } elseif(strlen($showing) > 0){
         $defaultShowing = $showing;    
     } else {
-        $defaultShowing = 'Popular';    
+        $defaultShowing = 'popular';    
     }
     
     if(isset($_GET['status'])){
@@ -66,15 +66,16 @@ function idea_push_header_render_output($boardNumber,$showing){
 
             }
 
-            $html .= '<option value="popular" '.idea_push_check_default_showing('Popular',$defaultShowing).'>Popular</option>';
-            $html .= '<option value="recent" '.idea_push_check_default_showing('Recent',$defaultShowing).'>Recent</option>';
-            $html .= '<option value="trending" '.idea_push_check_default_showing('Trending',$defaultShowing).'>Trending</option>';
+
+            $html .= '<option value="popular" '.idea_push_check_default_showing('popular',$defaultShowing).'>'.__( 'Popular', 'ideapush' ).'</option>';
+            $html .= '<option value="recent" '.idea_push_check_default_showing('recent',$defaultShowing).'>'.__( 'Recent', 'ideapush' ).'</option>';
+            $html .= '<option value="trending" '.idea_push_check_default_showing('trending',$defaultShowing).'>'.__( 'Trending', 'ideapush' ).'</option>';
 
             //only show this option if logged in
             if($currentUserId !== false){
-                $html .= '<option value="'.$currentUserId.'" '.idea_push_check_default_showing('My',$defaultShowing).'>My</option>';
+                $html .= '<option value="'.$currentUserId.'" '.idea_push_check_default_showing('my',$defaultShowing).'>'.__( 'My', 'ideapush' ).'</option>';
                 
-                $html .= '<option value="my-voted" '.idea_push_check_default_showing('My Voted',$defaultShowing).'>My Voted</option>';
+                $html .= '<option value="my-voted" '.idea_push_check_default_showing('my-voted',$defaultShowing).'>'.__( 'My Voted', 'ideapush' ).'</option>';
             }
 
 

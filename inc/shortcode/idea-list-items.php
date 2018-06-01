@@ -34,6 +34,7 @@
             
             //in the arguements we will get status but lets not worry about tags
             $argsTrending = array(
+                'suppress_filters' => 0,
                 'post_type' => 'idea',
                 'post_status' => 'publish',
                 'posts_per_page' => -1,
@@ -118,6 +119,7 @@
         
         //lets create the query
         $args = array(
+            'suppress_filters' => 0,
             'post_type' => 'idea',
             'post_status' => 'publish',
             'orderby' => $ideaOrder,

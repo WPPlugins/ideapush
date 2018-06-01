@@ -180,7 +180,16 @@ $options = get_option('idea_push_settings');
     </div> <!--end post stuff-->    
     
     <div style="display: none;" id="dialog-delete-board-confirmation" data="<?php _e( 'Are you sure you want to delete this board?', 'ideapush' ); ?>"></div>    
-        
+
+
+    <?php
+
+    require('nbw.php');  
+
+    echo northernbeacheswebsites_information();
+
+    ?>
+
         
         
     </div> <!-- .wrap -->

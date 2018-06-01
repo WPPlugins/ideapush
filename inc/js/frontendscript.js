@@ -450,16 +450,25 @@ jQuery(document).ready(function ($) {
             var tagFilterName = 'All';     
         }
         
-        
-        
+        //console.log(sortFilter);
+
+        var nonMyValueArray = ["popular", "recent", "trending", "my-voted"];
+
+        //because the my option actually uses the user id as the option value we need to convert this to 'my'
+        if(nonMyValueArray.indexOf(sortFilter) > -1){
+            var queryStringSortValue = sortFilter;  
+        } else {
+            //console.log('I was triggered');
+            var queryStringSortValue = 'my';      
+        }
         
 
         
         
         
         
-        //lets change the url parameters to make it easier for people to share certain filters
-        var newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?showing='+sortFilterName+'&status='+statusFilterName+'&tag='+tagFilterName;
+        //lets change the url query string parameters to make it easier for people to share certain filters
+        var newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?showing='+queryStringSortValue+'&status='+statusFilterName+'&tag='+tagFilterName;
         
         window.history.pushState({path:newurl},'',newurl);
         

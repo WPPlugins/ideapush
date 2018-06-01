@@ -1,11 +1,11 @@
 === IdeaPush ===
 * Contributors: northernbeacheswebsites
-* Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=BQ7KER3HH4NDN
+* Donate link: https://northernbeacheswebsites.com.au/product/donate-to-northern-beaches-websites/
 * Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.5
-* Stable tag: 2.0
+* Stable tag: 2.2
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,7 @@ Each idea has its own page for sharing and SEO purposes and for administrators t
 = Other things =
 * The plugin tightly integrates with existing WordPress functions
 * Translate certain things in the plugin settings and translate the rest using Poedit - German has already been done!
+* WPML compatible
 * Enable or disable comments for ideas
 * An array of action hooks for other developers to sink their teeth into
 * You can choose to make a board available only to a certain user role or hide a board from WordPress search
@@ -112,6 +113,12 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 2.2 =
+* Now sort criteria is translatable via Poedit 
+
+= 2.1 =
+* Now WPML compatible 
 
 = 2.0 =
 * Pro feature - the introduction of challenges!
@@ -218,6 +225,12 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 2.2 =
+* Now sort criteria is translatable via Poedit 
+
+= 2.1 =
+* Now WPML compatible 
 
 = 2.0 =
 * Pro feature - the introduction of challenges!

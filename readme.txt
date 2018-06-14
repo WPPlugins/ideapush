@@ -4,8 +4,8 @@
 * Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
-* Tested up to: 4.9.5
-* Stable tag: 2.2
+* Tested up to: 4.9.6
+* Stable tag: 2.4
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -113,6 +113,13 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 2.4 =
+* We now flush the rewrite rules when creating a new idea which means when new ideas are created the tag page is immidiately available - this should have done this a long time ago sorry...
+* Great new PRO feature - On the board settings you can now set the tag scope to being either global or board! So now you can have tags that are only associated with the board or they can go into the global pool of all tags (which was how it was before). To learn more about this please see the new setting description at the bottom of the "Boards" tab on the plugin settings.
+
+= 2.3 =
+* Now you can create unique button text for the mobile button which displays to create a new idea - please see this in the plugin settings at the bottom of the the 'Idea Form' tab called 'Submit Idea Button'.
 
 = 2.2 =
 * Now sort criteria is translatable via Poedit 
@@ -225,6 +232,13 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 2.4 =
+* We now flush the rewrite rules when creating a new idea which means when new ideas are created the tag page is immidiately available - this should have done this a long time ago sorry...
+* Great new PRO feature - On the board settings you can now set the tag scope to being either global or board! So now you can have tags that are only associated with the board or they can go into the global pool of all tags (which was how it was before). To learn more about this please see the new setting description at the bottom of the "Boards" tab on the plugin settings.
+
+= 2.3 =
+* Now you can create unique button text for the mobile button which displays to create a new idea - please see this in the plugin settings at the bottom of the the 'Idea Form' tab called 'Submit Idea Button'.
 
 = 2.2 =
 * Now sort criteria is translatable via Poedit 

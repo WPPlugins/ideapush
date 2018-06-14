@@ -88,7 +88,31 @@ function idea_push_create_idea(){
 //        }
         
 
+        //if tags are board specific add a prefix to the tag name
+        if(isset($individualBoardSetting[22]) && $individualBoardSetting[22] !== 'Global'){
+            $updatedTags = array();
+
+            foreach($tags as $tag){
+                if(strlen($tag)>0){
+
+                    //if the tag already has the appended board number, then dont add it again!
+                    if(strpos($tag, 'BoardTag-') !== false){
+                        $newTagName = $tag;
+                    } else {
+                        $newTagName = 'BoardTag-'.$boardNumber.'-'.$tag;
+                    }
+
+                    array_push($updatedTags,$newTagName);
+
+                }
+            }
+
+            $tags = $updatedTags;
+
+        }
+
         
+
         
 
         $newIdeaId = wp_insert_post($ideaArray);
@@ -103,6 +127,8 @@ function idea_push_create_idea(){
         wp_set_object_terms($newIdeaId,$boardName,'boards',false);
 
 
+        //lets flush the rewrite rules aka permalinks so that our newly created tags are clickable
+        flush_rewrite_rules();
 
 
 

@@ -103,7 +103,6 @@ function idea_push_board_shortcode($atts) {
                 //lets create our holding variable
                 $html = '';
 
-
                 $primaryColor = esc_html($options['idea_push_primary_link_colour']);
 
                 //lets output some css
@@ -247,11 +246,14 @@ function idea_push_board_shortcode($atts) {
 
                         //only show the whole form section if not pro or challenge enabled and challenge expiry hasn't been reached
                         if(($ideapush_is_pro == 'NO') || (!isset($enableChallenge)) || ($ideapush_is_pro == 'YES' && $enableChallenge == 'No') || ($ideapush_is_pro == 'YES' && $enableChallenge == 'Yes' && strtotime(current_time('mysql')) < strtotime($challengeDate.' '.$challengeTime.':00'))      ){
-                           
-                            if(strlen($options['idea_push_submit_button'])>0){
-                                $ideaButtonText = esc_html($options['idea_push_submit_button']);    
+                            
+
+                            
+
+                            if(isset($options['idea_push_submit_idea_button']) && strlen($options['idea_push_submit_idea_button'])>0){
+                                $ideaButtonText = esc_html($options['idea_push_submit_idea_button']);    
                             } else {
-                                $ideaButtonText = __( 'Create an idea', 'ideapush' ); 
+                                $ideaButtonText = __( 'Submit new idea', 'ideapush' ); 
                             }
 
                             $html .= '<button class="create-idea-form-reveal">'.$ideaButtonText.'</button>';

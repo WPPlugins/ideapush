@@ -375,7 +375,17 @@
 
                 foreach($ideaTags as $ideaTag){
 
-                    $html .= '<a href="'.esc_url(get_site_url()).'/ip-tag/'.$ideaTag->slug.'" class="idea-item-tag">'.esc_html($ideaTag->name).'</a>';    
+                    if(strpos($ideaTag->name, 'BoardTag-') !== false){
+
+                        $positionOfSecondHyphen = strpos($ideaTag->name, '-', strpos($ideaTag->name, '-') + 1);
+
+                        $tagName = substr($ideaTag->name,$positionOfSecondHyphen+1,strlen($ideaTag->name)-$positionOfSecondHyphen);
+
+                    } else {
+                        $tagName = $ideaTag->name;
+                    }
+
+                    $html .= '<a href="'.esc_url(get_site_url()).'/ip-tag/'.$ideaTag->slug.'" class="idea-item-tag">'.esc_html($tagName).'</a>';    
                 }    
 
                 $html .= '</span>';

@@ -11,6 +11,7 @@
 .ideapush-container {
     display: table;
     width: 100%;
+    table-layout: fixed;
 }
 
 
@@ -292,7 +293,7 @@
 
 .idea-item-content {
     display: inline;
-    
+    word-break: break-word;
 }
 
 .idea-item-date {

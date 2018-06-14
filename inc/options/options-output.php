@@ -534,9 +534,16 @@ function idea_push_settings_init() {
 		'idea_push_idea_form' 
 	);
     
-     add_settings_field( 
+    add_settings_field( 
 		'idea_push_submit_button','', 
 		'idea_push_submit_button_render', 
+		'idea_form', 
+		'idea_push_idea_form' 
+    );
+    
+    add_settings_field( 
+		'idea_push_submit_idea_button','', 
+		'idea_push_submit_idea_button_render', 
 		'idea_form', 
 		'idea_push_idea_form' 
 	);
@@ -974,7 +981,10 @@ function idea_push_boards_callback(){
                 <li><strong><?php _e( 'Challenge Message', 'ideapush' ) ?></strong><?php _e( ' - A message that shows above the board describing the challenge. Use the shortcodes [expiry] and [expiry-countdown] to display the date and/or a countdown in your challenge description. This message is hidden once the challenge has expired.', 'ideapush' ) ?></li>
                 
                 <li><strong><?php _e( 'Challenge Vic. Message', 'ideapush' ) ?></strong><?php _e( ' - (Challenge Victory Message) A message that shows once the challenge has expired above the board. Use the shortcodes [winner-name] and [win-number] to display the victor name(s) and the number that they achieved (this could be the amount of aggregated votes, the amount of ideas created or the amount of votes for the winning idea).', 'ideapush' ) ?></li>
-                
+
+
+                <li><strong><?php _e( 'Tag Scope', 'ideapush' ) ?></strong><?php _e( ' - If the tag scope is set to "Global" all tags created will be added to the global pool of tags and all suggested tags will come from this global pool of tags (this means that ideas from different boards can belong to the same tag). If the tag scope is set to "board" all tags created will be specific to the board which means suggested tags will also only come from the board. This can be handy if you want the same tag on different boards but they mean different things or having the tag archive page specific to the board topic is important. Please note if the tag scope is set to "Board" all tags created will have the prefix "BoardTag-#-" and this will show in the archive page of the tag.', 'ideapush' ) ?></li>
+
             </ul>
             
                 </div>
@@ -1501,6 +1511,10 @@ function idea_push_allowed_file_types_render() {
 
 function idea_push_submit_button_render() { 
     idea_push_settings_code_generator('idea_push_submit_button','Submit Button','If left blank this will be "Push".','text','','','','');  
+}
+
+function idea_push_submit_idea_button_render() { 
+    idea_push_settings_code_generator('idea_push_submit_idea_button','Submit Idea Button','This button appears on the mobile display and when clicked it displays the new idea form. If left blank this will be "Submit new idea".','text','','','','');  
 }
 
 function idea_push_recaptcha_site_key_render() { 

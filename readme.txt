@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.6
-* Stable tag: 2.4
+* Stable tag: 3.0
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,8 @@ Now in version 1.20 send voters and idea creators to MailChimp.
 
 Now in version 2.0 create challenges so ideas and votes can only be cast before the expiry date.
 
+Now in version 3.0 you can create multiple form settings and assign them to different boards and IdeaPush also supports custom fields including text, textarea, select, radio and checkbox fields.
+
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
 
 [Learn more about IdeaPush Pro here](https://northernbeacheswebsites.com.au/ideapush-pro/)
@@ -113,6 +115,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 3.0 =
+* Major pro feature - You can now have multiple form field settings and assign them to each board, you can even add custom fields! For non-pro users the "Idea Form" tab on the plugin settings will take on a different form to allow for this pro feature. This can also be used for GDPR compliance.
 
 = 2.4 =
 * We now flush the rewrite rules when creating a new idea which means when new ideas are created the tag page is immidiately available - this should have done this a long time ago sorry...
@@ -232,6 +237,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 3.0 =
+* Major pro feature - You can now have multiple form field settings and assign them to each board, you can even add custom fields! For non-pro users the "Idea Form" tab on the plugin settings will take on a different form to allow for this pro feature. This can also be used for GDPR compliance.
 
 = 2.4 =
 * We now flush the rewrite rules when creating a new idea which means when new ideas are created the tag page is immidiately available - this should have done this a long time ago sorry...

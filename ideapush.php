@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 2.4
+*		Version: 3.0
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -441,7 +441,6 @@ add_action('admin_init','test');
 // Load admin style and scripts
 function idea_push_register_admin_styles($hook)
 {
-    
 
     global $pagenow;
     
@@ -451,7 +450,7 @@ function idea_push_register_admin_styles($hook)
     if('profile.php' == $pagenow || 'user-edit.php' == $pagenow){
         //display on user profile page
         wp_enqueue_media();  
-        wp_enqueue_script( 'user-profile-script-ideapush', plugins_url( '/inc/js/userprofile.js', __FILE__ ), array( 'jquery' ));
+        wp_enqueue_script( 'user-profile-script-ideapush', plugins_url( '/inc/js/userprofile.js', __FILE__ ), array( 'jquery' ),idea_push_plugin_get_version());
     }
     
     
@@ -461,15 +460,16 @@ function idea_push_register_admin_styles($hook)
     } else {
         //css
         wp_enqueue_style( 'wp-color-picker' );
-        wp_enqueue_style( 'custom-admin-style-ideapush', plugins_url( '/inc/css/adminstyle.css', __FILE__ ));
+        wp_enqueue_style( 'custom-admin-style-ideapush', plugins_url( '/inc/css/adminstyle.css', __FILE__ ),array(),idea_push_plugin_get_version());
         wp_enqueue_style( 'font-awesome', plugins_url( '/inc/css/font-awesome.min.css', __FILE__ ));
 
         //js
-        wp_enqueue_script( 'custom-admin-script-ideapush', plugins_url( '/inc/js/adminscript.js', __FILE__ ), array( 'jquery','wp-color-picker' ));
+        wp_enqueue_script( 'custom-admin-script-ideapush', plugins_url( '/inc/js/adminscript.js', __FILE__ ), array( 'jquery','wp-color-picker' ),idea_push_plugin_get_version());
         wp_enqueue_script('jquery-ui-dialog');
         wp_enqueue_script('jquery-ui-accordion'); 
         wp_enqueue_script('jquery-ui-tabs');
         wp_enqueue_script('jquery-ui-datepicker');
+        wp_enqueue_script('jquery-ui-sortable');
         wp_enqueue_script('jquery-form');
 
 
@@ -490,8 +490,7 @@ add_action( 'admin_enqueue_scripts', 'idea_push_register_admin_styles' );
 
 
 // Load styles and scripts for the single idea page
-function idea_push_register_admin_styles_single()
-{
+function idea_push_register_admin_styles_single(){
     
     global $post_type;
     
@@ -501,7 +500,7 @@ function idea_push_register_admin_styles_single()
     //css
 
     //js
-    wp_enqueue_script( 'custom-frontend-script-single-idea', plugins_url( '/inc/js/singleideascript.js', __FILE__ ), array( 'jquery'), '1.0.0');
+    wp_enqueue_script( 'custom-frontend-script-single-idea', plugins_url( '/inc/js/singleideascript.js', __FILE__ ), array( 'jquery'), idea_push_plugin_get_version());
 
 }
 add_action( 'admin_enqueue_scripts', 'idea_push_register_admin_styles_single' );

@@ -66,6 +66,43 @@ function idea_push_create_idea(){
         
         $currentTime = current_time( 'timestamp', 0 );
 
+
+        $metaArray = array(
+            'votes' => '1',
+            'up-voters' => array(array($userId,$currentTime)),   
+            'current-status' => 'open', 
+            'frontend-created' => 'true', 
+        );
+
+        //this is where we will add custom meta by adding items to the metaArray
+        $customFields = sanitize_text_field($_POST['customFields']);
+
+        //first check if it is empty or not
+        if($customFields !== ''){
+
+            //lets split the pipes baby
+            $explodedCustomFields = explode('||||',$customFields);
+            //cycle through each field
+            foreach($explodedCustomFields as $customField){
+
+                //lets explode things again
+                if(strlen($customField)>0){
+                    $customFieldInformation = explode('|||',$customField);
+                    if(strlen($customField)>0){
+                        $customFieldName = 'ideapush-custom-field-'.$customFieldInformation[0];
+                        $customFieldValue = $customFieldInformation[1];
+
+                        //now lets add to the meta array
+                        $metaArray[$customFieldName] = $customFieldValue;    
+                    }
+                }
+
+            }
+
+        }
+
+
+
         //now lets actually create the post
         $ideaArray = array(
             'post_title'   => $title,
@@ -74,13 +111,13 @@ function idea_push_create_idea(){
             'post_author'  => $userId,
             'comment_status'  => $commentStatus,
             'post_type'  => 'idea',
-            'meta_input'   => array(
-                'votes' => '1',
-                'up-voters' => array(array($userId,$currentTime)),   
-                'current-status' => 'open', 
-                'frontend-created' => 'true', 
-            ),
+            'meta_input'   => $metaArray,
         );
+
+        
+
+
+
         
         //this code below does not work because guests dont have the right capability and I couldn't figure out how to give them this capability
 //        if(!empty($tags)){

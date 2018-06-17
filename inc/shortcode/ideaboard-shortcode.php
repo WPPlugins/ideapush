@@ -54,6 +54,7 @@ function idea_push_board_shortcode($atts) {
             $guestAccess = $individualBoardSetting[9];
             $downVoting = $individualBoardSetting[10];
             $showBoardTo = $individualBoardSetting[14];
+            $formSettings = $individualBoardSetting[23];
             
             //only get the following settings if pro
             if($ideapush_is_pro == 'YES'){
@@ -247,11 +248,28 @@ function idea_push_board_shortcode($atts) {
                         //only show the whole form section if not pro or challenge enabled and challenge expiry hasn't been reached
                         if(($ideapush_is_pro == 'NO') || (!isset($enableChallenge)) || ($ideapush_is_pro == 'YES' && $enableChallenge == 'No') || ($ideapush_is_pro == 'YES' && $enableChallenge == 'Yes' && strtotime(current_time('mysql')) < strtotime($challengeDate.' '.$challengeTime.':00'))      ){
                             
+                            $currentOption = $options['idea_push_form_settings'];
 
-                            
+                            $explodedOptions = explode('||||',$currentOption);
 
-                            if(isset($options['idea_push_submit_idea_button']) && strlen($options['idea_push_submit_idea_button'])>0){
-                                $ideaButtonText = esc_html($options['idea_push_submit_idea_button']);    
+                            //gets the submit idea button text from the specific form settings
+                            foreach($explodedOptions as $formSetting){
+
+                                $explodedSubOptions = explode('|||',$formSetting);
+                        
+                                $settingName = $explodedSubOptions[0];
+                        
+                                if($settingName == $formSettings){
+                        
+                                    $standardFormLabels = $explodedSubOptions[1];
+
+                                    $standardFormLabelsExploded = explode('||',$standardFormLabels);
+
+                                }
+                            }  
+
+                            if(isset($standardFormLabelsExploded[6]) && strlen($standardFormLabelsExploded[6])>1){
+                                $ideaButtonText = esc_html($standardFormLabelsExploded[6]);    
                             } else {
                                 $ideaButtonText = __( 'Submit new idea', 'ideapush' ); 
                             }

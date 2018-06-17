@@ -309,20 +309,25 @@ jQuery(document).ready(function ($) {
                     ideaTag += tagText; 
                 });
                 
-//                console.log(ideaTag);
+                var ideaCustomFields = $(this).find('.custom-field-content').text();
+                //remove tags
+                ideaCustomFields = ideaCustomFields.replace(/<\/?[^>]+(>|$)/g, "");
+
                 
                 
                 var ideaTitleUpper = ideaTitle.toUpperCase();
                 var ideaContentUpper = ideaContent.toUpperCase();
                 var ideaAuthorUpper = ideaAuthor.toUpperCase();
-                
                 var ideaTagUpper = ideaTag.toUpperCase();
-                
+                var customFieldsUpper = ideaCustomFields.toUpperCase();
+
+
+                // console.log(customFieldsUpper);
 //                console.log(ideaTitle);
 //                console.log(ideaContent);
 //                console.log(searchInput);
                 
-                if(ideaTitleUpper.indexOf(searchInput) >= 0 || ideaContentUpper.indexOf(searchInput) >= 0 || ideaAuthorUpper.indexOf(searchInput) >= 0 || ideaTagUpper.indexOf(searchInput) >= 0){
+                if(ideaTitleUpper.indexOf(searchInput) >= 0 || ideaContentUpper.indexOf(searchInput) >= 0 || ideaAuthorUpper.indexOf(searchInput) >= 0 || ideaTagUpper.indexOf(searchInput) >= 0 || customFieldsUpper.indexOf(searchInput) >= 0){
                     //a match was found
                     //lets highlight the match to be super cool
                     
@@ -353,6 +358,12 @@ jQuery(document).ready(function ($) {
                         var replacedTag = thisText.replace(tagHighlighting, function(str) {return '<span class="search-match-found">'+str+'</span>'});
                         $(this).html(replacedTag);
                     });
+
+                    //do custom field replacement
+                    var customFieldHighlighting = new RegExp(searchInput, 'gi');
+                    var replacedCustomField = ideaCustomFields.replace(customFieldHighlighting, function(str) {return '<span class="search-match-found">'+str+'</span>'});
+                    $(this).find('.custom-field-content').html(replacedCustomField);
+
                        
                     
                     
@@ -1369,14 +1380,70 @@ jQuery(document).ready(function ($) {
                 showErrorPopup($('#dialog-honey-fail').attr('data'));        
             }
 
-            
-            
-            
-            
         }
         
+        function customFieldCheck(){
+            var errors = 0;
+
+            //cycle through each custom field
+            $(".ideapush-form-custom-field").each(function() {
+
+                //only raise an error if the field is required
+                var requiredCustomField = $(this).attr('data-required');
+                var typeCustomField = $(this).attr('data-type');
+
+                if(requiredCustomField == 'yes' && typeCustomField != 'select'){
+
+                    //do input check
+                    if(typeCustomField == 'text'){
+                        if($(this).find('input').val().length < 1){
+                            errors++; 
+                        }  
+                    }    
+
+                    //do textarea check
+                    if(typeCustomField == 'textarea'){
+                        if($(this).find('textarea').val().length < 1){
+                            errors++; 
+                        }      
+                    } 
+
+                    //do radio check
+                    if(typeCustomField == 'radio' || typeCustomField == 'checkbox'){
+                        var secondaryCount = 0;
+
+                        $(this).find('input').each(function() {
+                            if($(this).is(':checked')){
+                                secondaryCount++;   
+                            }
+                        });   
+                        
+                        if(secondaryCount == 0){
+                            errors++;     
+                        }
+                    } 
+
+                }
+
+            });    
+
+            return errors;
+        }
+
+
+
+        //do custom field check
+        //only do field check if there are custom fields
+        if($('.ideapush-form-custom-field').length){
+            if(customFieldCheck()>0){
+                allClearOfErrors = false;
+                $('.idea-publish-loading').slideUp();
+                showErrorPopup($('#dialog-file-fail').attr('data'));     
+            }
+        }
+            
+
         //do file check
-        
         if(standardFieldCheck()>0){
             allClearOfErrors = false;
             $('.idea-publish-loading').slideUp();
@@ -1422,16 +1489,6 @@ jQuery(document).ready(function ($) {
             });
             
             
-//            if($('.ideapush-form-idea-tags').length){
-//                var tags = $('.ideapush-form-idea-tags').val();     
-//            } else {
-//                var tags = '';    
-//            }
-//            
-            
-            
-        
-            
 
             //get board number
             var boardNumber = $('.ideapush-container').attr('data');
@@ -1440,11 +1497,7 @@ jQuery(document).ready(function ($) {
             if($('.ideapush-form-idea-attachment').length){
                 var attachment = $('.ideapush-form-idea-attachment').prop("files")[0];    
             }
-            
-            
-            
-//            console.log(attachment);
-            
+
             
             
             var form_data = new FormData();
@@ -1460,7 +1513,69 @@ jQuery(document).ready(function ($) {
             if($('.ideapush-form-idea-attachment').length){
                 form_data.append("attachment", attachment);
             }
+
+            //add custom fields to formdata
+            //only do if custom fields exist
+            if($('.ideapush-form-custom-field').length){
+                //append custom fields
+                var customFieldData = '';
+
+                //cycle through each custom field
+                $(".ideapush-form-custom-field").each(function() {
+
+                    //we only want to add the field if there is a value
+                    //this means for text, textarea, checkbox and radio we may not be sending anything
+
+                    //do input
+                    if($(this).attr('data-type') == 'text'){
+                        if($(this).find('input').val().length>0){
+                            customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+$(this).find('input').val();   
+
+                        }
+                    }
+
+                    //do textarea
+                    if($(this).attr('data-type') == 'textarea'){
+                        if($(this).find('textarea').val().length>0){
+                            customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+$(this).find('textarea').val();   
+                        }
+                    }
+
+                    //do select
+                    if($(this).attr('data-type') == 'select'){
+                        customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+$(this).find('select option:selected').text();   
+                    }
+
+                    //do radio
+                    //do checkbox
+                    if($(this).attr('data-type') == 'radio' || $(this).attr('data-type') == 'checkbox'){
+
+                        var valueBuilder = '';
+
+                        $(this).find('input').each(function() {
+                            if($(this).is(':checked')){
+                                valueBuilder += $(this).val()+', ';
+                            }
+                        });   
+
+                        //remove any final commas from value builder
+                        valueBuilder = valueBuilder.replace(/,\s*$/, "");
+
+                        customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+valueBuilder;
+
+                    }
+
+                });    
+                
+                //what we need is the name of the custom field and the value(s)
+                form_data.append("customFields", customFieldData);
+
+            } else {
+                form_data.append("customFields", '');    
+            }    
         
+            // console.log(customFieldData);
+
             //do query
             jQuery.ajax({
             url: create_idea.ajaxurl,

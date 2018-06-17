@@ -39,7 +39,9 @@ $options = get_option('idea_push_settings');
     if($ideapush_is_pro == 'NO'){    
     echo '<div style="margin-top:20px; padding-bottom: 15px;" class="notice notice-success is-dismissible ideapush-welcome inline">
             <h3>'.__( 'Upgrade to pro to get awesome features and unlimited boards', 'ideapush' ) .'</h3>
-            '.__( '<p>Upgrade to pro today for an introductory special of just $40! With the pro version of the plugin you can make as many boards as your heart desires. With IdeaPush Pro when users type in a new idea they will get live suggestions of ideas already submitted that relate to their new idea to minimise duplication. On the single idea page it also shows related ideas.</p><p>We have also just launched our brand new idea timeline for IdeaPush Pro which enables you to see all the history of an idea as well as add internal notes and send emails to voters and the idea author!</p> 
+            '.__( '<p>Upgrade to pro today for an introductory special of just $40! With the pro version of the plugin you can make as many boards as your heart desires. With IdeaPush Pro when users type in a new idea they will get live suggestions of ideas already submitted that relate to their new idea to minimise duplication - the same goes for tags. On the single idea page it also shows related ideas.</p><p>Easily see all the history of an idea as well as add internal notes and send emails to voters and the idea author!</p> 
+
+            <p>We have also just launched custom fields with multipe form settings so you can create multiple form settings and assign them to each board. Each form setting has the ability create custom fields including: text, text area, select, radio and checkbox fields.</p> 
             
             <a target="_blank" href="https://northernbeacheswebsites.com.au/ideapush-pro/" class="button button-primary pro-button">GO PRO NOW</a>
             
@@ -180,6 +182,10 @@ $options = get_option('idea_push_settings');
     </div> <!--end post stuff-->    
     
     <div style="display: none;" id="dialog-delete-board-confirmation" data="<?php _e( 'Are you sure you want to delete this board?', 'ideapush' ); ?>"></div>    
+
+    <div style="display: none;" id="dialog-delete-form-setting-confirmation" data="<?php _e( 'Are you sure you want to delete this form setting?', 'ideapush' ); ?>"></div>  
+    
+    <div style="display: none;" id="dialog-duplicate-form-setting-found" data="<?php _e( 'There are form settings with the same name. Please change the form settings names so they are all unique.', 'ideapush' ); ?>"></div> 
 
 
     <?php

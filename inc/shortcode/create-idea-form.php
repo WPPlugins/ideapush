@@ -16,12 +16,35 @@ function idea_push_form_render_output($boardNumber){
     $showVoteTarget = $individualBoardSetting[8];
     $guestAccess = $individualBoardSetting[9];
     $downVoting = $individualBoardSetting[10];
+    $formSettings = $individualBoardSetting[23];
     
     
     $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
     
     //get options
     $options = get_option('idea_push_settings');
+
+    $currentOption = $options['idea_push_form_settings'];
+
+    $explodedOptions = explode('||||',$currentOption);
+
+    foreach($explodedOptions as $formSetting){
+
+        $explodedSubOptions = explode('|||',$formSetting);
+
+        $settingName = $explodedSubOptions[0];
+
+        if($settingName == $formSettings){
+
+            $standardFormLabels = $explodedSubOptions[1];
+            $customFields = $explodedSubOptions[2];
+
+        }
+    }  
+
+
+
+
     
     $html = '';
 
@@ -35,8 +58,8 @@ function idea_push_form_render_output($boardNumber){
             $userObject = get_user_by('id',$currentUserId);
 
             $html .= '<div class="user-profile-container">';
-            
-                
+
+
                 $html .= '<div class="user-profile-image-container">';
                     $html .= '<img class="user-profile-image" src="'.esc_url(idea_push_get_user_avatar($currentUserId)).'" />';
 
@@ -87,13 +110,12 @@ function idea_push_form_render_output($boardNumber){
 
         }
     
-        
-           
-    
+                
+        $standardFormLabelsExploded = explode('||',$standardFormLabels);
     
         //form title
-        if(strlen($options['idea_push_form_title'])>0){
-            $formTitle = $options['idea_push_form_title'];    
+        if(strlen($standardFormLabelsExploded[0])>1){
+            $formTitle = $standardFormLabelsExploded[0];    
         } else {
             $formTitle = 'Push your idea';
         }
@@ -133,18 +155,19 @@ function idea_push_form_render_output($boardNumber){
         }
 
         //idea title
-        if(strlen($options['idea_push_idea_title'])>0){
-            $ideaTitlePlaceholder = esc_html($options['idea_push_idea_title']);    
+        if(strlen($standardFormLabelsExploded[1])>1){
+            $ideaTitlePlaceholder = esc_html($standardFormLabelsExploded[1]);    
         } else {
             $ideaTitlePlaceholder = 'Idea title';
         }
 
+        
 
         $html .= '<input type="text" class="ideapush-form-idea-title" placeholder="'.$ideaTitlePlaceholder.'" maxlength="250" required>'; 
 
         //idea description
-        if(strlen($options['idea_push_idea_description'])>0){
-            $ideaDescriptionPlaceholder = esc_html($options['idea_push_idea_description']);    
+        if(strlen($standardFormLabelsExploded[2])>1){
+            $ideaDescriptionPlaceholder = esc_html($standardFormLabelsExploded[2]);    
         } else {
             $ideaDescriptionPlaceholder = 'Add additional details';
         }
@@ -154,12 +177,10 @@ function idea_push_form_render_output($boardNumber){
         $html .= '<span class="ideapush-form-idea-description-counter"><span class="counter-number">0</span>/2000</span>';
 
     
-    
-    
         //idea tags
         if($showTags == 'Yes'){
-            if(strlen($options['idea_push_idea_tags'])>0){
-                $ideaTagsPlaceholder = esc_html($options['idea_push_idea_tags']);    
+            if(strlen($standardFormLabelsExploded[3])>1){
+                $ideaTagsPlaceholder = esc_html($standardFormLabelsExploded[3]);    
             } else {
                 $ideaTagsPlaceholder = 'Tags';
             }
@@ -184,39 +205,37 @@ function idea_push_form_render_output($boardNumber){
     
         //idea attachment
         if($showAttachments == 'Yes'){
-
-       
             
-            if(strlen($options['idea_push_attachment_text'])>0){
-                $attachmentText = esc_html($options['idea_push_attachment_text']);    
+            if(strlen($standardFormLabelsExploded[4])>1){
+                $attachmentText = esc_html($standardFormLabelsExploded[4]);    
             } else {
                 $attachmentText = 'Attach image';
             }
 
-            
-            
-            
             $html .= '<input class="ideapush-form-idea-attachment" type="file" name="fileToUpload" id="fileToUpload" accept=".jpg, .jpeg, .png, .gif">';
             
             $html .= '<label class="ideapush-form-idea-attachment-label" for="fileToUpload"><i class="fa fa-picture-o" aria-hidden="true"></i> '.$attachmentText.'</label>';
-            
-            
-
 
         }
     
-    
-    
-    
-    
-    
+
+
+        //do custom fields if pro
+        global $ideapush_is_pro;
+
+        if($ideapush_is_pro == "YES"){
+
+            $html .= idea_push_create_custom_fields($customFields);
+
+        }
+
     
     
 
 
         //button
-        if(strlen($options['idea_push_submit_button'])>0){
-            $ideaButtonText = esc_html($options['idea_push_submit_button']);    
+        if(strlen($standardFormLabelsExploded[5])>1){
+            $ideaButtonText = esc_html($standardFormLabelsExploded[5]);    
         } else {
             $ideaButtonText = 'Push';
         }
@@ -258,7 +277,7 @@ function idea_push_form_render_output($boardNumber){
             
             $html .= '<input data-number-one="'.$firstNumber.'" data-number-two="'.$secondNumber.'" data-sign="'.$sign.'" type="number" class="ideapush-form-math-problem" placeholder="'.$firstNumber.' '.$sign.' '.$secondNumber.'" required>';    
             
-            
+            //honeypot
             $html .= '<input type="text" class="ideapush-form-extended-description" placeholder="Please enter an extended description of the idea" required>'; 
         }
         

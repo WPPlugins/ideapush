@@ -830,3 +830,117 @@ h1 {
     background-color: transparent;
     
 }
+
+#form-settings-container > li {
+    background-color: #e7f4df;
+    padding: 10px;
+    padding-bottom: 1px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    width: 100%;
+    display: block;
+    vertical-align: top;
+    box-sizing: border-box;
+}
+
+.form-setting-inner {
+    background-color: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+#ideapush_settings_form .form-setting-name {
+    border-width: 0px !important;
+    padding: 0px !important;
+    font-weight: 600;
+    font-size: 1.3em;
+    background: none !important;
+}
+
+#form-settings-container .add-new-setting {
+    background: none !important;
+    border: 2px dashed #24292d !important;
+    text-align: center;
+    font-size: 1.3em;
+    opacity: .3;
+    cursor: pointer;
+}
+
+.form-setting-tools {
+    display: inline-block;
+    float: right;
+}
+
+.form-setting-tools i {
+    margin-left: 13px;
+    font-size: 1.3em;
+    cursor: pointer;
+    padding-top: 3px;
+}
+
+.form-setting-inner-expanded-setting {
+    display: none;
+}
+
+#form-settings-container {
+    margin-top: -30px;
+}
+
+.default-form-setting .delete-form-settings {
+    display: none;
+}
+
+
+.form-setting-inner-expanded-setting table {
+    table-layout: fixed !important;
+    border-collapse: collapse;
+    width: 100%;
+    clear: both;
+}
+
+.form-setting-inner.form-setting-inner-expanded-setting {
+    background: #d3e4c9;
+}
+
+.form-setting-inner-expanded-setting strong {
+    display: block;
+}
+
+#ideapush_settings_form .form-setting-inner-expanded-setting td > input {
+    width: 100% !important;
+
+}
+
+#ideapush_settings_form .form-setting-pro-options select, #ideapush_settings_form .form-setting-pro-options input {
+    background: white !important;
+
+}
+
+.form-setting-pro-options span {
+    padding: 0px 7px;
+}
+
+.form-setting-pro-options label {
+    padding-right: 3px;
+}
+
+/* #ideapush_settings_form .form-setting-inner-expanded-setting td {
+    vertical-align: top !important;
+} */
+
+.add-custom-field, .delete-custom-field {
+    cursor: pointer;
+}
+
+.move-custom-field {
+    cursor: move;
+}
+
+.form-setting-pro-options li:first-child .delete-custom-field {
+    display: none;
+}
+
+.form-setting-pro-options li {
+    margin: 15px 5px;
+}

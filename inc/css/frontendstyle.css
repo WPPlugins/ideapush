@@ -399,9 +399,12 @@
     display: inline-block;
 }
 
-.idea-item-attachment {
+.idea-item-attachment, .idea-item-tags {
     margin-right: 15px;
 }
+
+
+
 
 .ideapush-container .idea-item-tags i {
     color: #a7a9ac;
@@ -414,6 +417,16 @@
     font-size: 15px;
     margin-right: 5px;
 }
+
+.ideapush-container .idea-item-custom-fields i {
+    color: #a7a9ac;
+    font-size: 15px;
+    margin-right: 2px;
+    top: 2px;
+    position: relative;
+}
+
+
 
 
 .ideapush-container .idea-item-tag, .ideapush-container .idea-item-file {
@@ -1307,4 +1320,35 @@ select.ideapush-status-filter:focus {
     opacity: 0.2;
     display: inline-block;
     vertical-align: middle;
+}
+
+.ideapush-container-form label {
+    display: block;
+}
+
+.ideapush-container-form .ideapush-form-custom-field {
+    margin-bottom: 10px;
+
+}
+
+.ideapush-container-form input[type="checkbox"],.ideapush-container-form input[type="radio"] {
+    display: inline-block;
+    width: auto;
+}
+
+.ideapush-container-form fieldset {
+    padding: 10px;
+    background: #fff;
+    border-radius: 4px;
+    border: 2px solid #ededee;
+}
+
+.ideapush-form-custom-field select {
+    width: 100%;
+
+}
+.custom-field-content {
+    color: #a6a9b1;
+    text-transform: uppercase;
+    font-size: 12px;
 }

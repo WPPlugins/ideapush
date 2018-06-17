@@ -2,6 +2,28 @@ jQuery(document).ready(function ($) {
     
     
     
+    //make cloning remember select values
+    (function (original) {
+        jQuery.fn.clone = function () {
+          var result           = original.apply(this, arguments),
+              my_textareas     = this.find('textarea').add(this.filter('textarea')),
+              result_textareas = result.find('textarea').add(result.filter('textarea')),
+              my_selects       = this.find('select').add(this.filter('select')),
+              result_selects   = result.find('select').add(result.filter('select'));
+      
+          for (var i = 0, l = my_textareas.length; i < l; ++i) $(result_textareas[i]).val($(my_textareas[i]).val());
+          for (var i = 0, l = my_selects.length;   i < l; ++i) {
+            for (var j = 0, m = my_selects[i].options.length; j < m; ++j) {
+              if (my_selects[i].options[j].selected === true) {
+                result_selects[i].options[j].selected = true;
+              }
+            }
+          }
+          return result;
+        };
+      }) (jQuery.fn.clone);
+
+
     
     
     //selectively hide and show integrations depending on selection
@@ -137,9 +159,62 @@ jQuery(document).ready(function ($) {
         if(activeTab == "Boards "){
             runBoardSaveRoutine();
         }
-        
-  
-        
+
+        if(activeTab == "Idea Form "){
+
+            //first lets check if all the names are unique before we do anything
+            //lets store an array which contains all the titles
+            var allTitles = [];
+            var duplicateFound = false;
+
+            $('#form-settings-container > li').each(function () {
+                //get title
+                var title = $(this).find('.form-setting-name').val();
+                // console.log(title);
+
+                if($.inArray(title, allTitles) !== -1 ){
+                    duplicateFound = true; 
+                    return false;  
+                } else {
+                    allTitles.push(title);
+                }
+
+            }); 
+            
+            if(duplicateFound == true){
+
+                //hide existing dialog
+                $('.ui-dialog').hide();
+                        
+                function myalert(title, text) {
+                var div = $('<div>').html(text).dialog({
+                    title: title,
+                    closeOnEscape: true,
+                    modal: true,
+                    close: function() {
+                        $(this).dialog('destroy').remove();
+                    },
+
+                    buttons: [{
+                        text: "Close",
+                        click: function() {
+                            $(this).dialog('destroy').remove();
+                        }}   
+                        ]
+                    })
+                };
+
+                myalert($('#dialog-duplicate-form-setting-found').attr('data'), '');
+
+
+                return false; 
+            } else {
+                runFormSaveRoutine();    
+            }
+
+ 
+        }
+          
         
         $('<div class="notice notice-warning is-dismissible settings-loading-message"><p><i class="fa fa-spinner" aria-hidden="true"></i> Please wait while we save the settings...</p></div>').insertAfter('.ideapush-save-all-settings-button');
 
@@ -157,7 +232,7 @@ jQuery(document).ready(function ($) {
                 }, 3000);
                 
                 //if the page is the integrations tab refresh the page so that we can see the connector finalisation button
-                if(activeTab == "Integrations "){
+                if(activeTab == "Integrations " || activeTab == "Idea Form "){
                     location.reload();
                 }
 
@@ -229,7 +304,7 @@ jQuery(document).ready(function ($) {
                     
                     
                     //lets push the line item into the ul
-                    $( "#board-settings" ).append( createBoardSettingLineItem(response,boardName,100,'Yes','Yes','Yes','Yes','Yes','Yes','No','No','-1','-1','No','Everyone','-1','No','Most Votes',currentDate,currentTime,'Create as many ideas by [expiry] ([expiry-countdown]) and win.','The winner is [winner-name] with [win-number]','Global'));
+                    $( "#board-settings" ).append( createBoardSettingLineItem(response,boardName,100,'Yes','Yes','Yes','Yes','Yes','Yes','No','No','-1','-1','No','Everyone','-1','No','Most Votes',currentDate,currentTime,'Create as many ideas by [expiry] ([expiry-countdown]) and win.','The winner is [winner-name] with [win-number]','Global','Default'));
                     
                     //hide and show challenge fields
                     hideAndShowChallengeFields();
@@ -279,7 +354,7 @@ jQuery(document).ready(function ($) {
     
     
     
-    function createBoardSettingLineItem(termId,boardName,voteThreshold,holdIdeas,comments,tags,attachments,boardTitle,voteTarget,guestAccess,downVoting,maxVotes,maxIdeas,hideFromSearch,showTo,pagination,enableChallenge,challengeVictory,challengeDate,challengeTime,challengeMessage,challengeVictoryMessage,tagScope){
+    function createBoardSettingLineItem(termId,boardName,voteThreshold,holdIdeas,comments,tags,attachments,boardTitle,voteTarget,guestAccess,downVoting,maxVotes,maxIdeas,hideFromSearch,showTo,pagination,enableChallenge,challengeVictory,challengeDate,challengeTime,challengeMessage,challengeVictoryMessage,tagScope,fieldSettings){
         
         function selectElement(defaultValue,selectClass,values){
             
@@ -493,8 +568,21 @@ jQuery(document).ready(function ($) {
                     listItem += '<td><label>Tag Scope</label></td>';
                     listItem += selectElement(tagScope,'tag-scope-select',['Global','Board']);
                     listItem += '</tr>';
+
+                    //field settings
+                    var fieldSettingsData = $('#idea-push-form-settings').attr('data');
+                    var fieldSettingsDataToArray = fieldSettingsData.split('|');
+
+                    fieldSettingsDataToArray = fieldSettingsDataToArray.filter(function(e){return e}); 
+
+                    listItem += '<tr class="field-settings">';
+                    listItem += '<td><label>Field Setting</label></td>';
+                    listItem += selectElement(fieldSettings,'field-settings-select',fieldSettingsDataToArray);
+                    listItem += '</tr>';
                     
                 }
+
+                
                     
         
         
@@ -628,6 +716,7 @@ jQuery(document).ready(function ($) {
             var challengeMessage = $(this).find('.challenge-message-input').val();
             var challengeVictoryMessage = $(this).find('.challenge-victory-message-input').val();
             var tagScope = $(this).find('.tag-scope-select option:selected').text();
+            var fieldSettings = $(this).find('.field-settings-select option:selected').text();
             
             
             
@@ -641,7 +730,7 @@ jQuery(document).ready(function ($) {
             
             
             
-            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'|'+pagination+'|'+enableChallenge +'|'+challengeVictory+'|'+challengeDate +'|'+challengeTime+'|'+challengeMessage+'|'+challengeVictoryMessage+'|'+tagScope+'||';
+            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'|'+pagination+'|'+enableChallenge +'|'+challengeVictory+'|'+challengeDate +'|'+challengeTime+'|'+challengeMessage+'|'+challengeVictoryMessage+'|'+tagScope+'|'+fieldSettings+'||';
             
             data += singleBoardSetting;
             
@@ -665,6 +754,147 @@ jQuery(document).ready(function ($) {
         });
           
     }
+
+
+
+    function runFormSaveRoutine(){
+
+        //console.log('the save routine was ran');
+
+        //store the setting in this variable
+        var data = '';
+
+        $('#form-settings-container > li').each(function () {
+
+            //console.log('I was ran');
+
+            //get the name
+            var name = $(this).find('.form-setting-name').val();
+
+            //get the standard settings
+            var formTitle = $(this).find('.form-title').val();
+            var ideaTitle = $(this).find('.idea-title').val();
+            var ideaDescription = $(this).find('.idea-description').val();
+            var ideaTags = $(this).find('.idea-tags').val();
+            var ideaAttachment = $(this).find('.idea-attachment').val();
+            var submitButton = $(this).find('.submit-button').val();
+            var submitIdeaButton = $(this).find('.submit-idea-button').val();
+
+            //remove any pipes from values
+            formTitle.replace('|','');
+            ideaTitle.replace('|','');
+            ideaDescription.replace('|','');
+            ideaTags.replace('|','');
+            ideaAttachment.replace('|','');
+            submitButton.replace('|','');
+            submitIdeaButton.replace('|','');
+
+            if(formTitle.length == 0){
+                formTitle = ' ';
+            }
+            if(ideaTitle.length == 0){
+                ideaTitle = ' ';
+            }
+            if(ideaDescription.length == 0){
+                ideaDescription = ' ';
+            }
+            if(ideaTags.length == 0){
+                ideaTags = ' ';
+            }
+            if(ideaAttachment.length == 0){
+                ideaAttachment = ' ';
+            }
+            if(submitButton.length == 0){
+                submitButton = ' ';
+            }
+            if(submitIdeaButton.length == 0){
+                submitIdeaButton = ' ';
+            }
+
+            
+            //create output
+            data += '||||'+name;
+            data += '|||';
+            data += formTitle + '||';
+            data += ideaTitle + '||';
+            data += ideaDescription + '||';
+            data += ideaTags + '||';
+            data += ideaAttachment + '||';
+            data += submitButton + '||';
+            data += submitIdeaButton;
+            data += '|||';
+
+            //only do if pro options found
+            if($(this).find('.form-setting-pro-options').length){
+
+                var amountOfRows = $(this).find('.form-setting-pro-options li').length;
+
+                //get custom settings
+                $(this).find('.form-setting-pro-options li').each(function (index,element) {
+
+                    var fieldType = $(this).find('.custom-field-type').val();
+                    var fieldName = $(this).find('.custom-field-name').val();
+                    var fieldOptions = $(this).find('.custom-field-options').val();
+                    var fieldRequired = $(this).find('.custom-field-required').val();
+
+                    //remove any pipes in options        
+                    fieldName.replace('|','');
+                    fieldOptions.replace('|','');
+
+
+                    
+                    var errors = false;
+
+                    if(fieldName.length < 1){
+                        errors = true;
+                    }
+
+                    if(  (fieldType == 'select' || fieldType == 'radio' || fieldType == 'checkbox') && fieldOptions.length < 1 ){
+                        errors = true;
+                    }
+                    
+
+                    if(fieldOptions.length < 1){
+                        fieldOptions = ' ';
+                    }
+
+                    //console.log(errors);
+
+
+                    if(errors == false){
+                        
+                        if(index === (amountOfRows - 1)){
+                            console.log('last row found');
+                            data += fieldType+'|'+fieldName+'|'+fieldOptions+'|'+fieldRequired;
+                        } else {
+                            data += fieldType+'|'+fieldName+'|'+fieldOptions+'|'+fieldRequired+'||';
+                        }
+
+                    }
+
+
+                    
+
+                }); 
+
+                
+            } else {
+                data += ' ';    
+            }
+ 
+        });    
+
+        //if string contain 6 pipes make it 4
+        //data = data.replace("||||||","||||");
+
+        $('#idea_push_form_settings').val(data);
+
+  
+    }
+
+
+
+
     
     
     
@@ -688,7 +918,7 @@ jQuery(document).ready(function ($) {
             
             if(furtherSplit[0].length > 0){
             
-                dataToAppend += createBoardSettingLineItem(furtherSplit[0],furtherSplit[1],furtherSplit[2],furtherSplit[3],furtherSplit[4],furtherSplit[5],furtherSplit[6],furtherSplit[7],furtherSplit[8],furtherSplit[9],furtherSplit[10],furtherSplit[11],furtherSplit[12],furtherSplit[13],furtherSplit[14],furtherSplit[15],furtherSplit[16],furtherSplit[17],furtherSplit[18],furtherSplit[19],furtherSplit[20],furtherSplit[21],furtherSplit[22]);
+                dataToAppend += createBoardSettingLineItem(furtherSplit[0],furtherSplit[1],furtherSplit[2],furtherSplit[3],furtherSplit[4],furtherSplit[5],furtherSplit[6],furtherSplit[7],furtherSplit[8],furtherSplit[9],furtherSplit[10],furtherSplit[11],furtherSplit[12],furtherSplit[13],furtherSplit[14],furtherSplit[15],furtherSplit[16],furtherSplit[17],furtherSplit[18],furtherSplit[19],furtherSplit[20],furtherSplit[21],furtherSplit[22],furtherSplit[23]);
             }
             
         }
@@ -1028,7 +1258,135 @@ jQuery(document).ready(function ($) {
         
     }
     hideAndShowChallengeFields();
+
+
+
+
+
+
+
+
+    //on form settings delete, delete the list item
+    $('.wrap').on("click",".delete-form-settings",function(event) {
+        event.preventDefault();
+
+        var deleteFormSetting = $(this);
+        
+        //hide existing dialog
+        $('.ui-dialog').hide();
+                
+        function myalert(title, text) {
+        var div = $('<div>').html(text).dialog({
+            title: title,
+            closeOnEscape: true,
+            modal: true,
+            close: function() {
+                $(this).dialog('destroy').remove();
+            },
+
+            buttons: [{
+                text: "Yes",
+                click: function() {
+                    deleteFormSetting.parent().parent().parent().remove();
+                    $(this).dialog('destroy').remove();
+                }},{
+                text: "No",
+                click: function() {
+                    $(this).dialog('destroy').remove();
+                },
+                class: 'close-button'
+                }     
+                ]
+            })
+        };
+
+        myalert($('#dialog-delete-form-setting-confirmation').attr('data'), '');
+
+
+    }); 
+    
+    //on form settings edit, toggle the form setting options
+    $('.wrap').on("click",".edit-form-settings",function(event) {
+        event.preventDefault();
+
+        $(this).parent().parent().parent().find('.form-setting-inner-expanded-setting').slideToggle();
+
+    });     
     
     
+    //on form settings duplicate, duplicate the form setting option
+    $('.wrap').on("click",".duplicate-form-settings",function(event) {
+        event.preventDefault();
+
+        var thisListItem = $(this).parent().parent().parent();
+
+        var thisListItemName = thisListItem.find('.form-setting-name').val();
+
+        thisListItem.clone().insertAfter(thisListItem);
+
+        thisListItem.next().find('.form-setting-name').val(thisListItemName+' (copy)');
+        thisListItem.next().find('.form-setting-name').prop('readOnly',false);
+        thisListItem.next().removeClass('default-form-setting');
+
+        //make custom fields sortable
+        $( ".form-setting-pro-options" ).sortable();
+
+    }); 
+
+
+    //on form settings duplicate, duplicate the form setting option
+    $('.wrap').on("click",".add-custom-field",function(event) {
+       
+        event.preventDefault();
+
+        var thisListItem = $(this).parent().parent();
+
+        thisListItem.clone().insertAfter(thisListItem);
+
+        thisListItem.next().find('.custom-field-type').val('text');
+        thisListItem.next().find('.custom-field-name').val('');
+        thisListItem.next().find('.custom-field-options').val('');
+        thisListItem.next().find('.custom-field-type').val('no');
+
+    }); 
+
+
+    //on form settings duplicate, duplicate the form setting option
+    $('.wrap').on("click",".delete-custom-field",function(event) {
+       
+        event.preventDefault();
+
+        $(this).parent().parent().remove();
+
+    }); 
+
+    //make custom fields sortable
+    $( ".form-setting-pro-options" ).sortable();
+
+    //selectively hide and show custom field options
+    function hideAndShowCustomFieldOptions(){
+
+        $('.form-setting-pro-options li').each(function () {
+            
+            if($(this).find('.custom-field-type').val() == 'text' || $(this).find('.custom-field-type').val() == 'textarea'){
+                $(this).find('.custom-field-options-container').hide();
+                $(this).find('.custom-field-required-container').show();
+            } else if($(this).find('.custom-field-type').val() == 'checkbox' || $(this).find('.custom-field-type').val() == 'radio') {
+                $(this).find('.custom-field-options-container').show();
+                $(this).find('.custom-field-required-container').show();
+            } else {
+                $(this).find('.custom-field-options-container').show();
+                $(this).find('.custom-field-required-container').hide();
+            }
+            
+        });
+
+
+    }
+    hideAndShowCustomFieldOptions();
+
+    $( '.wrap' ).on( 'change' ,'.custom-field-type' ,function () {
+        hideAndShowCustomFieldOptions();
+    });    
     
 });

@@ -390,6 +390,46 @@
 
                 $html .= '</span>';
             }
+
+
+            //do custom fields
+            //only do if pro and it is enabled in the settings do it
+            global $ideapush_is_pro;
+            $options = get_option('idea_push_settings');
+
+            if($ideapush_is_pro == "YES" && isset($options['idea_push_show_custom_fields'])){
+
+                $postMeta = get_post_meta($postId,'',true);
+
+                $customFieldBuilder = '';
+
+                foreach($postMeta as $key => $value){
+
+                    //check if key has our special prefix
+                    if(strpos($key, 'ideapush-custom-field-') !== false) {
+
+                        $customFieldBuilder .= '<strong>'.str_replace("ideapush-custom-field-","",$key).':</strong> ';
+                        $customFieldBuilder .= $value[0].', ';
+
+                    }    
+
+                } 
+
+                if(strlen($customFieldBuilder) > 0){
+                    $html .= '<span class="idea-item-custom-fields"><i class="fa fa-list" aria-hidden="true"></i> ';
+                }
+                
+                $customFieldBuilder = rtrim($customFieldBuilder,', ');
+
+                $html .= '<span class="custom-field-content">'.$customFieldBuilder.'</span>';
+
+                $html .= '</span>';
+
+
+            }
+
+
+
         
         $html .= '</div>';
         return $html;

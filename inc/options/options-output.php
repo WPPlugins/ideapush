@@ -546,6 +546,13 @@ function idea_push_settings_init() {
 		'idea_push_submit_idea_button_render', 
 		'idea_form', 
 		'idea_push_idea_form' 
+    );
+    
+    add_settings_field( 
+		'idea_push_form_settings','', 
+		'idea_push_form_settings_render', 
+		'idea_form', 
+		'idea_push_idea_form' 
 	);
     
 //    add_settings_field( 
@@ -892,7 +899,24 @@ function idea_push_idea_form_callback(){
                 
                 
                 <div style="font-weight: 600;" class="notice notice-info inline">
-                    <p><?php _e( 'These options change the settings of the idea submission form used in the front end area of the idea board.', 'ideapush' ); ?></p>
+
+
+                    <p><?php 
+                    
+                    //we will customise this message depending if they are using the pro version or not
+                    global $ideapush_is_pro;
+
+                    if($ideapush_is_pro == "YES"){
+                        $message = 'These options change the settings of the idea submission form used in the front end area of the idea board. You can create multiple form settings and assign them to different boards on the <a class="open-tab" href="#boards">Boards</a> tab under the "Field Setting" option for the board.';
+
+                    } else {
+                        $message = 'These options change the settings of the idea submission form used in the front end area of the idea board.';   
+                    }
+                    
+                    _e($message, 'ideapush' ); 
+                    
+
+                    ?></p>
                 </div>
             </div>
         </td>
@@ -906,6 +930,8 @@ function idea_push_idea_form_callback(){
 
 function idea_push_boards_callback(){
     
+    global $ideapush_is_pro;
+
     //get user roles and put them into a hidden div
     $editable_roles = get_editable_roles();
     
@@ -918,6 +944,31 @@ function idea_push_boards_callback(){
     
     
     echo '<div id="idea-push-user-roles" style="display: none;" data="'.$roleData.'"></div>';
+
+
+    
+    $formSettingData = '';
+
+    //get options
+    $options = get_option('idea_push_settings');
+
+    //get current option
+    $currentOption = $options['idea_push_form_settings'];
+
+    $explodedOptions = explode('||||',$currentOption);
+
+    foreach($explodedOptions as $formSetting){
+
+        $explodedSubOptions = explode('|||',$formSetting);
+
+        $settingName = $explodedSubOptions[0];
+
+        $formSettingData .= $settingName.'|';
+
+    }   
+
+
+    echo '<div id="idea-push-form-settings" style="display: none;" data="'.$formSettingData .'"></div>';
     
     
     ?>
@@ -969,6 +1020,7 @@ function idea_push_boards_callback(){
                 
                 <li><strong><?php _e( 'Pagination Number', 'ideapush' ) ?></strong><?php _e( ' - Choose how many ideas to show per a page. Please set to -1 or 0 if you want to show all ideas in an endless scroll.', 'ideapush' ) ?></li>
                 
+                <?php if($ideapush_is_pro == "YES"){  ?>
                 
                 <li><strong><?php _e( 'Enable Challenge', 'ideapush' ) ?></strong><?php _e( ' - By enabling challenges you can set a time and date which will be the end time/date of your challenge and at this time users won\'t be able to create any more ideas or cast votes. You can also set a victory condition of your challenge. Challenges can be used to incentivise good ideas, voting and idea creation and to work within project deadlines.', 'ideapush' ) ?></li>
                 
@@ -981,9 +1033,17 @@ function idea_push_boards_callback(){
                 <li><strong><?php _e( 'Challenge Message', 'ideapush' ) ?></strong><?php _e( ' - A message that shows above the board describing the challenge. Use the shortcodes [expiry] and [expiry-countdown] to display the date and/or a countdown in your challenge description. This message is hidden once the challenge has expired.', 'ideapush' ) ?></li>
                 
                 <li><strong><?php _e( 'Challenge Vic. Message', 'ideapush' ) ?></strong><?php _e( ' - (Challenge Victory Message) A message that shows once the challenge has expired above the board. Use the shortcodes [winner-name] and [win-number] to display the victor name(s) and the number that they achieved (this could be the amount of aggregated votes, the amount of ideas created or the amount of votes for the winning idea).', 'ideapush' ) ?></li>
+                
+                <?php }  ?>
 
 
                 <li><strong><?php _e( 'Tag Scope', 'ideapush' ) ?></strong><?php _e( ' - If the tag scope is set to "Global" all tags created will be added to the global pool of tags and all suggested tags will come from this global pool of tags (this means that ideas from different boards can belong to the same tag). If the tag scope is set to "board" all tags created will be specific to the board which means suggested tags will also only come from the board. This can be handy if you want the same tag on different boards but they mean different things or having the tag archive page specific to the board topic is important. Please note if the tag scope is set to "Board" all tags created will have the prefix "BoardTag-#-" and this will show in the archive page of the tag.', 'ideapush' ) ?></li>
+
+                <?php if($ideapush_is_pro == "YES"){  ?>
+
+                <li><strong><?php _e( 'Field Setting', 'ideapush' ) ?></strong><?php _e( ' - In the <a class="open-tab" href="#idea_form">Idea Form</a> tab you can create multiple forms which are used to create new ideas. You can select what form to use for your board.', 'ideapush' ) ?></li>
+
+                <?php }  ?>
 
             </ul>
             
@@ -1486,23 +1546,23 @@ function idea_push_custom_css_render() {
 //idea form settings
 
 function idea_push_form_title_render() { 
-    idea_push_settings_code_generator('idea_push_form_title','Form Title','Change the text which appears at the top of the form. If left blank this will be "Push your idea".','text','','','','');  
+    idea_push_settings_code_generator('idea_push_form_title','Form Title','Change the text which appears at the top of the form. If left blank this will be "Push your idea".','text','','','','hidden-row');  
 }
 
 function idea_push_idea_title_render() { 
-    idea_push_settings_code_generator('idea_push_idea_title','Idea Title','Change the placeholder text of the idea title field. If left blank this will be "Idea title".','text','','','','');  
+    idea_push_settings_code_generator('idea_push_idea_title','Idea Title','Change the placeholder text of the idea title field. If left blank this will be "Idea title".','text','','','','hidden-row');  
 }
 
 function idea_push_idea_description_render() { 
-    idea_push_settings_code_generator('idea_push_idea_description','Idea Description','Change the placeholder text of the idea description field. If left blank this will be "Add additional details".','text','','','','');  
+    idea_push_settings_code_generator('idea_push_idea_description','Idea Description','Change the placeholder text of the idea description field. If left blank this will be "Add additional details".','text','','','','hidden-row');  
 }
 
 function idea_push_idea_tags_render() { 
-    idea_push_settings_code_generator('idea_push_idea_tags','Tags Text','Change the placeholder text of the tags field. If left blank this will be "Tags".','text','','','','');  
+    idea_push_settings_code_generator('idea_push_idea_tags','Tags Text','Change the placeholder text of the tags field. If left blank this will be "Tags".','text','','','','hidden-row');  
 }
 
 function idea_push_attachment_text_render() { 
-    idea_push_settings_code_generator('idea_push_attachment_text','Idea Attachment Text','If left blank this will be "Attach image".','text','','','','');  
+    idea_push_settings_code_generator('idea_push_attachment_text','Idea Attachment Text','If left blank this will be "Attach image".','text','','','','hidden-row');  
 }
 
 function idea_push_allowed_file_types_render() { 
@@ -1510,15 +1570,250 @@ function idea_push_allowed_file_types_render() {
 }
 
 function idea_push_submit_button_render() { 
-    idea_push_settings_code_generator('idea_push_submit_button','Submit Button','If left blank this will be "Push".','text','','','','');  
+    idea_push_settings_code_generator('idea_push_submit_button','Submit Button','If left blank this will be "Push".','text','','','','hidden-row');  
 }
 
 function idea_push_submit_idea_button_render() { 
-    idea_push_settings_code_generator('idea_push_submit_idea_button','Submit Idea Button','This button appears on the mobile display and when clicked it displays the new idea form. If left blank this will be "Submit new idea".','text','','','','');  
+    idea_push_settings_code_generator('idea_push_submit_idea_button','Submit Idea Button','This button appears on the mobile display and when clicked it displays the new idea form. If left blank this will be "Submit new idea".','text','','','','hidden-row');  
 }
 
 function idea_push_recaptcha_site_key_render() { 
     idea_push_settings_code_generator('idea_push_recaptcha_site_key','reCAPTCHA Site Key','If you would like to enable Google reCAPTCHA on the registration form please enter in your reCAPTCHA Site Key in this setting. You can get your reCAPTCHA V2 key from <a target="_blank" href="https://www.google.com/recaptcha/admin#list">here</a>. If left blank no reCAPTCHA will be used.','text','','','','');  
+}
+
+function idea_push_form_settings_render() { 
+
+    //get options
+    $options = get_option('idea_push_settings');
+
+    //get current option
+    $currentOption = $options['idea_push_form_settings'];
+
+    //creat container
+    $html = '<tr class="ideapush_settings_row" valign="top"><td scope="row" colspan="2">';
+    $html .= '<ul id="form-settings-container">';
+
+
+
+    function idea_push_form_setting_builder($currentOption){
+
+        $html = '';
+
+        //get the options and split it into chunks
+        $explodedOptions = explode('||||',$currentOption);
+
+
+        //if the values are blank actually make blank
+        function idea_push_replace_blank_value($input){
+            if($input == ' '){
+                return '';    
+            } else {
+                return $input;  
+            }
+        }
+
+
+        foreach($explodedOptions as $formSetting){
+
+            $explodedSubOptions = explode('|||',$formSetting);
+
+            $settingName = $explodedSubOptions[0];
+
+            // print_r($explodedSubOptions);
+            
+
+            if(strlen($settingName)>0){
+
+                if($settingName == 'Default'){
+                    $formSettingClass = 'default-form-setting';
+                } else {
+                    $formSettingClass = '';    
+                }
+
+                $html .= '<li class="form-setting '.$formSettingClass.'">';
+                    $html .= '<div class="form-setting-inner">';
+
+                        if($settingName == 'Default'){
+                            $formSettingNameClass = 'readonly';
+                        } else {
+                            $formSettingNameClass = '';    
+                        }
+
+                        $html .= '<input class="form-setting-name" type="text" value="'.$settingName.'" '.$formSettingNameClass.'>';
+
+                        $html .= '<div class="form-setting-tools">';
+                            $html .= '<i name="Edit Form Setting" class="fa fa-pencil-square-o edit-form-settings" aria-hidden="true"></i>';
+
+                            global $ideapush_is_pro;
+
+                            if($ideapush_is_pro == "YES"){
+                                $html .= '<i name="Duplicate Form Setting" class="fa fa-clone duplicate-form-settings" aria-hidden="true"></i>';
+                            }    
+                            
+                            $html .= '<i name="Delete Form Setting" class="fa fa-trash-o delete-form-settings" aria-hidden="true"></i>';
+                            
+
+
+                        $html .= '</div>';
+
+                $html .= '</div>';
+                $html .= '<div class="form-setting-inner form-setting-inner-expanded-setting">';
+
+                    //standard options
+                    $standardOptions = $explodedSubOptions[1];
+                    $standardOptionsExploded = explode('||',$standardOptions);
+
+                    
+
+                    
+                    $html .= '<strong>Standard Field Labels</strong>';
+
+                    $html .= '<table>';
+
+                        //form title
+                        $html .= '<tr><td>';
+                            $html .= '<label>'.__( 'Form Title', 'ideapush' );
+                            $html .= ' <i class="fa fa-info-circle" aria-hidden="true"></i>';
+                            $html .= '<p class="hidden"><em>'.__( 'Change the text which appears at the top of the form. If left blank this will be "Push your idea".', 'ideapush' ).'</em></p>';
+                            $html .= '</label>';
+                        $html .= '</td>';
+
+                        $html .= '<td>';
+                            $html .= '<input class="form-title" type="text" value="'.idea_push_replace_blank_value($standardOptionsExploded[0]).'">';  
+                        $html .= '</td></tr>';
+
+
+                        //idea title
+                        $html .= '<tr><td>';
+                            $html .= '<label>'.__( 'Idea Title', 'ideapush' );
+                            $html .= ' <i class="fa fa-info-circle" aria-hidden="true"></i>';
+                            $html .= '<p class="hidden"><em>'.__( 'Change the placeholder text of the idea title field. If left blank this will be "Idea title".', 'ideapush' ).'</em></p>';
+                            $html .= '</label>';
+                        $html .= '</td>';
+
+                        $html .= '<td>';
+                            $html .= '<input class="idea-title" type="text" value="'.idea_push_replace_blank_value($standardOptionsExploded[1]).'">';  
+                        $html .= '</td></tr>';
+
+
+
+                        //idea description
+                        $html .= '<tr><td>';
+                            $html .= '<label>'.__( 'Idea Description', 'ideapush' );
+                            $html .= ' <i class="fa fa-info-circle" aria-hidden="true"></i>';
+                            $html .= '<p class="hidden"><em>'.__( 'Change the placeholder text of the idea description field. If left blank this will be "Add additional details".', 'ideapush' ).'</em></p>';
+                            $html .= '</label>';
+                        $html .= '</td>';
+
+                        $html .= '<td>';
+                            $html .= '<input class="idea-description" type="text" value="'.idea_push_replace_blank_value($standardOptionsExploded[2]).'">';  
+                        $html .= '</td></tr>';
+
+                        //idea tags
+                        $html .= '<tr><td>';
+                            $html .= '<label>'.__( 'Tags Text', 'ideapush' );
+                            $html .= ' <i class="fa fa-info-circle" aria-hidden="true"></i>';
+                            $html .= '<p class="hidden"><em>'.__( 'Change the placeholder text of the tags field. If left blank this will be "Tags".', 'ideapush' ).'</em></p>';
+                            $html .= '</label>';
+                        $html .= '</td>';
+
+                        $html .= '<td>';
+                            $html .= '<input class="idea-tags" type="text" value="'.idea_push_replace_blank_value($standardOptionsExploded[3]).'">';  
+                        $html .= '</td></tr>';
+
+                        //idea attachment text
+                        $html .= '<tr><td>';
+                            $html .= '<label>'.__( 'Idea Attachment Text', 'ideapush' );
+                            $html .= ' <i class="fa fa-info-circle" aria-hidden="true"></i>';
+                            $html .= '<p class="hidden"><em>'.__( 'If left blank this will be "Attach image".', 'ideapush' ).'</em></p>';
+                            $html .= '</label>';
+                        $html .= '</td>';
+
+                        $html .= '<td>';
+                            $html .= '<input class="idea-attachment" type="text" value="'.idea_push_replace_blank_value($standardOptionsExploded[4]).'">';  
+                        $html .= '</td></tr>';
+
+                        //submit button
+                        $html .= '<tr><td>';
+                            $html .= '<label>'.__( 'Submit Button', 'ideapush' );
+                            $html .= ' <i class="fa fa-info-circle" aria-hidden="true"></i>';
+                            $html .= '<p class="hidden"><em>'.__( 'If left blank this will be "Push".', 'ideapush' ).'</em></p>';
+                            $html .= '</label>';
+                        $html .= '</td>';
+
+                        $html .= '<td>';
+                            $html .= '<input class="submit-button" type="text" value="'.idea_push_replace_blank_value($standardOptionsExploded[5]).'">';  
+                        $html .= '</td></tr>';
+
+                        //submit idea button
+                        $html .= '<tr><td>';
+                            $html .= '<label>'.__( 'Submit Idea Button', 'ideapush' );
+                            $html .= ' <i class="fa fa-info-circle" aria-hidden="true"></i>';
+                            $html .= '<p class="hidden"><em>'.__( 'This button appears on the mobile display and when clicked it displays the new idea form. If left blank this will be "Submit new idea".', 'ideapush' ).'</em></p>';
+                            $html .= '</label>';
+                        $html .= '</td>';
+
+                        $html .= '<td>';
+                            $html .= '<input class="submit-idea-button" type="text" value="'.idea_push_replace_blank_value($standardOptionsExploded[6]).'">';  
+                        $html .= '</td></tr>';
+
+
+
+                    $html .= '</table>';
+                            
+
+                $html .= '</div>';
+
+                //pro options
+                global $ideapush_is_pro;
+
+                if($ideapush_is_pro == "YES"){
+
+                    $proOptions = $explodedSubOptions[2];
+
+                    $html .= '<div class="form-setting-inner form-setting-inner-expanded-setting">';
+                        $html .= '<strong>Custom Fields</strong>';
+                        $html .= '<ul class="form-setting-pro-options">';
+                           $html .= idea_push_form_settings_pro_options($proOptions);
+                        $html .= '</ul>';
+                    $html .= '</div>';
+                }
+                
+            $html .= '</li>';
+
+            }
+
+        }
+
+        return $html;
+    }
+
+
+    //here we run check whether setting exists or not, if it does use the option and send to function, otherwise create a new string using the existing settings
+    if(isset($currentOption) && strlen($currentOption)>0){
+        $html .= idea_push_form_setting_builder($currentOption);
+    } elseif(isset($options['idea_push_form_title'])) {
+        //build the option from existing settings
+        $oldSettings = '||||Default|||'.$options['idea_push_form_title'].'||'.$options['idea_push_idea_title'].'||'.$options['idea_push_idea_description'].'||'.$options['idea_push_idea_tags'].'||'.$options['idea_push_attachment_text'].'||'.$options['idea_push_submit_button'].'||'.$options['idea_push_submit_idea_button'].'||';
+        
+        $html .= idea_push_form_setting_builder($oldSettings);
+
+    } else {
+        $noSettings = '||||Default||| || || || || || || ||';
+        
+        $html .= idea_push_form_setting_builder($noSettings);
+    }
+
+    
+
+
+
+    $html .= '</ul>';
+    $html .= '</td></tr>';
+
+    echo $html;
+
+    idea_push_settings_code_generator('idea_push_form_settings','Form Settings','','text','','','','hidden-row');  
 }
 
 function idea_push_enable_bot_protection_render() { 

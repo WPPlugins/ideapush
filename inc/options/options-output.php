@@ -1043,6 +1043,9 @@ function idea_push_boards_callback(){
 
                 <li><strong><?php _e( 'Field Setting', 'ideapush' ) ?></strong><?php _e( ' - In the <a class="open-tab" href="#idea_form">Idea Form</a> tab you can create multiple forms which are used to create new ideas. You can select what form to use for your board.', 'ideapush' ) ?></li>
 
+                <li><strong><?php _e( 'Idea Scope', 'ideapush' ) ?></strong><?php _e( ' - If you have enabled idea suggestions in the <a class="open-tab" href="#ideapush_pro">IdeaPush Pro</a> tab then this setting enables you to choose whether suggested ideas are only retrieved from the current board (Board), or whether they are retrieved from all boards (Global).', 'ideapush' ) ?></li>
+
+
                 <?php }  ?>
 
             </ul>

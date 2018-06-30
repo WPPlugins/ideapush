@@ -304,7 +304,7 @@ jQuery(document).ready(function ($) {
                     
                     
                     //lets push the line item into the ul
-                    $( "#board-settings" ).append( createBoardSettingLineItem(response,boardName,100,'Yes','Yes','Yes','Yes','Yes','Yes','No','No','-1','-1','No','Everyone','-1','No','Most Votes',currentDate,currentTime,'Create as many ideas by [expiry] ([expiry-countdown]) and win.','The winner is [winner-name] with [win-number]','Global','Default'));
+                    $( "#board-settings" ).append( createBoardSettingLineItem(response,boardName,100,'Yes','Yes','Yes','Yes','Yes','Yes','No','No','-1','-1','No','Everyone','-1','No','Most Votes',currentDate,currentTime,'Create as many ideas by [expiry] ([expiry-countdown]) and win.','The winner is [winner-name] with [win-number]','Global','Default','Board'));
                     
                     //hide and show challenge fields
                     hideAndShowChallengeFields();
@@ -354,7 +354,7 @@ jQuery(document).ready(function ($) {
     
     
     
-    function createBoardSettingLineItem(termId,boardName,voteThreshold,holdIdeas,comments,tags,attachments,boardTitle,voteTarget,guestAccess,downVoting,maxVotes,maxIdeas,hideFromSearch,showTo,pagination,enableChallenge,challengeVictory,challengeDate,challengeTime,challengeMessage,challengeVictoryMessage,tagScope,fieldSettings){
+    function createBoardSettingLineItem(termId,boardName,voteThreshold,holdIdeas,comments,tags,attachments,boardTitle,voteTarget,guestAccess,downVoting,maxVotes,maxIdeas,hideFromSearch,showTo,pagination,enableChallenge,challengeVictory,challengeDate,challengeTime,challengeMessage,challengeVictoryMessage,tagScope,fieldSettings,ideaScope){
         
         function selectElement(defaultValue,selectClass,values){
             
@@ -563,7 +563,7 @@ jQuery(document).ready(function ($) {
                     listItem += '<td><textarea class="regular-text challenge-victory-message-input" style="width: 150px;">'+challengeVictoryMessage+'</textarea></td>';
                     listItem += '</tr>';
 
-                    //enable challenge
+                    //tag scope
                     listItem += '<tr class="tag-scope">';
                     listItem += '<td><label>Tag Scope</label></td>';
                     listItem += selectElement(tagScope,'tag-scope-select',['Global','Board']);
@@ -579,6 +579,13 @@ jQuery(document).ready(function ($) {
                     listItem += '<td><label>Field Setting</label></td>';
                     listItem += selectElement(fieldSettings,'field-settings-select',fieldSettingsDataToArray);
                     listItem += '</tr>';
+
+                    //tag scope
+                    listItem += '<tr class="idea-scope">';
+                    listItem += '<td><label>Idea Scope</label></td>';
+                    listItem += selectElement(ideaScope,'idea-scope-select',['Global','Board']);
+                    listItem += '</tr>';
+
                     
                 }
 
@@ -717,20 +724,44 @@ jQuery(document).ready(function ($) {
             var challengeVictoryMessage = $(this).find('.challenge-victory-message-input').val();
             var tagScope = $(this).find('.tag-scope-select option:selected').text();
             var fieldSettings = $(this).find('.field-settings-select option:selected').text();
+            var ideaScope = $(this).find('.idea-scope-select option:selected').text();
+            
+            
+
+            //get current date
+            var today = new Date();
+            var dd = today.getDate();
+            var mm = today.getMonth()+1; 
+            var yyyy = today.getFullYear();
+
+            if(dd<10) 
+            {
+                dd='0'+dd;
+            } 
+
+            if(mm<10) 
+            {
+                mm='0'+mm;
+            } 
+
+            //get current time
+            var currentTime = new Date().toLocaleTimeString('en-US', { hour12: false, hour: "numeric", minute: "numeric"});
+
+            //add default values if no values
+            if(challengeDate == ''){
+                challengeDate = yyyy+'-'+mm+'-'+dd;    
+            }
+
+            if(challengeTime == ''){
+                challengeTime = currentTime;    
+            }
             
             
             
-            
-//            console.log(enableChallenge);
-//            console.log(challengeVictory);
-            
-//            console.log(boardName);
-//            console.log(challengeDate);
-//            console.log(challengeTime);
-            
-            
-            
-            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'|'+pagination+'|'+enableChallenge +'|'+challengeVictory+'|'+challengeDate +'|'+challengeTime+'|'+challengeMessage+'|'+challengeVictoryMessage+'|'+tagScope+'|'+fieldSettings+'||';
+            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'|'+pagination+'|'+enableChallenge +'|'+challengeVictory+'|'+challengeDate +'|'+challengeTime+'|'+challengeMessage+'|'+challengeVictoryMessage+'|'+tagScope+'|'+fieldSettings+'|'+ideaScope+'||';
+
+            console.log(singleBoardSetting);
+
             
             data += singleBoardSetting;
             
@@ -918,7 +949,7 @@ jQuery(document).ready(function ($) {
             
             if(furtherSplit[0].length > 0){
             
-                dataToAppend += createBoardSettingLineItem(furtherSplit[0],furtherSplit[1],furtherSplit[2],furtherSplit[3],furtherSplit[4],furtherSplit[5],furtherSplit[6],furtherSplit[7],furtherSplit[8],furtherSplit[9],furtherSplit[10],furtherSplit[11],furtherSplit[12],furtherSplit[13],furtherSplit[14],furtherSplit[15],furtherSplit[16],furtherSplit[17],furtherSplit[18],furtherSplit[19],furtherSplit[20],furtherSplit[21],furtherSplit[22],furtherSplit[23]);
+                dataToAppend += createBoardSettingLineItem(furtherSplit[0],furtherSplit[1],furtherSplit[2],furtherSplit[3],furtherSplit[4],furtherSplit[5],furtherSplit[6],furtherSplit[7],furtherSplit[8],furtherSplit[9],furtherSplit[10],furtherSplit[11],furtherSplit[12],furtherSplit[13],furtherSplit[14],furtherSplit[15],furtherSplit[16],furtherSplit[17],furtherSplit[18],furtherSplit[19],furtherSplit[20],furtherSplit[21],furtherSplit[22],furtherSplit[23],furtherSplit[24]);
             }
             
         }

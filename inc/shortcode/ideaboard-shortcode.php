@@ -7,6 +7,9 @@ function idea_push_board_shortcode($atts) {
     
     //get is pro
     global $ideapush_is_pro;
+
+    //set a default attribute for board
+    $a = shortcode_atts(array('board' => ''),$atts);
     
     //get query strings
     if(isset($_GET['showing'])){
@@ -20,16 +23,39 @@ function idea_push_board_shortcode($atts) {
     } else {
         $defaultStatus = $options['idea_push_change_open_status'];    
     }
+
+
+
+
     
     if(isset($_GET['tag'])){
         $defaultTag = sanitize_text_field($_GET['tag']);
+
+        //now lets get the tag id from the name
+        //first we are going to check with a board prefix and if this fails get it without
+
+        if($defaultTag == 'All'){
+            $defaultTag = 'all'; 
+        } else {
+
+            if(get_term_by( 'name', $defaultTag, 'tags') == false){
+                $defaultTag = get_term_by( 'name', 'BoardTag-'.$a['board'].'-'.$defaultTag, 'tags');
+            } else {
+                $defaultTag = get_term_by( 'name', $defaultTag, 'tags');
+            }
+    
+            $defaultTag = $defaultTag->term_id;
+
+        }
+
     } else {
         $defaultTag = 'all';    
     }
 
+    
 
-    //set a default attribute for board
-    $a = shortcode_atts(array('board' => ''),$atts);
+
+    
     
     //only do something if the board property is populated
     if(strlen($a['board'])>0){
@@ -185,6 +211,7 @@ function idea_push_board_shortcode($atts) {
                             //fetch header
                             $html .= idea_push_header_render_output($a['board'],'');
 
+
                         $html .= '</div>'; //end header
 
 
@@ -221,21 +248,10 @@ function idea_push_board_shortcode($atts) {
 
                             }    
 
-                            if($defaultTag == 'all' || $defaultTag == 'All'){
-                                $defaultTag = 'all';     
-                            } else {
-                                $defaultTag = $tagMatch;    
-
-                            }
 
                             $html .= idea_push_list_items($boardId,$defaultShowing,$defaultStatus,$defaultTag);
 
                         $html .= '</ul>';
-
-                        //load more
-    //                    $html .= '<a href="#" id="loadMore">Load More</a>';
-
-
 
                     $html .= '</div>';
 
@@ -329,7 +345,6 @@ function idea_push_board_shortcode($atts) {
                 
                 //user profile error
                 $html .= '<div style="display: none;" id="dialog-user-profile-error" data="'.__( 'Please ensure a first and last is completed and your email is a valid email.', 'ideapush' ).'"></div>';
-
 
 
                 return $html;

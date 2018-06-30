@@ -214,71 +214,50 @@ jQuery(document).ready(function ($) {
     });
     
     
-    
-    
-    $('body').on('change', '.ideapush-idea-filter select',function(){
-        var thisSelect = $(this);
-        var nextSelectOption = thisSelect.parent().find('.width_option');
-        var nextSelect = thisSelect.parent().find('.width_select');
-        
- 
-        nextSelectOption.html(
-            thisSelect.find('option:selected').text()
-        );
-        thisSelect.width(nextSelect.width());    
-        
-    });
 
-    
-    
-    function changeFilterSelectWidthsInitial() {
-        var thisSelect = $('.ideapush-sort');
-        var nextSelectOption = thisSelect.parent().find('.width_option');
-        var nextSelect = thisSelect.parent().find('.width_select');
-        
- 
-        nextSelectOption.html(
-            thisSelect.find('option:selected').text()
-        );
-        thisSelect.width(nextSelect.width());
-    }
-    changeFilterSelectWidthsInitial();
-    
-    
-    function changeFilterSelectWidthsInitialTwo() {
-        var thisSelect = $('.ideapush-status-filter');
-        var nextSelectOption = thisSelect.parent().find('.width_option');
-        var nextSelect = thisSelect.parent().find('.width_select');
-        
- 
-        nextSelectOption.html(
-            thisSelect.find('option:selected').text()
-        );
-        thisSelect.width(nextSelect.width());
-    }
-    changeFilterSelectWidthsInitialTwo();
-    
-    function changeFilterSelectWidthsInitialThree() {
-        var thisSelect = $('.ideapush-tags-filter');
-        var nextSelectOption = thisSelect.parent().find('.width_option');
-        var nextSelect = thisSelect.parent().find('.width_select');
-        
- 
-        nextSelectOption.html(
-            thisSelect.find('option:selected').text()
-        );
-        thisSelect.width(nextSelect.width());
-    }
-    changeFilterSelectWidthsInitialThree();
-    
+
 
 
   
     
+    function resizeHeaderSelectItems(thisObj){
+
+        var $this = thisObj;
     
-  
+        // create test element
+        var text = $this.find("option:selected").text();
+        var $test = $("<span>").html(text).css({
+            "font-size": $this.css("font-size"), // ensures same size text
+            "visibility": "hidden"               // prevents FOUC
+        });
+
+
+        // add to parent, get width, and get out
+        $test.appendTo($this.parent());
+        var width = $test.width();
+        $test.remove();
+
+        // set select width
+        $this.width(width + 30); 
+
+    }  
+    
+    function resizeAllHeaderSelect(){
+        resizeHeaderSelectItems($('.ideapush-tags-filter'));
+        resizeHeaderSelectItems($('.ideapush-status-filter'));
+        resizeHeaderSelectItems($('.ideapush-sort'));
+    }
+    
+    //run on start
+    resizeAllHeaderSelect();
+    
+
     
     
+
+
+
+
     
     //search functionality
     $('body').on('keyup', '.ideapush-search-input',function(){
@@ -424,6 +403,7 @@ jQuery(document).ready(function ($) {
         
 //        console.log('I am being triggered');
         commonReOrderAndReRenderingOfIdeas('');
+        resizeAllHeaderSelect();
     
     });
     
@@ -548,6 +528,8 @@ jQuery(document).ready(function ($) {
             
             //call read more
             readMoreFunctionality();
+
+            
             
  
         })
@@ -1166,19 +1148,16 @@ jQuery(document).ready(function ($) {
             
             $('.ideapush-container-idea-header').empty();
             $('.ideapush-container-idea-header').append(data);
-            
 
-            changeFilterSelectWidthsInitial();
-
-            changeFilterSelectWidthsInitialTwo();
-
-            changeFilterSelectWidthsInitialThree();
-   
+            //this seems to be stuffing things up so I need to look at this later
+            resizeAllHeaderSelect();
             
         })
         .fail(function(jqXHR, textStatus, errorThrown) {
         })
         .always(function() {
+
+            
         });
  
     }
@@ -1639,6 +1618,9 @@ jQuery(document).ready(function ($) {
                         
                         commonReOrderAndReRenderingOfIdeas(userID);
                         reRenderHeader('My');
+
+                        
+
                     }
 
                     reRenderForm();

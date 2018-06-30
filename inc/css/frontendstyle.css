@@ -608,7 +608,7 @@ div.tagsinput span.tag a {
     border-radius: 6px;
     padding: 15px 20px;
     /* color: #fff; */
-    margin-bottom: 25px;
+    margin-bottom: 25px !important; 
     position: relative;
     
 }
@@ -880,10 +880,6 @@ content: '';
     display: inline-block;
 }
 
-.suggested-idea {
-    margin-bottom: 20px;
-    
-}
 
 
 .related-ideas-section {

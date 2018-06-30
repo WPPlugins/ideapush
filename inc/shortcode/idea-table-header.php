@@ -2,6 +2,8 @@
 
 function idea_push_header_render_output($boardNumber,$showing){
     
+    global $ideapush_is_pro;
+    
     $individualBoardSetting = idea_push_get_board_settings($boardNumber);
     
     //declare standard variables
@@ -39,7 +41,20 @@ function idea_push_header_render_output($boardNumber,$showing){
     }
     
     if(isset($_GET['tag'])){
+
         $defaultTag = sanitize_text_field($_GET['tag']);
+
+        if($defaultTag == 'All'){
+            $defaultTag = 'all'; 
+        } else {
+            if(get_term_by( 'name', $defaultTag, 'tags') == false){
+                $defaultTag = get_term_by( 'name', 'BoardTag-'.$boardNumber.'-'.$defaultTag, 'tags');
+            } else {
+                $defaultTag = get_term_by( 'name', $defaultTag, 'tags');
+            }
+            $defaultTag = $defaultTag->term_id;
+        }
+
     } else {
         $defaultTag = 'all';    
     }
@@ -80,13 +95,9 @@ function idea_push_header_render_output($boardNumber,$showing){
 
 
 
-        $html .= '</select>
+        $html .= '</select>';
+        
 
-        <select class="width_select">
-         <option class="width_option"></option>
-        </select>
-
-        ';
 
         $html .= ' '.__( 'ideas that are', 'ideapush' );
         $html .= '<select class="ideapush-status-filter">';
@@ -170,12 +181,8 @@ function idea_push_header_render_output($boardNumber,$showing){
     
  
 
-        $html .= '</select>
-        <select class="width_select">
-         <option class="width_option"></option>
-        </select>
-
-        ';
+        $html .= '</select>';
+    
 
         //now conditionally show the tags
         if($showTags == 'Yes'){
@@ -227,15 +234,26 @@ function idea_push_header_render_output($boardNumber,$showing){
                 //lets only grab the top 15 tags otherwise the dropdown will become too big
                 foreach($tagTerms as $tagTerm){
 
-                    if($tagTerm->name == $defaultTag){
+                    //if tag contains BoardTag, remove it from the tag name
+                    if(strpos($tagTerm->name, 'BoardTag-') !== false){
 
-                        $html .= '<option value="'.esc_attr($tagTerm->term_id).'" selected="selected">'.esc_html($tagTerm->name).'</option>';
+                        $positionOfSecondHyphen = strpos($tagTerm->name, '-', strpos($tagTerm->name, '-') + 1);
 
-                        $tagMatch = $tagTerm->term_id;
-
+                        $tagName = substr($tagTerm->name,$positionOfSecondHyphen+1,strlen($tagTerm->name)-$positionOfSecondHyphen);
 
                     } else {
-                        $html .= '<option value="'.esc_attr($tagTerm->term_id).'">'.esc_html($tagTerm->name).'</option>';    
+                        $tagName = $tagTerm->name;
+                    }
+
+
+                    if($tagTerm->term_id == $defaultTag){
+
+                        $html .= '<option value="'.esc_attr($tagTerm->term_id).'" selected="selected">'.esc_html($tagName).'</option>';
+
+                        // $tagMatch = $tagTerm->term_id;
+
+                    } else {
+                        $html .= '<option value="'.esc_attr($tagTerm->term_id).'">'.esc_html($tagName).'</option>';    
 
                     }
 
@@ -244,12 +262,8 @@ function idea_push_header_render_output($boardNumber,$showing){
 
                 }    
 
-            $html .= '</select>
-            <select class="width_select">
-             <option class="width_option"></option>
-            </select>
-
-            ';     
+            $html .= '</select>';
+    
         }
 
     $html .= '</div>';
@@ -258,6 +272,36 @@ function idea_push_header_render_output($boardNumber,$showing){
     $html .= '<div class="ideapush-idea-search">';
         $html .= '<input class="ideapush-search-input" placeholder="Search"><i class="fa fa-search search-icon" aria-hidden="true"></i></input>';
     $html .= '</div>';
+
+
+
+
+    //output suggested tags for pro users
+    //we are going to output this here as that way when new ideas are created those tags can be used in new ideas created
+    //because when we publish an idea we rerender the header
+    //here is where we will output tags
+    if($ideapush_is_pro == 'YES'){
+
+        //we need to get the actual existings tags    
+        $tagScope = $individualBoardSetting[22]; //can be either Board or Global
+
+        if(!isset($tagScope)){
+            $tagScope = 'Global';
+        }
+        
+        //output suggested tags
+        $html .= idea_push_output_suggested_tags($tagScope,$boardId);
+
+        //output suggested tags
+        //temporarily lets make the ideascope 'Board'
+        $ideaScope = $individualBoardSetting[24];
+        if(!isset($ideaScope)){
+            $ideaScope = 'Board';
+        }
+
+        $html .= idea_push_output_suggested_ideas($ideaScope,$boardId);
+
+    }
     
     return $html;
     

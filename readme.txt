@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.6
-* Stable tag: 3.0
+* Stable tag: 3.5
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,22 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 3.5 =
+* Nicer presentation of select items by adjusting the widths better
+* Bug fixes with sharing URL's with custom parameters
+
+= 3.4 =
+* Pro Improvement - significantly faster idea suggestions, and a new board setting to choose the scope of ideas to use for the idea suggestions!
+
+= 3.3 =
+* Pro Improvement - far faster tag suggestions!
+
+= 3.2 =
+* Pro bug fix - fix to multiple boards being created by the plugin when saving settings
+
+= 3.1 =
+* Pro bug fix - Radio field groups now act like radio field groups
 
 = 3.0 =
 * Major pro feature - You can now have multiple form field settings and assign them to each board, you can even add custom fields! For non-pro users the "Idea Form" tab on the plugin settings will take on a different form to allow for this pro feature. This can also be used for GDPR compliance.
@@ -237,6 +253,22 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 3.5 =
+* Nicer presentation of select items by adjusting the widths better
+* Bug fixes with sharing URL's with custom parameters
+
+= 3.4 =
+* Pro Improvement - significantly faster idea suggestions, and a new board setting to choose the scope of ideas to use for the idea suggestions!
+
+= 3.3 =
+* Pro Improvement - far faster tag suggestions!
+
+= 3.2 =
+* Pro bug fix - fix to multiple boards being created by the plugin when saving settings
+
+= 3.1 =
+* Pro bug fix - Radio field groups now act like radio field groups
 
 = 3.0 =
 * Major pro feature - You can now have multiple form field settings and assign them to each board, you can even add custom fields! For non-pro users the "Idea Form" tab on the plugin settings will take on a different form to allow for this pro feature. This can also be used for GDPR compliance.

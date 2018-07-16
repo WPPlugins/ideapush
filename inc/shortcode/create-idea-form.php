@@ -17,10 +17,18 @@ function idea_push_form_render_output($boardNumber){
     $guestAccess = $individualBoardSetting[9];
     $downVoting = $individualBoardSetting[10];
     $formSettings = $individualBoardSetting[23];
-    
-    
+        
     $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
     
+
+    //if not pro set the form settings to the default Default value
+    global $ideapush_is_pro;
+
+    if($ideapush_is_pro !== 'YES'){
+        $formSettings = 'Default';       
+    }
+
+
     //get options
     $options = get_option('idea_push_settings');
 
@@ -40,6 +48,7 @@ function idea_push_form_render_output($boardNumber){
             $customFields = $explodedSubOptions[2];
 
         }
+
     }  
 
 

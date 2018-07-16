@@ -247,7 +247,8 @@
     padding-bottom: 15px;
     font-weight: 300;
     font-size: 24px;
-    display: block;
+    /* display: block; */
+    padding-right: 10px;
 }
 
 .submit-new-idea, .update-user-profile {
@@ -526,6 +527,7 @@
     box-sizing: border-box !important;
     width: 100%;
     font-size: initial;
+    clear: both;
 }
 
 

@@ -128,6 +128,12 @@ function idea_push_form_render_output($boardNumber){
             //check if person is a guest
             if($currentUserId == false){
 
+                global $wp;
+                $currentPage = home_url($wp->request);
+
+                //show login
+                $html .= '<a href="'.wp_login_url($currentPage).'" class="ideapush-login-link">'.__( 'Login', 'ideapush' ).'</a>'; 
+
                 //first name
                 $html .= '<input type="text" class="ideapush-form-first-name" placeholder="'.__( 'First name', 'ideapush' ).'" maxlength="100" required>';     
 
@@ -137,14 +143,7 @@ function idea_push_form_render_output($boardNumber){
                 //email
                 $html .= '<input type="email" class="ideapush-form-email" placeholder="'.__( 'Email', 'ideapush' ).'" maxlength="150" required>'; 
                 
-                
-                
-
             }
-
-
-    
-
 
         }
 

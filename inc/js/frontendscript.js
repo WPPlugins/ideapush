@@ -1603,6 +1603,36 @@ jQuery(document).ready(function ($) {
                     
                     
                 
+                } else if(data == 'DUPLICATE'){
+
+                    //the person already has an account
+
+                    function myalert(title, text) {
+                        var div = $('<div>').html(text).dialog({          
+                            title: title,
+                            closeOnEscape: true,
+                            modal: true,
+                            dialogClass: 'ideapush-dialog',
+                            close: function() {
+                                $(this).dialog('destroy').remove();
+                            },
+    
+                            buttons: [{
+                                text: "Close",
+                                click: function() {
+    
+                                $(this).dialog('destroy').remove();
+    
+                                }}    
+                                ]
+                            })
+                        };
+    
+    
+                        $('.ui-dialog').hide();
+                        myalert($('#dialog-existing-account').attr('data'), ''); 
+
+
                 } else {
                     
                     var returnedData = data.split('|');
@@ -1972,19 +2002,22 @@ jQuery(document).ready(function ($) {
     
     
     
+    if($('.ideapush-container').length){
+        //do page number click
+        jQuery.fn.extend(
+            {
+            scrollTo : function(speed, easing)
+            {
+                return this.each(function()
+                {
+                var targetOffset = $(this).offset().top;
+                $('html,body').animate({scrollTop: targetOffset}, speed, easing);
+                });
+            }
+            });
+
+    }
     
-    //do page number click
-    jQuery.fn.extend(
-    {
-      scrollTo : function(speed, easing)
-      {
-        return this.each(function()
-        {
-          var targetOffset = $(this).offset().top;
-          $('html,body').animate({scrollTop: targetOffset}, speed, easing);
-        });
-      }
-    });
 
     
     

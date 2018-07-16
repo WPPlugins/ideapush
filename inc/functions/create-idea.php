@@ -41,8 +41,13 @@ function idea_push_create_idea(){
     
     if($userId == false){
         $userId = idea_push_create_user_common($firstName,$lastName,$email);    
+
+        if($userId == false){
+            //this means the person is trying to create an account but their email already exists so they switched computers in which case they need to logon
+            echo "DUPLICATE";   
+            wp_die();
+        }
     }
-    
     
     
     

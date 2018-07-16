@@ -4,8 +4,8 @@
 * Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
-* Tested up to: 4.9.6
-* Stable tag: 3.5
+* Tested up to: 4.9.7
+* Stable tag: 3.6
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,10 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 3.6 =
+* Now shows login link for logged out users
+* Now provides suitable error message when someone tries to create an idea on a different computer but uses the same email
 
 = 3.5 =
 * Nicer presentation of select items by adjusting the widths better
@@ -253,6 +257,10 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 3.6 =
+* Now shows login link for logged out users
+* Now provides suitable error message when someone tries to create an idea on a different computer but uses the same email
 
 = 3.5 =
 * Nicer presentation of select items by adjusting the widths better

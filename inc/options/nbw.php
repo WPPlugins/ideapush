@@ -214,6 +214,16 @@
                     }
                 }
 
+                if($plugin->slug == 'wp-roster'){
+                    global $wp_roster_is_pro;
+
+                    if(isset($wp_roster_is_pro) && $wp_roster_is_pro=="YES"){
+                        $class='';   
+                        $buttonText='Learn more';
+                        $ctaLink = 'href="'.$pluginInstallAddress.$plugin->slug.'"';
+                    }
+                }
+
 
 
                 $html .= '<div class="nbw_item '.$class.'">';
@@ -250,6 +260,8 @@
             array('name'=>'IdeaPush Pro','slug'=>'ideapush','description'=>'IdeaPush but with multiple boards and so much more!','cta'=>'https://northernbeacheswebsites.com.au/ideapush-pro/'),   
             
             array('name'=>'WP GoToWebinar Pro','slug'=>'wp-gotowebinar','description'=>'Sell your GoToWebinar\'s via WooCommerce and integrate with CRM and email marketing packages.','cta'=>'https://northernbeacheswebsites.com.au/wp-gotowebinar-pro/'),  
+
+            array('name'=>'WP Roster Pro','slug'=>'wp-roster','description'=>'WP Roster but with advanced notifications, multiple rosters, run sheets and efficiency improvements.','cta'=>'https://northernbeacheswebsites.com.au/wp-roster-pro/'),  
 
             array('name'=>'Pardot to Gravity Forms Connector','slug'=>'pardot-gravityforms-connector','description'=>'Connect Pardot to Gravity Forms with custom field support.','cta'=>'https://northernbeacheswebsites.com.au/pardot-to-gravity-forms-connector/'), 
 

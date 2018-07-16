@@ -36,6 +36,12 @@ function idea_push_create_user_common($firstName,$lastName,$email){
 
     $user_id = wp_insert_user($userdata);
 
+    //if its an error, return false
+    if(is_wp_error( $user_id ) ){
+        return false;
+    }
+
+
     //now add ip meta
     add_user_meta($user_id, 'ip_address', $ipAddress); 
     

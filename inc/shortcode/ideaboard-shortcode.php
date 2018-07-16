@@ -343,6 +343,9 @@ function idea_push_board_shortcode($atts) {
                 //idea limit dialog
                 $html .= '<div style="display: none;" id="dialog-no-idea" data="'.__( 'You have reached your daily idea creation limit or idea creation has been disabled on this board.', 'ideapush' ).'"></div>';
                 
+                //existing account
+                $html .= '<div style="display: none;" id="dialog-existing-account" data="'.__( 'An account already exists with this email, please login to associate the idea with your existing account.', 'ideapush' ).'"></div>';
+                
                 //user profile error
                 $html .= '<div style="display: none;" id="dialog-user-profile-error" data="'.__( 'Please ensure a first and last is completed and your email is a valid email.', 'ideapush' ).'"></div>';
 

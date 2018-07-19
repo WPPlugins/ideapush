@@ -422,14 +422,12 @@ jQuery(document).ready(function ($) {
         if(showing.length > 0){
             var sortFilter = showing;   
         } else {
-            var sortFilter = $('.ideapush-sort option:selected').val();
+            var sortFilter = $('.ideapush-sort').val();
         }
-        var sortFilterName = $('.ideapush-sort option:selected').text();
         
                 
         //status values
-        var statusFilter = $('.ideapush-status-filter option:selected').val();
-        var statusFilterName = $('.ideapush-status-filter option:selected').text();
+        var statusFilter = $('.ideapush-status-filter').val();
         
         //tag values
         //because the tags might now be displayed on the page we need to run this check and set the default to all
@@ -441,25 +439,10 @@ jQuery(document).ready(function ($) {
             var tagFilterName = 'All';     
         }
         
-        //console.log(sortFilter);
-
-        var nonMyValueArray = ["popular", "recent", "trending", "my-voted"];
-
-        //because the my option actually uses the user id as the option value we need to convert this to 'my'
-        if(nonMyValueArray.indexOf(sortFilter) > -1){
-            var queryStringSortValue = sortFilter;  
-        } else {
-            //console.log('I was triggered');
-            var queryStringSortValue = 'my';      
-        }
-        
-
-        
-        
         
         
         //lets change the url query string parameters to make it easier for people to share certain filters
-        var newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?showing='+queryStringSortValue+'&status='+statusFilterName+'&tag='+tagFilterName;
+        var newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?showing='+sortFilter+'&status='+statusFilter+'&tag='+tagFilterName;
         
         window.history.pushState({path:newurl},'',newurl);
         
@@ -545,7 +528,6 @@ jQuery(document).ready(function ($) {
             
             
         });
-        
         
     }
     
@@ -1647,7 +1629,7 @@ jQuery(document).ready(function ($) {
                         //console.log(userID);
                         
                         commonReOrderAndReRenderingOfIdeas(userID);
-                        reRenderHeader('My');
+                        reRenderHeader(userID);
 
                         
 

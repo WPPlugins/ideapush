@@ -14,148 +14,6 @@
         //get board settings
         $boardSettings = idea_push_get_board_settings($boardId);
         
-        //create html holding variable that is returned at the end
-        $html = '';
-        
-        //work out the order
-        if($order=='recent' || $order=='my-voted'){
-            $ideaOrder = 'publish_date';
-            $ideaOrderSort = 'DESC';
-            $metaKey = '';
-        } elseif($order=='popular'){
-            $ideaOrder = 'meta_value_num';
-            $ideaOrderSort = 'DESC';
-            $metaKey = 'votes';
-        } elseif($order=='trending'){
-            //it needs to be sorted by trending
-            
-            
-            //we need to get all posts and loop through them, and for each we need to get the date published and work out the amount of days between them and now and divide this by the votes and then update the post meta
-            
-            //in the arguements we will get status but lets not worry about tags
-            $argsTrending = array(
-                'suppress_filters' => 0,
-                'post_type' => 'idea',
-                'post_status' => 'publish',
-                'posts_per_page' => -1,
-                'tax_query' => array(
-                    "relation" => "AND", // important apparently
-                    array(
-                        'taxonomy' => 'boards',
-                        'field'    => 'term_id',
-                        'terms'    => array($boardId)
-                    ),
-                    array(
-                        'taxonomy' => 'status',
-                        'field'    => 'slug',
-                        'terms'    => array($status)
-                    )
-                )
-            );
-            $ideaPostsTrending = get_posts($argsTrending);
-            
-            $todaysDate = new DateTime('now');
-            
-            foreach($ideaPostsTrending as $ideaPostTrending){
-                
-                $postDate = new DateTime($ideaPostTrending->post_date);
-                
-                $dateDifference = $postDate->diff($todaysDate);
-                
-                //we add plus one do division isn't done by 0 if the post was published today
-                $daysDifference = $dateDifference->format('%a')+1;
-                
-                //get amount of votes
-                $amountOfVotes = get_post_meta($ideaPostTrending->ID, 'votes', true );
-                
-                if(empty($amountOfVotes)){
-                    $amountOfVotes = 0;
-                    
-                    //for good measure lets create a votes score - maybe if someone was to manually delete it from the post or something - but it really show be created when first creating the post via the form
-                    update_post_meta($post_id = $ideaPostTrending->ID, $key = 'votes', $value = 0);
-                    
-                }
-                
-                if($amountOfVotes == 0){
-                    $trendScore = 0;
-                } else {
-                    $trendScore = $amountOfVotes/$daysDifference;   
-                }
-                
-                //lets now update the meta
-                update_post_meta( $post_id = $ideaPostTrending->ID, $key = 'trendscore', $value = $trendScore);
-                
-            }
-            
-            
-            
-            $ideaOrder = 'meta_value';
-            $ideaOrderSort = 'DESC';
-            $metaKey = 'trendscore';
-        } else {
-            //the sort/show is my so the $order is the author ID
-            $ideaOrder = 'publish_date';
-            $ideaOrderSort = 'DESC';
-            $metaKey = '';
-        }
-        
-        
-        
-        
-        
-        
-        
-        if($tag=='all'){
-            $tagQuery = array();
-            $tagQuery = '';
-        } else {
-            $tagQuery = array(
-                    'taxonomy' => 'tags',
-                    'field'    => 'term_id',
-                    'terms'    => array($tag)
-                );     
-        }
-        
-        
-        //lets create the query
-        $args = array(
-            'suppress_filters' => 0,
-            'post_type' => 'idea',
-            'post_status' => 'publish',
-            'orderby' => $ideaOrder,
-            'order' => $ideaOrderSort,
-            'posts_per_page' => -1,
-            'meta_key' => $metaKey,
-            'tax_query' => array(
-                "relation" => "AND", // important apparently
-                array(
-                    'taxonomy' => 'boards',
-                    'field'    => 'term_id',
-                    'terms'    => array($boardId)
-                ),
-                array(
-                    'taxonomy' => 'status',
-                    'field'    => 'slug',
-                    'terms'    => array($status)
-                ),$tagQuery
-            )
-        );
-        
-        if($order !== 'popular' && $order !== 'recent' && $order !== 'trending'){
-            //the order is my so lets add an additional author property to the array
-            $args['author'] = $order;
-            
-        }
-        
-        
-        
-        $ideaPosts = get_posts($args);
-        
-        if(empty($ideaPosts)){
-            return '<li class="idea-item no-ideas-message">'.__('No ideas found matching this criteria','ideapush').'</li>';    
-        }
-        
-        
         $paginationNumber = $boardSettings[15];
         
         //this is used for pagination
@@ -167,11 +25,174 @@
         } else {
             $paginationEnabled = false;    
         }
-        
 
 
+        //create html holding variable that is returned at the end
+        $html = '';
+
+
+        //so we have the variables order, status and tag that we need to contend with, the board id is set in stone
+        //so lets start building our query
+
+        //this is the base query as it should be common for all
+        $args = array(
+            'suppress_filters' => 0,
+            'post_type' => 'idea',
+            'post_status' => 'publish',
+            'posts_per_page' => -1,
+            'tax_query' => array("relation" => "AND",
+            array(
+                'taxonomy' => 'boards',
+                'field'    => 'term_id',
+                'terms'    => array($boardId)
+            )),
+        );
+
+        // var_dump($args);
+
+
+        // echo '<strong>order is:'.$order.' status is:'.$status.' tag is:'.$tag.'</strong>';
+
+        //lets start with the status component of the query
+        //if the status is not show all statuses then lets add the status argument to the query
+        if($status !== 'all-statuses'){
+
+            //get original value
+            $originalValue = $args['tax_query'];
+
+            //length of array
+            $lengthOfArray = count($originalValue);
+
+            $originalValue[$lengthOfArray-1] = array(
+                'taxonomy' => 'status',
+                'field'    => 'slug',
+                'terms'    => array($status)
+            );
+
+            $args['tax_query'] = $originalValue;
+        }
+
+
+
+
+        //now lets deal with the tags
+        if($tag !== 'all'){
+            
+            //get original value
+            $originalValue = $args['tax_query'];
+
+            //length of array
+            $lengthOfArray = count($originalValue);
+
+            //now lets add our array to the end
+            $originalValue[$lengthOfArray-1] = array(
+                'taxonomy' => 'tags',
+                'field'    => 'term_id',
+                'terms'    => array($tag)
+            );
+
+            $args['tax_query'] = $originalValue;
+        }
+
+
+
+
+        //now we have to deal with the order
+        //lets deal with this as a switch statement
+        switch ($order) {
+
+            case "popular":
+                $args['orderby'] = 'meta_value_num';
+                $args['order'] = 'DESC';
+                $args['meta_key'] = 'votes';
+                break;
+
+            case "recent":
+                $args['orderby'] = 'publish_date';
+                $args['order'] = 'DESC';
+                $args['meta_key'] = '';
+                break;
+
+            case "trending":
+            
+                //we need to get all posts and loop through them, and for each we need to get the date published and work out the amount of days between them and now and divide this by the votes and then update the post meta
+                
+                //we can use our existing argument array even though it's not fully finished at this point.
+                $ideaPostsTrending = get_posts($args);
+                
+                $todaysDate = new DateTime('now');
+                
+                foreach($ideaPostsTrending as $ideaPostTrending){
+                    
+                    $postDate = new DateTime($ideaPostTrending->post_date);
+                    
+                    $dateDifference = $postDate->diff($todaysDate);
+                    
+                    //we add plus one do division isn't done by 0 if the post was published today
+                    $daysDifference = $dateDifference->format('%a')+1;
+                    
+                    //get amount of votes
+                    $amountOfVotes = get_post_meta($ideaPostTrending->ID, 'votes', true );
+                    
+                    if(empty($amountOfVotes)){
+                        $amountOfVotes = 0;
+                        
+                        //for good measure lets create a votes score - maybe if someone was to manually delete it from the post or something - but it really show be created when first creating the post via the form
+                        update_post_meta($post_id = $ideaPostTrending->ID, $key = 'votes', $value = 0);
+                        
+                    }
+                    
+                    if($amountOfVotes == 0){
+                        $trendScore = 0;
+                    } else {
+                        $trendScore = $amountOfVotes/$daysDifference;   
+                    }
+                    
+                    //lets now update the meta
+                    update_post_meta( $post_id = $ideaPostTrending->ID, $key = 'trendscore', $value = $trendScore);
+                    
+                }
+
+                $args['orderby'] = 'meta_value';
+                $args['order'] = 'DESC';
+                $args['meta_key'] = 'trendscore';
+                break;
+
+            case "my-voted":
+                $args['orderby'] = 'publish_date';
+                $args['order'] = 'DESC';
+                $args['meta_key'] = '';
+                break;    
+            
+            //its "my" order query
+            default:
+                $args['orderby'] = 'publish_date';
+                $args['order'] = 'DESC';
+                $args['meta_key'] = '';
+                $args['author'] = $order;
+
+        }
+
+        //lets print the array for testing
+        // var_dump($args);
+        // print_r($args);
+
+        //run the query
+        $ideaPosts = get_posts($args);
         
-        //loop through each idea
+        //if there are no posts show an error
+        if(empty($ideaPosts)){
+            return '<li class="idea-item no-ideas-message">'.__('No ideas found matching this criteria','ideapush').'</li>';    
+        }
+        
+        
+
+        /**
+        * 
+        *
+        *
+        * Start looping through each idea
+        */
         foreach($ideaPosts as $ideaPost){
         
              
@@ -195,13 +216,9 @@
 
                     continue;    
                 } 
-
-
             }    
             
-          
-            
-            
+       
             if($paginationEnabled){
                 $html .= '<li data-page="'.ceil($ideaNumber/$paginationNumber).'" class="idea-item hidden-idea">';    
             } else {
@@ -209,6 +226,10 @@
             }    
             
             
+
+                //we need to rename the status variable to the status of the post as oppose to the status sent to the function as we are now enabling all ideas
+                $status = get_post_meta($ideaPost->ID,'current-status',true);
+
             
                 //left side
                 $html .= '<div class="idea-item-left">';
@@ -239,6 +260,9 @@
 
 
                         //get the meta
+
+
+
                         $html .= idea_push_get_idea_meta($ideaPost,$status,$boardSettings);
                         
                 
@@ -266,11 +290,6 @@
                         }
                         
             
-            
-                            
-            
-            
-            
                         $html .= '</div>';
     
                 
@@ -286,9 +305,17 @@
             //add one to the idea number
             $ideaNumber++;
             
-        } //end loop for each post
+        } //end loop for each post idea
         
-        //do pagination
+
+
+
+        /**
+        * 
+        *
+        *
+        * Do pagination
+        */
         if($paginationEnabled){
             
             $amountOfPages = ceil(($ideaNumber-1)/$paginationNumber);
@@ -316,12 +343,8 @@
             $html .= '</li>';    
             
         }
-        
-        
-        
-        
-        return $html;
-        
+  
+        return $html;  
     }
 
     

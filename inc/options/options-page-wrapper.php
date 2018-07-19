@@ -190,7 +190,9 @@ $options = get_option('idea_push_settings');
 
     <?php
 
-    require('nbw.php');  
+    if ( ! function_exists( 'northernbeacheswebsites_information' ) ) {
+        require('nbw.php');  
+    }
 
     echo northernbeacheswebsites_information();
 

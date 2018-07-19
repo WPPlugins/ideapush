@@ -11,23 +11,38 @@ function idea_push_board_shortcode($atts) {
     //set a default attribute for board
     $a = shortcode_atts(array('board' => ''),$atts);
     
+
+
+
+    /**
+    * 
+    *
+    *
+    * Get the query strings and if there are no query strings setting the defaults set another value instead
+    */
+
+
     //get query strings
     if(isset($_GET['showing'])){
         $defaultShowing = sanitize_text_field($_GET['showing']);
     } else {
-        $defaultShowing = 'Popular';    
+        $defaultShowing = 'popular';    
     }
+
+
+
+
+
+
+
+
     
     if(isset($_GET['status'])){
         $defaultStatus = sanitize_text_field($_GET['status']);
     } else {
-        $defaultStatus = $options['idea_push_change_open_status'];    
+        $defaultStatus = 'open';    
     }
 
-
-
-
-    
     if(isset($_GET['tag'])){
         $defaultTag = sanitize_text_field($_GET['tag']);
 
@@ -53,6 +68,16 @@ function idea_push_board_shortcode($atts) {
     }
 
     
+
+
+
+
+
+
+
+
+
+
 
 
     
@@ -209,7 +234,7 @@ function idea_push_board_shortcode($atts) {
                             
 
                             //fetch header
-                            $html .= idea_push_header_render_output($a['board'],'');
+                            $html .= idea_push_header_render_output($a['board'],$defaultShowing);
 
 
                         $html .= '</div>'; //end header
@@ -217,37 +242,6 @@ function idea_push_board_shortcode($atts) {
 
                         //dynamic data
                         $html .= '<ul class="dynamic-idea-listing" data="'.esc_attr($boardId).'">';
-
-                            //here is where we call the standard function which gets the post according to the criteria set in the header
-                            if($defaultShowing == "Popular" || $defaultShowing == "Recent" || $defaultShowing == "Trending" || $defaultShowing == "My Voted"){
-
-                                $defaultShowing = str_replace(" ","-",strtolower($defaultShowing));
-
-                            } else {
-                                //get current user
-                                $defaultShowing = $currentUserId;
-                            }
-
-
-
-                            if(isset($_GET['status'])){
-                                $defaultStatus = sanitize_text_field($_GET['status']);
-                            } else {
-                                $defaultStatus = $options['idea_push_change_open_status'];    
-                            }
-
-
-
-                            if($defaultStatus == $options['idea_push_change_open_status']){
-                                $defaultStatus = 'open';     
-                            } else {
-
-                                global $idea_push_the_value_of_the_status;    
-
-                               $defaultStatus = $idea_push_the_value_of_the_status;
-
-                            }    
-
 
                             $html .= idea_push_list_items($boardId,$defaultShowing,$defaultStatus,$defaultTag);
 
@@ -313,8 +307,6 @@ function idea_push_board_shortcode($atts) {
 
                 //reviewed dialog
                 $html .= '<div style="display: none;" id="dialog-idea-reviewed" data="'.__( 'Your idea has been submitted and will be reviewed soon', 'ideapush' ).'"></div>';
-
-
 
                 //recaptcha fail dialog
                 $html .= '<div style="display: none;" id="dialog-recaptcha-fail" data="'.__( 'Please make sure the reCAPTCHA is validated and all fields are completed', 'ideapush' ).'"></div>';

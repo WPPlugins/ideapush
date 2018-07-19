@@ -26,18 +26,13 @@ function idea_push_header_render_output($boardNumber,$showing){
     $options = get_option('idea_push_settings');
     
     //get query strings
-    if(isset($_GET['showing'])){
-        $defaultShowing = sanitize_text_field($_GET['showing']);
-    } elseif(strlen($showing) > 0){
-        $defaultShowing = $showing;    
-    } else {
-        $defaultShowing = 'popular';    
-    }
-    
+    //showing
+    $defaultShowing = $showing;   
+        
     if(isset($_GET['status'])){
         $defaultStatus = sanitize_text_field($_GET['status']);
     } else {
-        $defaultStatus = $options['idea_push_change_open_status'];    
+        $defaultStatus = 'open';    
     }
     
     if(isset($_GET['tag'])){
@@ -67,18 +62,15 @@ function idea_push_header_render_output($boardNumber,$showing){
     $html .= '<div class="ideapush-idea-filter">';
 
         $html .= __( 'Showing', 'ideapush' );
-        $html .= '<select class="ideapush-sort">';
-
+        $html .= '<select data-user-id="'.$currentUserId.'" class="ideapush-sort">';
 
 
             function idea_push_check_default_showing($optionValue,$defaultShowing){
-
                 if($optionValue == $defaultShowing){
                     return 'selected="selected"';
                 } else {
                     return '';
                 }
-
             }
 
 
@@ -88,7 +80,7 @@ function idea_push_header_render_output($boardNumber,$showing){
 
             //only show this option if logged in
             if($currentUserId !== false){
-                $html .= '<option value="'.$currentUserId.'" '.idea_push_check_default_showing('my',$defaultShowing).'>'.__( 'My', 'ideapush' ).'</option>';
+                $html .= '<option value="'.$currentUserId.'" '.idea_push_check_default_showing($currentUserId,$defaultShowing).'>'.__( 'My', 'ideapush' ).'</option>';
                 
                 $html .= '<option value="my-voted" '.idea_push_check_default_showing('my-voted',$defaultShowing).'>'.__( 'My Voted', 'ideapush' ).'</option>';
             }
@@ -99,89 +91,61 @@ function idea_push_header_render_output($boardNumber,$showing){
         
 
 
+
+
+
+
+
+
+
+
+
+
+
         $html .= ' '.__( 'ideas that are', 'ideapush' );
         $html .= '<select class="ideapush-status-filter">';
 
     
             //declare the standard statuses    
-            $statusOptions = array('open','reviewed','approved','declined','in-progress','completed');
-            
-    
-            //lets remove statuses if elected in the settings
-            if(isset($options['idea_push_disable_approved_status'])){
-                $key = array_search('approved',$statusOptions); 
-                unset($statusOptions[$key]);
-            }
-    
-            if(isset($options['idea_push_disable_declined_status'])){
-                $key = array_search('declined',$statusOptions); 
-                unset($statusOptions[$key]);
-            }
-    
-            if(isset($options['idea_push_disable_inprogress_status'])){
-                $key = array_search('in-progress',$statusOptions); 
-                unset($statusOptions[$key]);
-            }
-    
-            if(isset($options['idea_push_disable_completed_status'])){
-                $key = array_search('completed',$statusOptions); 
-                unset($statusOptions[$key]);
-            }
-            
-    
-    
-            //here we are going to see if theres settings saying these statuses need to be renamed
-            //common function to check setting and return either default or setting
-            function idea_push_check_status_names($statusOption,$defaultName){
-                
-                $options = get_option('idea_push_settings');
-                
-                $statusOption = str_replace("-","_",$statusOption);
-                
-                $statusRenameSetting = $options['idea_push_change_'.$statusOption.'_status'];
-                
-                if(strlen($statusRenameSetting)>0){
-                    return $statusRenameSetting;
+            $statusOptions = array('open','reviewed','approved','declined','in-progress','completed','all-statuses');
+     
+            foreach($statusOptions as $statusOption){
+
+                //replace the dash for the underscore for the settings lookup
+                $statusOptionSetting = str_replace('-','_',$statusOption);
+
+                //lets get the translated name of the status
+                $translatedStatusName = $options['idea_push_change_'.$statusOptionSetting.'_status'];
+
+                if(isset($translatedStatusName) && strlen($translatedStatusName) > 0){
+                    $translatedStatusName = $translatedStatusName;   
                 } else {
-                    return $defaultName; 
-                }   
-            } 
-    
-    
-            function idea_push_check_default_status($optionValue,$defaultStatus,$actualOptionValue){
-
-                if($optionValue == $defaultStatus){
-
-                    global $idea_push_the_value_of_the_status;
-
-                    $idea_push_the_value_of_the_status = $actualOptionValue;
-
-
-                    return 'selected="selected"';
-
-                } else {
-                    return '';
+                    //replace dashes with spaces
+                    $translatedStatusName = str_replace('-',' ',$statusOption);
+                    $translatedStatusName = ucwords($translatedStatusName);
                 }
 
+                //check if disabled
+                if(!isset($options['idea_push_disable_'.$statusOptionSetting.'_status'])){
+                    //check if the item is selected
+                    if($statusOption == $defaultStatus){
+                        $html .= '<option value="'.$statusOption.'" selected="selected">'.esc_html($translatedStatusName).'</option>';
+                    } else {
+                        $html .= '<option value="'.$statusOption.'">'.esc_html($translatedStatusName).'</option>'; 
+                    }
+                }
+    
             }
-    
-    
-    
-            //now lets cycle through each item in the array
-            foreach($statusOptions as $statusOption){
-                
-                $statusDisplayName = ucwords(str_replace("-"," ",$statusOption));
-                
-                $translatedName = idea_push_check_status_names($statusOption,$statusDisplayName);
-                
-                $optionSelected = idea_push_check_default_status($translatedName,$defaultStatus,$statusOption);
-                
-                $html .= '<option value="'.$statusOption.'" '.$optionSelected.'>'.esc_html($translatedName).'</option>';       
-            }
-    
- 
-
+          
         $html .= '</select>';
+
+
+
+
+
+
+
+
     
 
         //now conditionally show the tags

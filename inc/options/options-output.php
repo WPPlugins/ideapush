@@ -396,6 +396,7 @@ function idea_push_settings_init() {
 		'statuses'
 	);
 
+    //translate statuses
 	add_settings_field( 
 		'idea_push_change_open_status','', 
 		'idea_push_change_open_status_render', 
@@ -435,8 +436,18 @@ function idea_push_settings_init() {
 		'idea_push_change_completed_status_render', 
 		'statuses', 
 		'idea_push_statuses' 
-	);
+    );
+
+    add_settings_field( 
+		'idea_push_change_all_statuses_status','', 
+		'idea_push_change_all_statuses_status_render', 
+		'statuses', 
+		'idea_push_statuses' 
+    );
     
+
+
+    //diable statuses
     add_settings_field( 
 		'idea_push_disable_approved_status','', 
 		'idea_push_disable_approved_status_render', 
@@ -452,8 +463,8 @@ function idea_push_settings_init() {
 	);
     
     add_settings_field( 
-		'idea_push_disable_inprogress_status','', 
-		'idea_push_disable_inprogress_status_render', 
+		'idea_push_disable_in_progress_status','', 
+		'idea_push_disable_in_progress_status_render', 
 		'statuses', 
 		'idea_push_statuses' 
 	);
@@ -461,6 +472,13 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_disable_completed_status','', 
 		'idea_push_disable_completed_status_render', 
+		'statuses', 
+		'idea_push_statuses' 
+    );
+    
+    add_settings_field( 
+		'idea_push_disable_all_statuses_status','', 
+		'idea_push_disable_all_statuses_status_render', 
 		'statuses', 
 		'idea_push_statuses' 
 	);
@@ -850,7 +868,7 @@ function idea_push_ideapush_support_callback(){
 
                     <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'How can I change the status or filter shown on the board by default?', 'ideapush' ); ?></h3>
                     <div>
-                        <?php _e( 'It is possible to change this by adding a query string to your URL. For example: <strong>https://yourwebsites.com/yourpage/?showing=Popular&status=Reviewed&tag=All</strong>. Just replace "Reviewed" with your desired status name or "Popular" with your desired filter and obviously change the domain and page to your actual domain and board page. You can now put this URL into your WordPress menu if you wanted to by adding a custom URL to the menu.', 'ideapush' ); ?> 
+                        <?php _e( 'It is possible to change this by adding a query string to your URL. For example: <strong>https://yourwebsites.com/yourpage/?showing=popular&status=reviewed&tag=All</strong>. Just replace "reviewed" with your desired status name or "popular" with your desired filter and obviously change the domain and page to your actual domain and board page. You can now put this URL into your WordPress menu if you wanted to by adding a custom URL to the menu or you can update your page slug to this URL. Also to get this customised URL more easily when you change any of the filters on your board display you will notice the URL will change so you can simply copy and paste this value into your menu or page slug.', 'ideapush' ); ?> 
                     </div>
 
                     <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'Links appear to be broken for some reason, how can I fix this?', 'ideapush' ); ?></h3>
@@ -1552,6 +1570,10 @@ function idea_push_change_completed_status_render() {
     idea_push_settings_code_generator('idea_push_change_completed_status','Change Completed Status Name','If you leave this blank the default "Completed" status will be used.','text','','','','');  
 }
 
+function idea_push_change_all_statuses_status_render() { 
+    idea_push_settings_code_generator('idea_push_change_all_statuses_status','Change All Statuses Name','If you leave this blank the default "All Statuses" status will be used.','text','','','','');  
+}
+
 
 //design settings
 function idea_push_primary_link_colour_render() {                                     idea_push_settings_code_generator('idea_push_primary_link_colour','Primary Colour of Links','It is advised not to pick white as otherwise certain user interface elements will be hidden!','color','#dd3333','','','tooltipcolors');   
@@ -1868,16 +1890,24 @@ function idea_push_hide_admin_notice_render() {
 
 
 
-function idea_push_disable_approved_status_render() {                                     idea_push_settings_code_generator('idea_push_disable_approved_status','Disable the approved status','','checkbox','','','','');   
+function idea_push_disable_approved_status_render() {                                     
+    idea_push_settings_code_generator('idea_push_disable_approved_status','Disable the approved status','','checkbox','','','','');   
 }
 
-function idea_push_disable_declined_status_render() {                                     idea_push_settings_code_generator('idea_push_disable_declined_status','Disable the declined status','','checkbox','','','','');   
+function idea_push_disable_declined_status_render() {                                     
+    idea_push_settings_code_generator('idea_push_disable_declined_status','Disable the declined status','','checkbox','','','','');   
 }
 
-function idea_push_disable_inprogress_status_render() {                                     idea_push_settings_code_generator('idea_push_disable_inprogress_status','Disable the in progress status','','checkbox','','','','');   
+function idea_push_disable_in_progress_status_render() {                                     
+    idea_push_settings_code_generator('idea_push_disable_in_progress_status','Disable the in progress status','','checkbox','','','','');   
 }
 
-function idea_push_disable_completed_status_render() {                                     idea_push_settings_code_generator('idea_push_disable_completed_status','Disable the completed status','','checkbox','','','','');   
+function idea_push_disable_completed_status_render() {                                     
+    idea_push_settings_code_generator('idea_push_disable_completed_status','Disable the completed status','','checkbox','','','','');   
+}
+
+function idea_push_disable_all_statuses_status_render() {                                     
+    idea_push_settings_code_generator('idea_push_disable_all_statuses_status','Disable the all statuses status','','checkbox','','','','');   
 }
 
 

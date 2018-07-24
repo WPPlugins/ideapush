@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.7
-* Stable tag: 3.8
+* Stable tag: 3.9
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 3.9 =
+* Removal of debug info
 
 = 3.8 =
 * Now you show all statuses in the main idea listing!
@@ -265,6 +268,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 3.9 =
+* Removal of debug info
 
 = 3.8 =
 * Now you show all statuses in the main idea listing!

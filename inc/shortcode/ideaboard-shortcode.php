@@ -160,30 +160,30 @@ function idea_push_board_shortcode($atts) {
                 //lets output some css
                 $html .= '<style>
 
-                .ideapush-container i {color: '.$primaryColor.';}
 
-                .ideapush-container a {color: '.$primaryColor.';}
-
-                .submit-new-idea,.submit-new-idea:hover,.submit-new-idea:focus, .update-user-profile,.update-user-profile:hover,.update-user-profile:focus   {background: '.$primaryColor.' !important;}
+                .ideapush-container i, .ideapush-container a, .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover, .ideapush-dialog .close-button, .ideapush-dialog-image .close-button, .idea-page-number.active,.idea-page-number:hover
+                {color: '.$primaryColor.';}
 
 
-                
-        
-                .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover {color: '.$primaryColor.'; border-color: '.$primaryColor.';}
 
-                .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus  {background: '.$primaryColor.'; border-color: '.$primaryColor.';}
 
-                .ideapush-dialog .close-button, .ideapush-dialog-image .close-button {color: '.$primaryColor.'; border-color: '.$primaryColor.';}
+                .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover, .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus, .ideapush-dialog .close-button, .ideapush-dialog-image .close-button, .idea-page-number.active,.idea-page-number:hover, .ideapush-container .challenge-message-box
+                {border-color: '.$primaryColor.';}
 
-                .admin-star-outer,.admin-star-outer-large {background: '.$primaryColor.';}
-                
-                .create-idea-form-reveal,.create-idea-form-reveal:hover,.create-idea-form-reveal:focus {background: '.$primaryColor.';}
-                
-                
-                .idea-page-number.active,.idea-page-number:hover {color: '.$primaryColor.'; border-color: '.$primaryColor.';} 
-                
-                
-                .ideapush-container .challenge-message-box {border-color: '.$primaryColor.'; background-color: '.$primaryColor.';}
+
+
+                .submit-new-idea,.submit-new-idea:hover,.submit-new-idea:focus, .update-user-profile,.update-user-profile:hover,.update-user-profile:focus, .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus, .admin-star-outer,.admin-star-outer-large, .create-idea-form-reveal,.create-idea-form-reveal:hover,.create-idea-form-reveal:focus, .ideapush-container .challenge-message-box
+                {background-color: '.$primaryColor.';}
+
+                .alertify .cancel
+                {color: '.$primaryColor.' !important;}
+
+                .alertify .ok, .alertify .cancel
+                {border-color: '.$primaryColor.' !important;}
+
+                .alertify .ok
+                {background-color: '.$primaryColor.' !important;}
+
 
                 </style>';
 

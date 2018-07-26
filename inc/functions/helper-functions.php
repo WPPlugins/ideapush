@@ -163,7 +163,7 @@ function idea_push_get_ip_address(){
 
 
 
-
+//returns user id if logged in or returns false if logged out
 function idea_push_check_if_non_logged_in_user_is_guest(){
     
     

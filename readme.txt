@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.7
-* Stable tag: 3.9
+* Stable tag: 3.10
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,11 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 3.10 =
+* New popup and alert framework which will look and work the same but just cleans up the javascript code a lot
+* Voting is now faster
+* Now author pages (idea creator pages) have standard and proper looking idea layout instead of using default theme author layout
 
 = 3.9 =
 * Removal of debug info
@@ -268,6 +273,11 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 3.10 =
+* New popup and alert framework which will look and work the same but just cleans up the javascript code a lot
+* Voting is now faster
+* Now author pages (idea creator pages) have standard and proper looking idea layout instead of using default theme author layout
 
 = 3.9 =
 * Removal of debug info

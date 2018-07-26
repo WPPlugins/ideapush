@@ -91,20 +91,26 @@ function idea_push_single_page_below_title($ideaId){
     $primaryColor = esc_html($options['idea_push_primary_link_colour']);
     
     $custom_content = '<style>
-        .ideapush-container i {color: '.$primaryColor.';}
 
-        .ideapush-container a {color: '.$primaryColor.';}
+            .ideapush-container i, .ideapush-container a, .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover, .single-idea .close-button
+            {color: '.$primaryColor.';}
 
-        .submit-new-idea,.submit-new-idea:hover,.submit-new-idea:focus  {background: '.$primaryColor.';}
+            .submit-new-idea,.submit-new-idea:hover,.submit-new-idea:focus, .single-idea .ui-button, .single-idea .ui-button:hover, .single-idea .ui-button:focus, .admin-star-outer
+            {background: '.$primaryColor.';}
 
-        .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover {color: '.$primaryColor.'; border-color: '.$primaryColor.';}
+            .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover, .single-idea .ui-button, .single-idea .ui-button:hover, .single-idea .ui-button:focus, .single-idea .close-button
+            {border-color: '.$primaryColor.';}
 
-        .single-idea .ui-button, .single-idea .ui-button:hover, .single-idea .ui-button:focus  {background: '.$primaryColor.'; border-color: '.$primaryColor.';}
+            .alertify .cancel
+            {color: '.$primaryColor.' !important;}
 
-        .single-idea .close-button {color: '.$primaryColor.'; border-color: '.$primaryColor.';}
-        
-        .admin-star-outer {background: '.$primaryColor.';}
-        
+            .alertify .ok, .alertify .cancel
+            {border-color: '.$primaryColor.' !important;}
+
+            .alertify .ok
+            {background-color: '.$primaryColor.' !important;}
+
+
         </style>';
     
     

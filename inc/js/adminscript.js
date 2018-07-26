@@ -184,30 +184,9 @@ jQuery(document).ready(function ($) {
             if(duplicateFound == true){
 
                 //hide existing dialog
-                $('.ui-dialog').hide();
-                        
-                function myalert(title, text) {
-                var div = $('<div>').html(text).dialog({
-                    title: title,
-                    closeOnEscape: true,
-                    modal: true,
-                    close: function() {
-                        $(this).dialog('destroy').remove();
-                    },
-
-                    buttons: [{
-                        text: "Close",
-                        click: function() {
-                            $(this).dialog('destroy').remove();
-                        }}   
-                        ]
-                    })
-                };
-
-                myalert($('#dialog-duplicate-form-setting-found').attr('data'), '');
-
-
+                alertify.alert($('#dialog-duplicate-form-setting-found').attr('data'));
                 return false; 
+
             } else {
                 runFormSaveRoutine();    
             }
@@ -617,38 +596,16 @@ jQuery(document).ready(function ($) {
         event.preventDefault();
         
         var deleteBoardButton = $(this);
-        
-        //hide existing dialog
-        $('.ui-dialog').hide();
-                
-        function myalert(title, text) {
-        var div = $('<div>').html(text).dialog({
-            title: title,
-            closeOnEscape: true,
-            modal: true,
-            close: function() {
-                $(this).dialog('destroy').remove();
-            },
 
-            buttons: [{
-                text: "Yes",
-                click: function() {
-                    deleteBoardButton.parent().parent().parent().parent().parent().remove();
-                    $(this).dialog('destroy').remove();
-                }},{
-                text: "No",
-                click: function() {
-                    $(this).dialog('destroy').remove();
-                },
-                class: 'close-button'
-                }     
-                ]
-            })
-        };
+        alertify
+        .okBtn("Yes")
+        .cancelBtn("No")
+        .confirm($('#dialog-delete-board-confirmation').attr('data'), function (ev) {
+            deleteBoardButton.parent().parent().parent().parent().parent().remove();
+        }, function(ev) {
 
-        myalert($('#dialog-delete-board-confirmation').attr('data'), '');
-        
-    
+
+        });
 
     });
     
@@ -662,27 +619,8 @@ jQuery(document).ready(function ($) {
         event.preventDefault(); 
         
         var shortcodeData = $(this).attr('data-clipboard-text');
-        
-//        alert("The shortcode has now been copied to your clipboard. Or you can copy the following shortcode: "+shortcodeData+". Now just put this shortcode into any post or page. It is strongly recommended that you put this in a post or page which is full width and doesn't have a sidebar.");
-        
-        
-        function myalert(title, text) {
-            var div = $('<div>').html(text).dialog({
-                title: title,
-                closeOnEscape: true,
-                modal: true,
-                close: function() {
-                    $(this).dialog('destroy').remove();
-                },
-                buttons: [{
-                    text: "CLOSE",
-                    click: function() {
-                        $(this).dialog("close");
-                    }}]
-                })
-            };
-
-        myalert("Shortcode Copied!", 'The shortcode has now been copied to your clipboard. Or you can copy the following shortcode: <code style="font-weight: bold;">"'+shortcodeData+'</code>. Now just put this shortcode onto any post or page (page recommended). It is recommended that you put this onto a page which is full width and doesn\'t have a sidebar.');
+ 
+        alertify.alert('The shortcode has now been copied to your clipboard. Or you can copy the following shortcode: <code style="font-weight: bold;">'+shortcodeData+'</code>. Now just put this shortcode onto any post or page (page recommended). It is recommended that you put this onto a page which is full width and doesn\'t have a sidebar.');
 
     });
 
@@ -760,7 +698,7 @@ jQuery(document).ready(function ($) {
             
             var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'|'+pagination+'|'+enableChallenge +'|'+challengeVictory+'|'+challengeDate +'|'+challengeTime+'|'+challengeMessage+'|'+challengeVictoryMessage+'|'+tagScope+'|'+fieldSettings+'|'+ideaScope+'||';
 
-            console.log(singleBoardSetting);
+            // console.log(singleBoardSetting);
 
             
             data += singleBoardSetting;
@@ -1304,34 +1242,18 @@ jQuery(document).ready(function ($) {
         var deleteFormSetting = $(this);
         
         //hide existing dialog
-        $('.ui-dialog').hide();
-                
-        function myalert(title, text) {
-        var div = $('<div>').html(text).dialog({
-            title: title,
-            closeOnEscape: true,
-            modal: true,
-            close: function() {
-                $(this).dialog('destroy').remove();
-            },
+        alertify
+        .okBtn("Yes")
+        .cancelBtn("No")
+        .confirm($('#dialog-delete-form-setting-confirmation').attr('data'), function (ev) {
 
-            buttons: [{
-                text: "Yes",
-                click: function() {
-                    deleteFormSetting.parent().parent().parent().remove();
-                    $(this).dialog('destroy').remove();
-                }},{
-                text: "No",
-                click: function() {
-                    $(this).dialog('destroy').remove();
-                },
-                class: 'close-button'
-                }     
-                ]
-            })
-        };
+            deleteFormSetting.parent().parent().parent().remove();
 
-        myalert($('#dialog-delete-form-setting-confirmation').attr('data'), '');
+        }, function(ev) {
+
+        });
+
+
 
 
     }); 

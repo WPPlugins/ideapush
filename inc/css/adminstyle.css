@@ -944,3 +944,55 @@ h1 {
 .form-setting-pro-options li {
     margin: 15px 5px;
 }
+
+.alertify-logs {
+    z-index: 99999;
+}
+
+.alertify-logs > div {
+    border-radius: 4px;
+    bottom: 5px;
+}
+
+.alertify .cancel, .alertify .ok {
+    border-style: solid;
+    height: auto;
+    border-radius: 5px !important;
+    text-shadow: none;
+    line-height: normal;
+    box-shadow: none;
+    outline: 0px;
+    padding: 10px 20px; 
+    display: inline-block;
+    text-decoration: none;
+    border-width: 2px !important;
+}
+
+.alertify .ok {
+    color: white !important;
+}
+
+.alertify a {
+    text-decoration: none;
+}
+
+.alertify .alert .msg, .alertify .dialog .msg, .alertify code {
+    font-size: 20px;
+}
+
+.alertify .alert nav, .alertify .dialog nav {
+    text-align: left;
+}
+
+.alertify .alert>*, .alertify .dialog>* {
+    border-radius: 4px;
+}
+
+.alertify .cancel
+{color: #78c148 !important;}
+
+.alertify .ok, .alertify .cancel
+{border-color: #78c148 !important;}
+
+.alertify .ok
+{background-color: #78c148 !important;}

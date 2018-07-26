@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 3.9
+*		Version: 3.10
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -470,7 +470,7 @@ function idea_push_register_admin_styles($hook)
         wp_enqueue_script('jquery-ui-sortable');
         wp_enqueue_script('jquery-form');
 
-
+        wp_enqueue_script('alertify', plugins_url('/inc/js/alertify.js', __FILE__ ), array( 'jquery'),null,true);  
         wp_enqueue_script('clipboard', plugins_url('/inc/js/clipboard.min.js', __FILE__ ), array( 'jquery'));    
         
     }
@@ -544,18 +544,13 @@ function idea_push_register_frontend_styles()
     wp_localize_script('custom-frontend-script-ideapush','update_user_profile', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     
     
-    
+    wp_enqueue_script('alertify', plugins_url('/inc/js/alertify.js', __FILE__ ), array( 'jquery'),null,true);  
     wp_enqueue_script(array('custom-frontend-script-ideapush'));
     wp_enqueue_script('scroll-reveal', plugins_url('/inc/js/scrollreveal.min.js', __FILE__ ), array( 'jquery'));
     wp_enqueue_script('read-more', plugins_url('/inc/js/readmore.min.js', __FILE__ ), array( 'jquery'));
     wp_enqueue_script('jquery-ui-dialog');
 
-    
-//    if(strlen($options['idea_push_recaptcha_site_key']) > 0){    
-//        wp_enqueue_script('google-recaptcha', 'https://www.google.com/recaptcha/api.js');
-//    }
-    
-
+  
     
 }
 add_action( 'wp_enqueue_scripts', 'idea_push_register_frontend_styles' );
@@ -947,9 +942,14 @@ function idea_push_ip_tag_template( $template ) {
     if ( is_tax( 'tags' )) {
         $template = dirname( __FILE__ ) . '/inc/templates/ip-tag.php';
         return $template; 
+    } elseif( is_author() && is_post_type_archive( array( 'idea' ) ) ){
+        $template = dirname( __FILE__ ) . '/inc/templates/ip-tag.php';
+        return $template; 
+
     } else {
         return $template;    
     }
+
 	
 }
 

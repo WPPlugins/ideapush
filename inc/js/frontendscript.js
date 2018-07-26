@@ -93,46 +93,9 @@ jQuery(document).ready(function ($) {
             .always(function() {
             });
             
-            
-//            $('.user-profile-loading').slideUp();
 
         } else {
-            
-//            $('.user-profile-loading').slideUp();
-            
-            
-            function showErrorPopup(message){
-            
-                $('.ui-dialog').hide();
-
-                function myalert(title, text) {
-                var div = $('<div>').html(text).dialog({
-                    title: title,
-                    closeOnEscape: true,
-                    modal: true,
-                    dialogClass: 'ideapush-dialog',
-                    close: function() {
-                        $(this).dialog('destroy').remove();
-                    },
-
-                    buttons: [{
-                        text: "Close",
-                        click: function() {
-
-                        $(this).dialog('destroy').remove();
-
-                        }}    
-                        ]
-                    })
-                };
-
-                myalert(message, '');
-
-            }
-            showErrorPopup($('#dialog-user-profile-error').attr('data'));
-
-            
-            
+            alertify.alert($('#dialog-user-profile-error').attr('data'));
         }
         
         
@@ -715,333 +678,254 @@ jQuery(document).ready(function ($) {
     $('.ideapush-container').on("click", ".idea-vote-container i", function (event) {
         
         event.preventDefault();
-//        console.log('I was clicked');
+                                
+        //assess whether negative or positive click was made
+        if($(this).hasClass('vote-up-unvoted')){
+            var voteIntent = 'up';       
+        } else {
+            var voteIntent = 'down';        
+        }
         
         
-        //first we need to check if the person is logged in or not
+        //now we need to get the post id  (lets not get the threshold now because it could be compromised we can get the board number and threshold in php)
+        var ideaId = $(this).parent().attr('data');
+        
+        
+        //lets do another query
         var data = {
-            'action': 'is_person_logged_in',
-        };
+            'action': 'submit_vote',
+            'voteIntent': voteIntent,
+            'ideaId': ideaId,
+        }; 
 
         jQuery.ajax({
-        url: is_person_logged_in.ajaxurl,
+        url: submit_vote.ajaxurl,
         type: "POST",
         data: data,
         context: this,    
         })
         .done(function(data, textStatus, jqXHR) {
+            
+            // console.log(data);
 
-            if(data == false){
-                
-                //clear any previous dialog
-                $('.ui-dialog').hide();
-                
-                function myalert(title, text) {
-                var div = $('<div>').html(text).dialog({
-                    title: title,
-                    closeOnEscape: true,
-                    modal: true,
-                    dialogClass: 'ideapush-dialog',
-                    close: function() {
-                        $(this).dialog('destroy').remove();
-                    },
-                    
-                    buttons: [{
-                        text: "Submit",
-                        click: function() {
-                            
-                            
-                            //remove previous error messages
-                            $('.popup-entry-error').remove();
-                            
-                            //get inputs
-                            var firstName = $('.ui-dialog-content .ideapush-form-first-name-popup').val();
-                            var lastName = $('.ui-dialog-content .ideapush-form-last-name-popup').val();
-                            var email = $('.ui-dialog-content .ideapush-form-email-popup').val();
-                            var emailConfirm = $('.ui-dialog-content .ideapush-form-email-confirm-popup').val();
-                            
-  
-                            
-                            if(firstName.length > 0 && lastName.length > 0 && email.length > 0 && email == emailConfirm && email.indexOf('@') > -1){
-                                
-                                //do query
-                                var data = {
-                                    'action': 'create_user',
-                                    'firstName': firstName,
-                                    'lastName': lastName,
-                                    'email': email,
-                                }; 
-                                
-//                                console.log(firstName);
-//                                console.log(lastName);
-//                                console.log(email);
+            if(data == 'NOT LOGGED IN'){
 
-                                jQuery.ajax({
-                                url: create_user.ajaxurl,
-                                type: "POST",
-                                data: data,
-                                context: this,    
-                                })
-                                .done(function(data, textStatus, jqXHR) {
-                                    
-//                                    console.log('user created: '+data);
-                                    
-                                    $(this).dialog('destroy').remove();
-//                                    location.reload();
-                                    
-                                    reRenderHeader('');
-                                    reRenderForm();
-                                       
-                                })
-                                .fail(function(jqXHR, textStatus, errorThrown) {
-                                })
-                                .always(function() {
-                                });
-    
-                                
-                            } else {
-                                $( ".ideapush-form-email-confirm-popup" ).after('<p style="color: #f05d55;" class="popup-entry-error">'+$('#dialog-login-to-vote').attr('data')+'</p>');    
-                            }
+                //the user is not logged in
+                //prompt them to log in first before voting
 
-                        }},{
-                        text: "Close",
-                        click: function() {
-                            $(this).dialog("close");
-                        },
-                        class: 'close-button'
-                        }     
-                        ]
-                    })
-                };
+                alertify
+                .okBtn("Submit")
+                .cancelBtn("Cancel")
+                .confirm($('#dialog-login-to-vote').attr('data')+'<input style="display:none;" type="text" class="ideapush-form-middle-name-popup" placeholder="Middle name" maxlength="100" required><input style="margin-top:20px;" type="text" class="ideapush-form-first-name-popup" placeholder="First name" maxlength="100" required><input type="text" class="ideapush-form-last-name-popup" placeholder="Last name" maxlength="100" required><input type="email" class="ideapush-form-email-popup" placeholder="Email" maxlength="150" required><input type="email" class="ideapush-form-email-confirm-popup" placeholder="Confirm email" maxlength="150" required>', function (ev) {
 
-            myalert($('#dialog-login-to-vote').attr('data'), '<input type="text" class="ideapush-form-first-name-popup" placeholder="First name" maxlength="100" required><input type="text" class="ideapush-form-last-name-popup" placeholder="Last name" maxlength="100" required><input type="email" class="ideapush-form-email-popup" placeholder="Email" maxlength="150" required><input type="email" class="ideapush-form-email-confirm-popup" placeholder="Confirm email" maxlength="150" required>');
-   
-                
-            } else {
-                
-                var userId = data;
-                
-//                console.log('user '+userId+' is logged in');
-                
-                //assess whether negative or positive click was made
-                if($(this).hasClass('vote-up-unvoted')){
-                    var voteIntent = 'up';       
-                } else {
-                    var voteIntent = 'down';        
-                }
-                
-//                console.log(voteIntent);
-                
-                //now we need to get the post id  (lets not get the threshold now because it could be compromised we can get the board number and threshold in php)
-                var ideaId = $(this).parent().attr('data');
-                
-//                console.log(ideaId);
-                
-                //lets do another query
-                var data = {
-                    'action': 'submit_vote',
-                    'userId': userId,
-                    'voteIntent': voteIntent,
-                    'ideaId': ideaId,
-                }; 
-
-                jQuery.ajax({
-                url: submit_vote.ajaxurl,
-                type: "POST",
-                data: data,
-                context: this,    
-                })
-                .done(function(data, textStatus, jqXHR) {
+                    //remove previous error messages
+                    $('.popup-entry-error').remove();
+                            
+                    //get inputs
+                    var honey = $('.alertify .ideapush-form-middle-name-popup').val();
+                    var firstName = $('.alertify .ideapush-form-first-name-popup').val();
+                    var lastName = $('.alertify .ideapush-form-last-name-popup').val();
+                    var email = $('.alertify .ideapush-form-email-popup').val();
+                    var emailConfirm = $('.alertify .ideapush-form-email-confirm-popup').val();
                     
                     
-                    
-                    
-                    if(data == 'FAILURE'){
+                    if(firstName.length > 0 && lastName.length > 0 && email.length > 0 && email == emailConfirm && email.indexOf('@') > -1 && honey.length < 1){
                         
-                        //the person is not allowed to vote or voting disabled so show a popup
+                        //do query
+                        var data = {
+                            'action': 'create_user',
+                            'firstName': firstName,
+                            'lastName': lastName,
+                            'email': email,
+                        }; 
                         
-                        function myalert(title, text) {
-                        var div = $('<div>').html(text).dialog({          
-                            title: title,
-                            closeOnEscape: true,
-                            modal: true,
-                            dialogClass: 'ideapush-dialog',
-                            close: function() {
-                                $(this).dialog('destroy').remove();
-                            },
 
-                            buttons: [{
-                                text: "Close",
-                                click: function() {
+                        jQuery.ajax({
+                        url: create_user.ajaxurl,
+                        type: "POST",
+                        data: data,
+                        context: this,    
+                        })
+                        .done(function(data, textStatus, jqXHR) {
+                                                        
+                            reRenderHeader('');
+                            reRenderForm();
+                               
+                        })
+                        .fail(function(jqXHR, textStatus, errorThrown) {
+                        })
+                        .always(function() {
+                        });
 
-                                $(this).dialog('destroy').remove();
-
-                                }}    
-                                ]
-                            })
-                        };
-
-
-                        $('.ui-dialog').hide();
-                        myalert($('#dialog-no-vote').attr('data'), ''); 
-
-                        
-                        
-                
                         
                     } else {
 
-                        //example return 1|3|1|false|
-
-                        //convert string into array
-                        var dataAsArray = data.split('|');
-
-                        var voteScoreChange = dataAsArray[0];
-                        var scenarioUtilised = dataAsArray[1];
-                        var scoreNow = parseInt(dataAsArray[2]);
-                        var statusChange = dataAsArray[3];
-
-                        //lets change the score
-                        var ideaId = $(this).parent().find('.idea-vote-number').text(scoreNow);
-
-                        //lets change the icons
-
-    //                    var parentVoteContainer = $(this).parent();
-
-                        //fas is filled in
-                        //far is line
-                        //fa-thumbs-o-up
-                        if(scenarioUtilised == 1 || scenarioUtilised == 2){
-                
-                            $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-up').addClass('fa-thumbs-o-up');
-                            
-                            
-                            $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-down').addClass('fa-thumbs-o-down');
-
-                        }
-
-
-                        if(scenarioUtilised == 3 || scenarioUtilised == 5){
-                            
-                            $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-o-up').addClass('fa-thumbs-up');
-                                                        
-                            $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-down').addClass('fa-thumbs-o-down');
-                        }
-
-
-                        if(scenarioUtilised == 4 || scenarioUtilised == 6){
-                            
-                            $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-up').addClass('fa-thumbs-o-up');
-                                                        
-                            $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-o-down').addClass('fa-thumbs-down');
-                        }
-
-                      
+                        $( ".ideapush-form-email-confirm-popup" ).after('<p style="color: #f05d55;" class="popup-entry-error">'+$('#dialog-login-to-vote').attr('data')+'</p>');  
                         
-                        //if the view is 'My Voted' then if the vote is negative remove it from the view
-                        if($('.ideapush-sort').val() == 'my-voted' && (scenarioUtilised == 4 || scenarioUtilised == 6 || scenarioUtilised == 1 || scenarioUtilised == 2)){
-                            $(this).parent().parent().parent().slideUp();          
-                            
-                        }
-                        
-
-
-                        //if status changed remove the item
-                        //only do this on the all idea page otherwise it will make the header disapear on the single page
-                        if(statusChange == 'true' && $('body').hasClass('idea-push')){
-                            $(this).parent().parent().parent().slideUp();     
-                        }
-
-
-                        //this for the single page display so we refresh the header because when an idea has reached reviewed we want to show this and prevent them from voting any further
-                        if(statusChange == 'true' && !$('body').hasClass('idea-push')){
-
-
-                            var ideaId = $('.idea-vote-container').attr('data');
-
-
-
-                            //get new header
-                            //get new vote counter
-                            var data = {
-                            'action': 'below_title_header',
-                            'ideaId': ideaId,
-                            }; 
-
-                            jQuery.ajax({
-                                url: below_title_header.ajaxurl,
-                                type: "POST",
-                                data: data,
-                                context: this,    
-                                })
-                                .done(function(data, textStatus, jqXHR) {
-
-                                    //replace vote counter countents
-                                    $('.ideapush-container').html(data);
-
-
-                                }).fail(function(jqXHR, textStatus, errorThrown) {
-                                })
-                                .always(function() {
-                                }); 
-
-
-                        }
-
-
-
-                        //rerender if vote above or below is different
-                        //only do this if they are on the recent tab otherwise there's no need to reorder becuse the other tabs aren't sorted by popularity
-                        if($('.ideapush-sort').val() == 'popular'){
-
-                            if(voteScoreChange > 0){
-
-
-                                var previousScore = parseInt($(this).parent().parent().parent().prev().find('.idea-vote-number').text());
-
-                                if(scoreNow > previousScore){
-
-                                    //reorder
-                                    commonReOrderAndReRenderingOfIdeas('');
-                                }
-
-
-
-                            } else {
-                                //they downvoted so check below
-                                var nextScore = parseInt($(this).parent().parent().parent().next().find('.idea-vote-number').text());
-
-
-                                if(scoreNow < nextScore){
-
-                                    //reorder
-                                    commonReOrderAndReRenderingOfIdeas('');
-                                }
-
-                            }    
-
-                        }
-
+                        ev.preventDefault();
                     }
 
+                }, function(ev) {
 
-                })
-                .fail(function(jqXHR, textStatus, errorThrown) {
-                })
-                .always(function() {
+
                 });
+
+            } else if (data == 'FAILURE'){
+
+                alertify.alert($('#dialog-no-vote').attr('data'));
+
+            } else {
+
+                //example return 1|3|1|false|
+
+                //convert string into array
+                var dataAsArray = data.split('|');
+
+                var voteScoreChange = dataAsArray[0];
+                var scenarioUtilised = dataAsArray[1];
+                var scoreNow = parseInt(dataAsArray[2]);
+                var statusChange = dataAsArray[3];
+
+                //lets change the score
+                var ideaId = $(this).parent().find('.idea-vote-number').text(scoreNow);
+
+                //lets change the icons
+
+//                    var parentVoteContainer = $(this).parent();
+
+                //fas is filled in
+                //far is line
+                //fa-thumbs-o-up
+                if(scenarioUtilised == 1 || scenarioUtilised == 2){
+        
+                    $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-up').addClass('fa-thumbs-o-up');
+                    
+                    
+                    $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-down').addClass('fa-thumbs-o-down');
+
+                }
+
+
+                if(scenarioUtilised == 3 || scenarioUtilised == 5){
+                    
+                    $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-o-up').addClass('fa-thumbs-up');
+                                                
+                    $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-down').addClass('fa-thumbs-o-down');
+                }
+
+
+                if(scenarioUtilised == 4 || scenarioUtilised == 6){
+                    
+                    $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-up').addClass('fa-thumbs-o-up');
+                                                
+                    $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-o-down').addClass('fa-thumbs-down');
+                }
+
                 
+                
+                //if the view is 'My Voted' then if the vote is negative remove it from the view
+                if($('.ideapush-sort').val() == 'my-voted' && (scenarioUtilised == 4 || scenarioUtilised == 6 || scenarioUtilised == 1 || scenarioUtilised == 2)){
+                    $(this).parent().parent().parent().slideUp();          
+                    
+                }
+                
+
+
+                //if status changed remove the item
+                //only do this on the all idea page otherwise it will make the header disapear on the single page
+                if(statusChange == 'true' && $('body').hasClass('idea-push')){
+                    $(this).parent().parent().parent().slideUp();     
+                }
+
+
+                //this for the single page display so we refresh the header because when an idea has reached reviewed we want to show this and prevent them from voting any further
+                if(statusChange == 'true' && !$('body').hasClass('idea-push')){
+
+
+                    var ideaId = $('.idea-vote-container').attr('data');
+
+
+
+                    //get new header
+                    //get new vote counter
+                    var data = {
+                    'action': 'below_title_header',
+                    'ideaId': ideaId,
+                    }; 
+
+                    jQuery.ajax({
+                        url: below_title_header.ajaxurl,
+                        type: "POST",
+                        data: data,
+                        context: this,    
+                        })
+                        .done(function(data, textStatus, jqXHR) {
+
+                            //replace vote counter countents
+                            $('.ideapush-container').html(data);
+
+
+                        }).fail(function(jqXHR, textStatus, errorThrown) {
+                        })
+                        .always(function() {
+                        }); 
+
+
+                }
+
+
+
+                //rerender if vote above or below is different
+                //only do this if they are on the recent tab otherwise there's no need to reorder becuse the other tabs aren't sorted by popularity
+                if($('.ideapush-sort').val() == 'popular'){
+
+                    if(voteScoreChange > 0){
+
+
+                        var previousScore = parseInt($(this).parent().parent().parent().prev().find('.idea-vote-number').text());
+
+                        if(scoreNow > previousScore){
+
+                            //reorder
+                            commonReOrderAndReRenderingOfIdeas('');
+                        }
+
+
+
+                    } else {
+                        //they downvoted so check below
+                        var nextScore = parseInt($(this).parent().parent().parent().next().find('.idea-vote-number').text());
+
+
+                        if(scoreNow < nextScore){
+
+                            //reorder
+                            commonReOrderAndReRenderingOfIdeas('');
+                        }
+
+                    }    
+
+                }
+
             }
 
-        })
-        .fail(function(jqXHR, textStatus, errorThrown) {
-        })
-        .always(function() {
+
         });
-  
+
+
     });
     
     
+
+
+
+
+
+
+
+
+
+
     
  
     //make the search input wider
@@ -1254,46 +1138,12 @@ jQuery(document).ready(function ($) {
         }
         
         
-        
-        
-        
-        
-        
-        
-        
+      
         function showErrorPopup(message){
-            
-            $('.ui-dialog').hide();
-                
-            function myalert(title, text) {
-            var div = $('<div>').html(text).dialog({
-                title: title,
-                closeOnEscape: true,
-                modal: true,
-                dialogClass: 'ideapush-dialog',
-                close: function() {
-                    $(this).dialog('destroy').remove();
-                },
-
-                buttons: [{
-                    text: "Close",
-                    click: function() {
-
-                    $(this).dialog('destroy').remove();
-
-                    }}    
-                    ]
-                })
-            };
-
-            myalert(message, '');
-            
+            alertify.error(message);
         }
         
-        
-        
-        
-
+      
         
         
         var allClearOfErrors = true;
@@ -1558,62 +1408,12 @@ jQuery(document).ready(function ($) {
                         
                     //the person is not allowed to create an idea or idea creation has been disabled so show a popup
 
-                    function myalert(title, text) {
-                    var div = $('<div>').html(text).dialog({          
-                        title: title,
-                        closeOnEscape: true,
-                        modal: true,
-                        dialogClass: 'ideapush-dialog',
-                        close: function() {
-                            $(this).dialog('destroy').remove();
-                        },
+                    alertify.error($('#dialog-no-idea').attr('data'));
 
-                        buttons: [{
-                            text: "Close",
-                            click: function() {
-
-                            $(this).dialog('destroy').remove();
-
-                            }}    
-                            ]
-                        })
-                    };
-
-
-                    $('.ui-dialog').hide();
-                    myalert($('#dialog-no-idea').attr('data'), ''); 
-                    
-                    
-                
                 } else if(data == 'DUPLICATE'){
 
                     //the person already has an account
-
-                    function myalert(title, text) {
-                        var div = $('<div>').html(text).dialog({          
-                            title: title,
-                            closeOnEscape: true,
-                            modal: true,
-                            dialogClass: 'ideapush-dialog',
-                            close: function() {
-                                $(this).dialog('destroy').remove();
-                            },
-    
-                            buttons: [{
-                                text: "Close",
-                                click: function() {
-    
-                                $(this).dialog('destroy').remove();
-    
-                                }}    
-                                ]
-                            })
-                        };
-    
-    
-                        $('.ui-dialog').hide();
-                        myalert($('#dialog-existing-account').attr('data'), ''); 
-
+                    alertify.error($('#dialog-existing-account').attr('data'));
 
                 } else {
                     
@@ -1631,37 +1431,9 @@ jQuery(document).ready(function ($) {
                         commonReOrderAndReRenderingOfIdeas(userID);
                         reRenderHeader(userID);
 
-                        
-
                     }
 
                     reRenderForm();
-
-
-
-
-                    //create popup
-                    function myalert(title, text) {
-                    var div = $('<div>').html(text).dialog({          
-                        title: title,
-                        closeOnEscape: true,
-                        modal: true,
-                        dialogClass: 'ideapush-dialog',
-                        close: function() {
-                            $(this).dialog('destroy').remove();
-                        },
-
-                        buttons: [{
-                            text: "Close",
-                            click: function() {
-
-                            $(this).dialog('destroy').remove();
-
-                            }}    
-                            ]
-                        })
-                    };
-
 
 
                     if(holdIdeas == 'Yes'){
@@ -1672,10 +1444,7 @@ jQuery(document).ready(function ($) {
 
 
                     $(document).one("ajaxStop", function() {
-//                    $(document).on("ajaxStop", function (e) {
-                        //hide existing dialog    
-                        $('.ui-dialog').hide();
-                        myalert(message, ''); 
+                        alertify.alert(message);
                     });
      
                 }
@@ -1701,99 +1470,41 @@ jQuery(document).ready(function ($) {
     
     $('.ideapush-container').on("click", ".idea-item-delete", function (event) {
         event.preventDefault();
-//        console.log('I was clicked');
-        
-        
-        //show prompt and confirmation
-        function myalert(title, text) {
-            var div = $('<div>').html(text).dialog({          
-                title: title,
-                closeOnEscape: true,
-                modal: true,
-                dialogClass: 'ideapush-dialog',
-                close: function() {
-                    $(this).dialog('destroy').remove();
-                },
 
-                buttons: [{
-                    text: "No",
-                    class: 'close-button',
-                    click: function() {
+        //yes was clicked
+        //get the idea id    
+        var ideaId = $('.idea-item-delete').attr('data');  
+    
+        alertify
+        .okBtn("Yes")
+        .cancelBtn("No")
+        .confirm($('#dialog-idea-delete').attr('data'), function (ev) {
 
-                    $(this).dialog('destroy').remove();
+            //do query
+            var data = {
+                'action': 'delete_idea',
+                'ideaId': ideaId,
+            }; 
 
-                    }},{
-                    text: "Yes",
-                    click: function() {
-                        
-                    $(this).dialog('destroy').remove();    
-                    
-                    //get the idea id    
-                    var ideaId = $('.idea-item-delete').attr('data');    
-                    
-                    //do query
-                    var data = {
-                        'action': 'delete_idea',
-                        'ideaId': ideaId,
-                    }; 
-
-                    jQuery.ajax({
-                    url: delete_idea.ajaxurl,
-                    type: "POST",
-                    data: data,
-                    context: this,    
-                    })
-                    .done(function(data, textStatus, jqXHR) {
-
-                        console.log(data);
-                        
-                        function myConfirmation(title, text) {
-                            var div = $('<div>').html(text).dialog({          
-                                title: title,
-                                closeOnEscape: true,
-                                modal: true,
-                                dialogClass: 'ideapush-dialog',
-                                close: function() {
-                                    $(this).dialog('destroy').remove();
-                                },
-
-                                buttons: [{
-                                    text: "Close",
-                                    class: 'close-button',
-                                    click: function() {
-
-                                    $(this).dialog('destroy').remove();
-
-                                    }}     
-                                ]
-                            })
-                        };
-                        
-                        
-                        var message = $('#dialog-idea-deleted').attr('data');
-                        
-               
-                        myConfirmation(message, '');
-
-                    })
-                    .fail(function(jqXHR, textStatus, errorThrown) {
-                    })
-                    .always(function() {
-                    });    
-
-                        
-                        
-                        
-
-                    }}     
-                ]
+            jQuery.ajax({
+            url: delete_idea.ajaxurl,
+            type: "POST",
+            data: data,
+            context: this,    
             })
-        };
+            .done(function(data, textStatus, jqXHR) {
+
+                alertify.success($('#dialog-idea-deleted').attr('data'));
+
+            });       
+                
+        }, function(ev) {
+
+            //no was clicked
         
-        var message = $('#dialog-idea-delete').attr('data');
-                       
-        myalert(message, '');
-        
+
+        });
+
     });
     
     
@@ -1891,32 +1602,7 @@ jQuery(document).ready(function ($) {
        
        var imageUrl = $(this).attr('href');
        
-       $('.ui-dialog').hide();
-       
-       
-        function myalert(text) {
-                var div = $('<div>').html(text).dialog({
-                    closeOnEscape: true,
-                    modal: true,
-                    dialogClass: 'ideapush-dialog-image',
-                    close: function() {
-                        $(this).dialog('destroy').remove();
-                    },
-                    
-                    buttons: [{
-                        text: "Close",
-                        click: function() {
-                            $(this).dialog("close");
-                        },
-                        class: 'close-button'
-                        }     
-                        ]
-                    })
-                };
-
-            myalert('<img style="margin-bottom: 15px;" src="'+imageUrl+'">');
-    
-       
+       alertify.alert('<img style="margin-bottom: 15px;" src="'+imageUrl+'">');
        
    });
     
@@ -1927,10 +1613,6 @@ jQuery(document).ready(function ($) {
         $('#comments').remove();
         
     }
-    
-    
-    
-    
     
     
     

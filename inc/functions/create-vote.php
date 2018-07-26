@@ -6,16 +6,23 @@
 
 function idea_push_submit_vote(){
     
-    //voter id
-    $userId = idea_push_sanitization_validation($_POST['userId'],'id');
-    
+
+    //the very first thing we want to check is if the person is logged in or not
+    //if they are not logged in echo an error and kill the function
+    $userId = idea_push_check_if_non_logged_in_user_is_guest();
+
+    if($userId == false){
+        echo 'NOT LOGGED IN';
+        wp_die();
+    }
+
     //whether the person clicked on an up or down vote
     $voteIntent = sanitize_text_field($_POST['voteIntent']);
     
     //the idea id
     $ideaId = idea_push_sanitization_validation($_POST['ideaId'],'id');
     
-    if($userId == false || $ideaId == false){
+    if($ideaId == false){
         wp_die();    
     }
     

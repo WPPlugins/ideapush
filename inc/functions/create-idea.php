@@ -208,13 +208,34 @@ function idea_push_create_idea(){
 
                 $attach_id = wp_insert_attachment( $attachmentData, $filePath, $newIdeaId );
 
+
+
+
                 require_once( ABSPATH . 'wp-admin/includes/image.php' );
 
                 $attach_data = wp_generate_attachment_metadata($attach_id, $filePath);
 
                 wp_update_attachment_metadata($attach_id, $attach_data);
 
-                set_post_thumbnail($newIdeaId, $attach_id);
+
+
+                //accepted image file types
+                $acceptedImageFileTypes = array('jpg','jpeg','png','gif','ico');
+
+                //only set the featured image if the file type is appropriate
+
+                if( in_array($fileType['ext'],$acceptedImageFileTypes) ){
+                    set_post_thumbnail($newIdeaId, $attach_id);
+                } else {
+                    //we need to add custom meta to the post with the file URL
+                    $fileUrl = wp_get_attachment_url($attach_id);
+                    update_post_meta( $newIdeaId,'idea-attachment',$fileUrl);
+
+                }
+
+                
+
+
 
             } else {
         //        /**

@@ -413,7 +413,7 @@
     margin-right: 0px; 
 }
 
-.ideapush-container .idea-item-attachment i {
+.ideapush-container .idea-item-attachment i, .ideapush-container .idea-item-attachment-file i {
     color: #a7a9ac;
     font-size: 15px;
     margin-right: 5px;
@@ -430,7 +430,7 @@
 
 
 
-.ideapush-container .idea-item-tag, .ideapush-container .idea-item-file {
+.ideapush-container .idea-item-tag, .ideapush-container .idea-item-file, .ideapush-container .idea-item-file-download {
     display: inline-block;
     border: 2px solid #bcbec0;
     color: #a7a9ac;

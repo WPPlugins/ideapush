@@ -1116,8 +1116,8 @@ jQuery(document).ready(function ($) {
             if($('.ideapush-form-idea-attachment').length && $('.ideapush-form-idea-attachment').get(0).files.length !== 0){
             
                 var attachment = $('.ideapush-form-idea-attachment').prop("files")[0];
-                
-                var acceptedFiles = ["image/png", "image/jpg", "image/jpeg", "image/gif"];
+
+                var acceptedFiles = ['image/png', 'image/jpg', 'image/jpeg', 'image/gif','image/x-icon','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.ms-powerpoint','application/vnd.openxmlformats-officedocument.presentationml.presentation','	application/vnd.openxmlformats-officedocument.presentationml.slideshow','application/vnd.oasis.opendocument.text','application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','image/vnd.adobe.photoshop','audio/mpeg3','audio/wav','video/mp4','video/quicktime','video/x-ms-wmv','video/x-msvideo','video/3gpp'];
                 
                 var attachmentFileType = attachment['type'];
                 
@@ -1399,7 +1399,7 @@ jQuery(document).ready(function ($) {
             })
             .done(function(data, textStatus, jqXHR) {
 
-                //console.log(data);
+                // console.log(data);
                 
                 //hide loading
                 $('.idea-publish-loading').slideUp();

@@ -377,6 +377,8 @@
         
         $html = '';
         $html .= '<div class="idea-item-additional-meta">';
+
+
             //do attachments
             if(get_the_post_thumbnail_url($postId) !== false){
 
@@ -387,6 +389,22 @@
                 $html .= '</span>';    
 
             }
+
+
+
+            //do files
+            if( !empty(get_post_meta($postId,'idea-attachment',true)) ){
+
+                $ideaAttachment =  get_post_meta($postId,'idea-attachment',true);
+
+                $html .= '<span class="idea-item-attachment-file"><i class="fa fa-file" aria-hidden="true"></i>';
+
+                $html .= '<a target="_blank" href="'.esc_url($ideaAttachment).'" class="idea-item-file-download">'.__( 'File','ideapush' ).'</a>';   
+
+                $html .= '</span>';    
+
+            }
+
 
 
             //do tags

@@ -995,7 +995,14 @@ function idea_push_boards_callback(){
     //get current option
     $currentOption = $options['idea_push_form_settings'];
 
-    $explodedOptions = explode('||||',$currentOption);
+ 
+    //get the options and split it into chunks
+    if(strpos($currentOption, '^^^^') !== false){
+        $explodedOptions = explode('^^^^',$currentOption);
+    } else {
+        $explodedOptions = explode('||||',$currentOption);   
+    }
+
 
     foreach($explodedOptions as $formSetting){
 
@@ -1636,6 +1643,8 @@ function idea_push_form_settings_render() {
     //get current option
     $currentOption = $options['idea_push_form_settings'];
 
+    // print_r($currentOption);
+
     //creat container
     $html = '<tr class="ideapush_settings_row" valign="top"><td scope="row" colspan="2">';
     $html .= '<ul id="form-settings-container">';
@@ -1647,7 +1656,14 @@ function idea_push_form_settings_render() {
         $html = '';
 
         //get the options and split it into chunks
-        $explodedOptions = explode('||||',$currentOption);
+        if(strpos($currentOption, '^^^^') !== false){
+            $explodedOptions = explode('^^^^',$currentOption);
+        } else {
+            $explodedOptions = explode('||||',$currentOption);   
+        }
+
+        
+        
 
 
         //if the values are blank actually make blank
@@ -1927,14 +1943,26 @@ function idea_push_settings_code_generator($id,$label,$description,$type,$defaul
     //get options
     $options = get_option('idea_push_settings');
     
-    //value
-    if(isset($options[$id])){  
-        $value = $options[$id];    
-    } elseif(strlen($default)>0) {
-        $value = $default;   
+
+    //if it is a checkbox we need to slightly different value logic
+    if($type == 'checkbox'){
+        if(isset($options[$id])){  
+            $value = intval($options[$id]);    
+        } else {
+            $value = 0;
+        }
     } else {
-        $value = '';
+        //value
+        if(isset($options[$id])){  
+            $value = $options[$id];    
+        } elseif(strlen($default)>0) {
+            $value = $default;   
+        } else {
+            $value = '';
+        }
     }
+
+    
     
     
     //the label

@@ -278,7 +278,7 @@
                                 $readMore = '';   
                             }
     
-                            $html .= '<span class="idea-item-content">'.substr(strip_tags($ideaPost->post_content),0,200).'</span>'.$readMore;     
+                            $html .= '<span class="idea-item-content">'.mb_substr(strip_tags($ideaPost->post_content),0,200).'</span>'.$readMore;     
                         } else {
                             
                             $html .= '<div id="ideaReadMoreText" style="display: none;">'.__('Read more','ideapush').'</div>';

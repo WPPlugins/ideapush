@@ -4,8 +4,8 @@
 * Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
-* Tested up to: 4.9.7
-* Stable tag: 3.11
+* Tested up to: 4.9.8
+* Stable tag: 3.15
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,18 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 3.15 =
+* Better support for other character types in idea content 
+
+= 3.14 =
+* Fixed bug around custom forms for pro users
+
+= 3.13 =
+* Fixed bug with pro options checkbox saving
+
+= 3.12 =
+* Small bug fix for suggested tags if an idea had quotes in the title 
 
 = 3.11 =
 * Now supports other file types for ideas like Word and PDF documents etc.
@@ -276,6 +288,18 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 3.15 =
+* Better support for other character types in idea content 
+
+= 3.14 =
+* Fixed bug around custom forms for pro users
+
+= 3.13 =
+* Fixed bug with pro options checkbox saving
+
+= 3.12 =
+* Small bug fix for suggested tags if an idea had quotes in the title 
 
 = 3.11 =
 * Now supports other file types for ideas like Word and PDF documents etc.

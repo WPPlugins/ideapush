@@ -782,7 +782,7 @@ jQuery(document).ready(function ($) {
 
             
             //create output
-            data += '||||'+name;
+            data += '^^^^'+name;
             data += '|||';
             data += formTitle + '||';
             data += ideaTitle + '||';
@@ -839,6 +839,7 @@ jQuery(document).ready(function ($) {
                             data += fieldType+'|'+fieldName+'|'+fieldOptions+'|'+fieldRequired+'||';
                         }
 
+
                     }
 
 
@@ -852,6 +853,8 @@ jQuery(document).ready(function ($) {
             }
  
         });    
+
+        // console.log(data);
 
         //if string contain 6 pipes make it 4
         //data = data.replace("||||||","||||");

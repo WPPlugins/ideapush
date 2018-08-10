@@ -260,9 +260,6 @@
 
 
                         //get the meta
-
-
-
                         $html .= idea_push_get_idea_meta($ideaPost,$status,$boardSettings);
                         
                 
@@ -393,7 +390,7 @@
 
 
             //do files
-            if( !empty(get_post_meta($postId,'idea-attachment',true)) ){
+            if( strlen(get_post_meta($postId,'idea-attachment',true))>0 ){
 
                 $ideaAttachment =  get_post_meta($postId,'idea-attachment',true);
 

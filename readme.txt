@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 3.15
+* Stable tag: 3.17
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,12 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 3.17 =
+* Small bug fix when there are no files for an idea
+
+= 3.16 =
+* Fixed bug when just having 1 custom field
 
 = 3.15 =
 * Better support for other character types in idea content 
@@ -288,6 +294,12 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 3.17 =
+* Small bug fix when there are no files for an idea
+
+= 3.16 =
+* Fixed bug when just having 1 custom field
 
 = 3.15 =
 * Better support for other character types in idea content 

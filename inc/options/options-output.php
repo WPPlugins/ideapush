@@ -903,7 +903,7 @@ Now once someone is registered with your site they will be able to log in and ou
                 <br></br>
                 <h2><?php _e( 'Support', 'ideapush' ); ?></h2>
                 
-                <p><?php _e( 'Before making a support request please read the above frequently asked questions. When submitting a request on the WordPress forum please include the following information:', 'ideapush' ); ?></p>
+                <p style="font-weight: 900; color: red;"><?php _e( 'Before making a support request please read the above frequently asked questions. When submitting a request on the WordPress forum please include the following information otherwise I may not respond:', 'ideapush' ); ?></p>
                 
         
 

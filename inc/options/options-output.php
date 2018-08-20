@@ -888,7 +888,20 @@ If this doesn\'t work for you, have no fear, because we can get around this by j
 Now once someone is registered with your site they will be able to log in and out of your site and create ideas on the idea board without being impeded by their IP address. ', 'ideapush' ); ?> 
                     </div>
 
-
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'How do I have the idea form and the idea listing on separate pages?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'At this point in time we don\'t provide a coded solution to achieve this because currently there\'s crossover functionality between the form and the idea listing - we recommend keeping them together for best functionality. However by using CSS you can hide the form or listing on your page to make this scenario work. For example, create a page called "Idea Form" and put your shortcode on the page. Then add the following CSS to hide the idea listing:</br>
+                        <code>.ideapush-container-idea-header {display: none;} .ideapush-container-ideas {display: none;} .ideapush-container-header {display: none;} @media screen and (min-width: 1050px){.ideapush-form-inner {margin-left: 0px !important;}}</code></br> 
+                        and if you want to make the form full width please add the following code:</br>
+                        <code>@media screen and (min-width: 1050px){.ideapush-container-form {width: 100% !important;}}</code></br>
+                        then create a page for your idea listing called "Idea Listing" and put the same shortcode on this page and then add the following CSS to this page:</br>
+                        <code>.ideapush-container-form {display: none !important;} @media screen and (min-width: 1050px){.ideapush-container-ideas {width: 100% !important;}}</code></br>
+                        Not sure how to add custom CSS to a specific page? A lot of page builders have this functionality built-in but you can always check out this plugin <a href="https://wordpress.org/plugins/wp-add-custom-css/">here</a>.
+                            
+                        
+                            
+                            ', 'ideapush' ); ?> 
+                    </div>
 
 
 
@@ -1092,6 +1105,9 @@ function idea_push_boards_callback(){
 
                 <li><strong><?php _e( 'Idea Scope', 'ideapush' ) ?></strong><?php _e( ' - If you have enabled idea suggestions in the <a class="open-tab" href="#ideapush_pro">IdeaPush Pro</a> tab then this setting enables you to choose whether suggested ideas are only retrieved from the current board (Board), or whether they are retrieved from all boards (Global).', 'ideapush' ) ?></li>
 
+                <li><strong><?php _e( 'User Idea Edit/Delete', 'ideapush' ) ?></strong><?php _e( ' - By setting this to Yes, new icons will be added beside each idea which will enable users to edit and delete their ideas. Of course this will only show for ideas that the user has created, it won\'t enable this functionality for other peoples ideas!', 'ideapush' ) ?></li>
+
+                <li><strong><?php _e( 'Hide Leaderboard', 'ideapush' ) ?></strong><?php _e( ' - Hides the leaderboard which displays statistics for the board like the most votes aggregated, top ideas and most ideas. This is displayed beneath the create idea form.', 'ideapush' ) ?></li>
 
                 <?php }  ?>
 

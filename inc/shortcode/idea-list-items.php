@@ -220,9 +220,9 @@
             
        
             if($paginationEnabled){
-                $html .= '<li data-page="'.ceil($ideaNumber/$paginationNumber).'" class="idea-item hidden-idea">';    
+                $html .= '<li data-page="'.ceil($ideaNumber/$paginationNumber).'" class="idea-item idea-item-'.$ideaPost->ID.' hidden-idea">';    
             } else {
-                $html .= '<li class="idea-item">';    
+                $html .= '<li class="idea-item idea-item-'.$ideaPost->ID.'">';    
             }    
             
             
@@ -233,9 +233,10 @@
             
                 //left side
                 $html .= '<div class="idea-item-left">';
-            
+
+                    //do votes
                     $html .= idea_push_vote_part($ideaPost->ID,$status,$boardSettings);
-           
+
                 $html .= '</div>'; //end left side
                 
             
@@ -546,6 +547,16 @@
             $html .= '</a>';    
            
             
+        }
+
+        //do user edit/delete if enabled
+        if(isset($boardSettings[25]) && $boardSettings[25] == 'Yes'){
+
+            //only show if the user has permission to do the action
+            if(get_the_author_meta('ID',$ideaPost->post_author) == get_current_user_id()){
+                $html .= idea_push_user_edit_delete($ideaPost->ID);
+            }
+
             
         }
 

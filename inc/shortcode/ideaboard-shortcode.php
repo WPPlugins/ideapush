@@ -114,7 +114,8 @@ function idea_push_board_shortcode($atts) {
                 $challengeDate = $individualBoardSetting[18];
                 $challengeTime = $individualBoardSetting[19];
                 $challengeMessage = $individualBoardSetting[20];
-                $challengeVictoryMessage = $individualBoardSetting[21];    
+                $challengeVictoryMessage = $individualBoardSetting[21];  
+                $hideLeaderboard = $individualBoardSetting[26];    
             }
             
             
@@ -291,7 +292,18 @@ function idea_push_board_shortcode($atts) {
 
                                 $html .= idea_push_form_render_output($a['board']);    
 
+                                //if pro do leaderboard
+                                //we may need to do a condition to show this conditionally based on an option
+                                if($ideapush_is_pro == 'YES' && $hideLeaderboard !== 'Yes'){
+
+                                    $html .= idea_push_leader_board_render_output($a['board']);    
+
+                                }
+
                             $html .= '</div>'; //end container    
+
+                            
+
                              
                         }
                             
@@ -340,6 +352,18 @@ function idea_push_board_shortcode($atts) {
                 
                 //user profile error
                 $html .= '<div style="display: none;" id="dialog-user-profile-error" data="'.__( 'Please ensure a first and last is completed and your email is a valid email.', 'ideapush' ).'"></div>';
+
+                //user delete idea dialog
+                $html .= '<div style="display: none;" id="dialog-idea-delete" data="'.__( 'Are you sure you want to delete this idea?', 'ideapush' ).'"></div>';
+
+                //user idea deleted dialog
+                $html .= '<div style="display: none;" id="dialog-idea-deleted" data="'.__( 'The idea has been deleted.', 'ideapush' ).'"></div>';
+
+                //edit idea popup heading
+                $html .= '<div style="display: none;" id="dialog-edit-idea-heading" data="'.__( 'Edit Idea', 'ideapush' ).'"></div>';
+
+                //edit idea popup heading
+                $html .= '<div style="display: none;" id="dialog-idea-edited" data="'.__( 'The idea has been updated.', 'ideapush' ).'"></div>';
 
 
                 return $html;

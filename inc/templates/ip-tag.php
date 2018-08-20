@@ -102,9 +102,9 @@ get_header(); ?>
             
             
                     if($paginationEnabled){
-                        $html = '<li data-page="'.ceil($ideaNumber/$paginationNumber).'" class="idea-item hidden-idea">';    
+                        $html = '<li data-page="'.ceil($ideaNumber/$paginationNumber).'" class="idea-item idea-item-'.$ideaPost->ID.'" hidden-idea">';    
                     } else {
-                        $html = '<li class="idea-item">';    
+                        $html = '<li class="idea-item idea-item-'.$ideaPost->ID.'"">';    
                     }   
 
                     //left side
@@ -221,6 +221,18 @@ get_header(); ?>
             
             
             echo '</ul></div>';
+
+            //edit idea popup heading
+            echo '<div style="display: none;" id="dialog-edit-idea-heading" data="'.__( 'Edit Idea', 'ideapush' ).'"></div>';
+
+            //edit idea popup heading
+            echo '<div style="display: none;" id="dialog-idea-edited" data="'.__( 'The idea has been updated.', 'ideapush' ).'"></div>';
+
+            //user delete idea dialog
+            echo '<div style="display: none;" id="dialog-idea-delete" data="'.__( 'Are you sure you want to delete this idea?', 'ideapush' ).'"></div>';
+
+            //user idea deleted dialog
+            echo '<div style="display: none;" id="dialog-idea-deleted" data="'.__( 'The idea has been deleted.', 'ideapush' ).'"></div>';
             
             
 			// Previous/next page navigation.

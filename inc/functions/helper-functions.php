@@ -277,7 +277,52 @@ function idea_push_get_board_settings($boardId){
 
 
 
-
+function idea_push_avatar_exists($id_or_email) {
+    //id or email code borrowed from wp-includes/pluggable.php
+      $email = '';
+      if ( is_numeric($id_or_email) ) {
+          $id = (int) $id_or_email;
+          $user = get_userdata($id);
+          if ( $user )
+              $email = $user->user_email;
+      } elseif ( is_object($id_or_email) ) {
+          // No avatar for pingbacks or trackbacks
+          $allowed_comment_types = apply_filters( 'get_avatar_comment_types', array( 'comment' ) );
+          if ( ! empty( $id_or_email->comment_type ) && ! in_array( $id_or_email->comment_type, (array) $allowed_comment_types ) )
+              return false;
+  
+          if ( !empty($id_or_email->user_id) ) {
+              $id = (int) $id_or_email->user_id;
+              $user = get_userdata($id);
+              if ( $user)
+                  $email = $user->user_email;
+          } elseif ( !empty($id_or_email->comment_author_email) ) {
+              $email = $id_or_email->comment_author_email;
+          }
+      } else {
+          $email = $id_or_email;
+      }
+  
+      $hashkey = md5(strtolower(trim($email)));
+      $uri = 'http://www.gravatar.com/avatar/' . $hashkey . '?d=404';
+  
+      $data = wp_cache_get($hashkey);
+      if (false === $data) {
+          $response = wp_remote_head($uri);
+          if( is_wp_error($response) ) {
+              $data = 'not200';
+          } else {
+              $data = $response['response']['code'];
+          }
+          wp_cache_set($hashkey, $data, $group = '', $expire = 60*5);
+  
+      }		
+      if ($data == '200'){
+          return true;
+      } else {
+          return false;
+      }
+  }
 
 
 
@@ -287,31 +332,17 @@ function idea_push_get_board_settings($boardId){
 //gets the user avatar
 function idea_push_get_user_avatar($userId){
 
-//    $avatarArgs = array( 
-//                    'size' => 70, 
-//                    'default' => 404, 
-//                ); 
-//
-//
-//    $imageUrl = get_avatar_url($userId,$avatarArgs);
-//
-//    $checkForError = wp_remote_post($imageUrl);
-    
- 
-//    if(wp_remote_retrieve_response_code( $checkForError ) == 404 ){
-//
-//        $imageUrl = plugins_url( '../images/default-image.png', __FILE__ );
-//
-//    }
-    
-    
+
     $imageUrl = get_user_meta($userId, 'ideaPushImage', true);
-    
-    
+
 
     if(empty($imageUrl)){
 
-        $imageUrl = plugins_url( '../images/default-image.png', __FILE__ );
+        if(idea_push_avatar_exists($userId)){
+            $imageUrl = get_avatar_url($userId, array('size'=>96));   
+        } else {
+            $imageUrl = plugins_url( '../images/default-image.png', __FILE__ );    
+        }
 
     }
 

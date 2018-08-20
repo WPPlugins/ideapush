@@ -44,10 +44,16 @@ function idea_push_add_content_after_title( $content ) {
             $custom_content .= '<div style="display: none;" id="dialog-idea-delete" data="'.__( 'Are you sure you want to delete this idea?', 'ideapush' ).'"></div>';
 
             //idea deleted dialog
-            $custom_content .= '<div style="display: none;" id="dialog-idea-deleted" data="'.__( 'The post has been added to the trash but not permanently deleted.', 'ideapush' ).'"></div>';
+            $custom_content .= '<div style="display: none;" id="dialog-idea-deleted" data="'.__( 'The idea has been added to the trash but not permanently deleted.', 'ideapush' ).'"></div>';
 
             //vote limit dialog
             $custom_content .= '<div style="display: none;" id="dialog-no-vote" data="'.__( 'You have reached your daily vote limit or voting has been disabled on this board.', 'ideapush' ).'"></div>';
+
+            //edit idea popup heading
+            $custom_content .= '<div style="display: none;" id="dialog-edit-idea-heading" data="'.__( 'Edit Idea', 'ideapush' ).'"></div>';
+
+            //edit idea popup heading
+            $custom_content .= '<div style="display: none;" id="dialog-idea-edited" data="'.__( 'The idea has been updated.', 'ideapush' ).'"></div>';
 
 
 

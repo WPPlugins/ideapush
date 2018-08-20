@@ -4,7 +4,7 @@ jQuery(document).ready(function ($) {
     //button to reveal form
     $('body').on('click', '.create-idea-form-reveal',function(event){
        event.preventDefault();
-       $('.ideapush-container-form').slideToggle(); 
+       $('.ideapush-form-inner').slideToggle(); 
     });
     
     

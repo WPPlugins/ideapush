@@ -5,12 +5,11 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 3.17
+* Stable tag: 4.0
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 IdeaPush is a feature request management system for WordPress 
-
 
 == Description ==
 
@@ -54,25 +53,25 @@ Each idea has its own page for sharing and SEO purposes and for administrators t
 * It's mobile responsive
 
 = Upgrade to pro =
-Upgrade to pro to unlock multiple boards and our powerful idea suggestion system to minimise duplicate ideas. The pro version also shows related ideas at the bottom of the single idea page.
+Upgrade to pro to unlock multiple boards and our powerful idea suggestion system to minimise duplicate ideas and so much more! 
 
 [youtube https://www.youtube.com/watch?v=HD18EijWSHo]
 
-Now in version 1.3 you can see an ideas history on the idea edit page and you can add internal notes to the timeline. Keep voters or the author informed on updates to the idea with the ability to send emails from the idea edit screen.
 
-Now in version 1.9 you can remove the single idea page if you want to keep people on the main board page.
-
-Now in version 1.12 you can access the reports menu item and see the amount of ideas, upvotes and downvotes over time as well as this data for individual users over a given time period.
-
-Now in version 1.13 you can get suggested tags and prevent users from creating their own tags and only allow them to add suggested tags instead.
-
-Now in version 1.17 enjoy a fully fledged integration with Zendesk! 
-
-Now in version 1.20 send voters and idea creators to MailChimp.
-
-Now in version 2.0 create challenges so ideas and votes can only be cast before the expiry date.
-
-Now in version 3.0 you can create multiple form settings and assign them to different boards and IdeaPush also supports custom fields including text, textarea, select, radio and checkbox fields.
+= All pro features =
+* The ability to create multiple boards
+* Idea and tag suggestion system when users are creating a new idea to minimise duplicate ideas and tags
+* Shows related ideas on the single idea page
+* A beautiful idea history timeline on the editing interface so you can see and track the status of and idea and how it has changed over time and the ability to add an internal note to an idea
+* The ability to send an email to voters or the author of an idea with a custom and dynamic text
+* Track the activity of your ideas and votes over time and by user via the reports menu item
+* The ability to disable the single ideas page
+* An awesome integration with Zendesk
+* A simple but powerful integration with MailChimp
+* Ability to create challenges
+* Custom fields and multiple form settings
+* User idea editing and deleting
+* Leaderboards
 
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
 
@@ -115,6 +114,11 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.0 =
+* Pro feature - a new setting for each board which enables users to edit or delete their ideas from the frontend!
+* Pro feature - now there's leaderboards which show under the create idea form!
+* Tries to get avatar image if it exists as a fallback
 
 = 3.17 =
 * Small bug fix when there are no files for an idea
@@ -294,6 +298,11 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.0 =
+* Pro feature - a new setting for each board which enables users to edit or delete their ideas from the frontend!
+* Pro feature - now there's leaderboards which show under the create idea form!
+* Tries to get avatar image if it exists as a fallback
 
 = 3.17 =
 * Small bug fix when there are no files for an idea

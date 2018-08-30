@@ -585,6 +585,13 @@ function idea_push_settings_init() {
 		'idea_push_enable_bot_protection_render', 
 		'idea_form', 
 		'idea_push_idea_form' 
+    );
+    
+    add_settings_field( 
+		'idea_push_disable_profile_edit','', 
+		'idea_push_disable_profile_edit_render', 
+		'idea_form', 
+		'idea_push_idea_form' 
 	);
     
 
@@ -855,7 +862,54 @@ function idea_push_ideapush_support_callback(){
                         
                         
                     </div>
-                    
+
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'I am a developer, do you provide an filters?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'Yes, we currently provide 3 filters:
+
+                        <br></br><strong>Modify Users Name</strong></br>
+                        <em>Modifies the users name from their first name to something else.</em></br>
+                        <code>add_filter( "idea_push_change_user_name", "idea_push_change_user_name_callback", 10, 1 );
+                        function idea_push_change_user_name_callback( $userId ) {
+                        
+                            $userObject = get_user_by("id",$userId);  
+                            return $userObject->display_name;
+                        
+                        }</code></br>
+
+
+                        <br></br><strong>Modify Users Link</strong></br>
+                        <em>Modifies the link when clicking on the users name, by default it goes to the author page showing all their ideas. The below example removes the link.</em></br>
+                        <code>add_filter( "idea_push_change_user_image", "idea_push_change_user_image_callback", 10, 1 );
+                        function idea_push_change_user_image_callback( $userId ) {
+                        
+                            //do something awesome with $userId
+                            return "https://cdn.britannica.com/55/174255-004-9A4971E9.jpg";
+                        
+                        }</code></br>
+
+                        <br></br><strong>Modify Users Image</strong></br>
+                        <em>Modifies the user image. The below example changes the users image to a cow. By default we try and get the users IdeaPush image, and if this does not exist we try and get the users WordPress avatar.</em></br>
+                        <code>add_filter( "idea_push_change_author_link", "idea_push_change_author_link_callback", 10, 1 );
+                        function idea_push_change_author_link_callback( $userId ) {
+                        
+                            return "#";
+                        
+                        }</code></br>
+                        
+                        
+                        ', 'ideapush' ); ?>
+                    </div>
+
+
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'How do idea statuses work?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'When an idea is first created by a user on the frontend the idea is given an “Open” status. In the <a class="open-tab" href="#boards">boards tab</a> you can set a vote threshold for the board. You may set this to 10 for example. Once enough votes have accumulated on an idea and the idea reaches the vote threshold amount the idea will automatically change status from the “Open” status to the “Reviewed” status. On your <a href="'.get_admin_url(null, 'edit.php?post_type=idea' ).'">idea listing page</a> you will see a notification at the top “Ideas Needing Review” which you can click on which will show you all ideas that need your review. On the <a class="open-tab" href="#notifications">notifications</a> tab you can also activate the admin notification “Receive admin notifications when an idea is ready for review” to receive an email to get immidiately notified that an idea has reached this limit and has changed statuses. 
+
+You can now change this ideas status depending on your business needs or requirements. You might mark the idea as “Approved” or “Declined”, to signify to the public that an idea has made it or has not made it past your internal review (because hey maybe the idea is crazy or not feasible). Or you can mark the idea as “In Progress” to signify that you are working on the implementation of this idea. Finally, you can mark the idea as “Completed” to signify that the idea has been implemented or resolved. Changing the status of an idea can be done from the idea edit page in the backend (please see the status metabox), or from the actual idea page itself on the frontend using the quick status edit buttons which are only available to the admin. People use IdeaPush in different ways so how you use these statuses may vary, and you can translate the names of these statuses or turn some of these statuses off completely from the <a class="open-tab" href="#statuses">stauses tab</a>.', 'ideapush' ); ?> 
+                    </div>
+
+
                     <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'Things don\'t look great, how I can change that?', 'ideapush' ); ?></h3>
                     <div>
                         <?php _e( 'Because the plugin has quite a lot of frontend design your existing theme or other plugins may change the style of IdeaPush. The plugin tries to strike a balance between respecting your existing styles whilst trying to make things look and work ok. Whilst it\'s possible to have settings for every possible thing on the frontend, the plugin would turn into settings overload which can be quite overwhelming to new users of the plugin who may just want to get things up and running quickly. To best resolve styling issues it requires you or someone you know to have <a href="https://www.w3schools.com/css/css_intro.asp" target="_blank">CSS knowledge</a>. You can then enter in custom CSS code into the Custom CSS field on the <a class="open-tab" href="#design">Design</a> tab. To help you with some common CSS changes I have put some quick buttons which implement the CSS code for you beside this field. If you upgrade to IdeaPush Pro I promise I will give you around 15 minutes of my time to implement custom styles to make things look just right.', 'ideapush' ); ?> 
@@ -1897,6 +1951,10 @@ function idea_push_form_settings_render() {
 
 function idea_push_enable_bot_protection_render() { 
     idea_push_settings_code_generator('idea_push_enable_bot_protection','Enable Bot Protection','By checking this option we will add a math problem and honeypot to the form to reduce spam.','checkbox','','','','');  
+}
+
+function idea_push_disable_profile_edit_render() { 
+    idea_push_settings_code_generator('idea_push_disable_profile_edit','Disable Profile Editing','By checking this option users won\'t be able to edit their profile by clicking Edit under their name.','checkbox','','','','');  
 }
 
 

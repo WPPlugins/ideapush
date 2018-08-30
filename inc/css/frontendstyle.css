@@ -1279,7 +1279,7 @@ select.ideapush-status-filter:focus {
 }
 
 .user-profile-detail {
-    vertical-align: top;
+    vertical-align: middle;
 }
 
 
@@ -1507,4 +1507,21 @@ a.ideapush-login-link {
 
 .alertify, .alertify * {
     z-index: 9999;
+}
+
+.leader-board-listing {
+    list-style: none !important;
+    margin: 0px !important;
+}
+.ideapush-leader-board-menu {
+    list-style: none !important;
+    margin: 0px !important;
+}
+
+.ideapush-leader-board-menu li {
+    margin-bottom: 0px !important;
+}
+
+.ideapush-form-idea-content-popup {
+    width: 100% !important;
 }

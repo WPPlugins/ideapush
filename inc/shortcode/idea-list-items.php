@@ -499,9 +499,8 @@
             if(idea_push_is_user_admin(get_the_author_meta('ID',$ideaPost->post_author))){
                 $html .= '<span class="admin-star-outer"><i class="fa fa-star admin-star-icon" aria-hidden="true"></i></span>';    
             }
-            
-        
-            $html .= '<a href="'.esc_url(get_site_url()).'/author/'.get_the_author_meta('user_login',$ideaPost->post_author).'/?post_type=idea" class="idea-author">'.esc_html(get_the_author_meta('first_name',$ideaPost->post_author)).'</a>';
+
+            $html .= '<a href="'.esc_url(idea_push_get_user_author_page(get_the_author_meta('ID',$ideaPost->post_author))).'" class="idea-author">'.esc_html(idea_push_get_user_name(get_the_author_meta('ID',$ideaPost->post_author))).'</a>';
         $html .= '</div>';
 
         //status

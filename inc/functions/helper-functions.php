@@ -332,22 +332,28 @@ function idea_push_avatar_exists($id_or_email) {
 //gets the user avatar
 function idea_push_get_user_avatar($userId){
 
+    //create a filter
+    if(has_filter( 'idea_push_change_user_image' )){
+        return apply_filters( 'idea_push_change_user_image', $userId );
+    } else {
+       
+        $imageUrl = get_user_meta($userId, 'ideaPushImage', true);
 
-    $imageUrl = get_user_meta($userId, 'ideaPushImage', true);
 
+        if(empty($imageUrl)){
 
-    if(empty($imageUrl)){
+            if(idea_push_avatar_exists($userId)){
+                $imageUrl = get_avatar_url($userId, array('size'=>96));   
+            } else {
+                $imageUrl = plugins_url( '../images/default-image.png', __FILE__ );    
+            }
 
-        if(idea_push_avatar_exists($userId)){
-            $imageUrl = get_avatar_url($userId, array('size'=>96));   
-        } else {
-            $imageUrl = plugins_url( '../images/default-image.png', __FILE__ );    
         }
 
-    }
+        return $imageUrl;
 
-    return $imageUrl;
-    
+    }
+ 
 }
 
 
@@ -412,13 +418,31 @@ add_action( 'wp_ajax_nopriv_header_render', 'idea_push_header_render' );
 
 function idea_push_form_render(){
     
+    global $ideapush_is_pro;
+
     $boardNumber = idea_push_sanitization_validation($_POST['boardNumber'],'id');
     
     if($boardNumber == false){
         wp_die();       
     }
+
+    //set return data variable
+    $returnData = '';
     
-    echo idea_push_form_render_output($boardNumber);
+    $returnData .= idea_push_form_render_output($boardNumber);
+
+    if($ideapush_is_pro == 'YES'){
+
+        $individualBoardSetting = idea_push_get_board_settings($boardNumber);
+        $hideLeaderboard = $individualBoardSetting[26];  
+
+        if($hideLeaderboard !== 'Yes'){
+            $returnData .= idea_push_leader_board_render_output($boardNumber); 
+        }
+
+    }
+
+    echo $returnData;
     
     wp_die();
 }
@@ -518,6 +542,35 @@ function idea_push_get_voter_array($ideaId,$upOrDown){
     return get_post_meta($ideaId,$upOrDown,true);
  
 }
+
+
+
+//gets the users name
+function idea_push_get_user_name($userId){
+    if(has_filter( 'idea_push_change_user_name' )){
+        return apply_filters( 'idea_push_change_user_name', $userId );
+    } else {
+        $userObject = get_user_by('id',$userId);  
+        return $userObject->first_name; 
+    }
+}
+
+//gets the link to the authors page
+function idea_push_get_user_author_page($userId){
+
+    if(has_filter( 'idea_push_change_author_link' )){
+        return apply_filters( 'idea_push_change_author_link', $userId );
+    } else {
+        
+        $userObject = get_user_by('id',$userId);    
+
+        return get_site_url().'/author/'.$userObject->user_login.'/?post_type=idea';
+
+    }
+
+}
+
+
 
 
 

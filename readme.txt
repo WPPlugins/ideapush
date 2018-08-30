@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 4.0
+* Stable tag: 4.3
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,17 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.3 =
+* New setting to prevent user profile editing
+* New filter hooks to modify the users name, link and image - please see FAQ for examples
+
+= 4.2 =
+* Fixed bug with translation of mobile button not working due to previous update
+
+= 4.1 =
+* Updated FAQ
+* Fixed pro issue of leaderboard disappearing after idea created
 
 = 4.0 =
 * Pro feature - a new setting for each board which enables users to edit or delete their ideas from the frontend!
@@ -298,6 +309,17 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.3 =
+* New setting to prevent user profile editing
+* New filter hooks to modify the users name, link and image - please see FAQ for examples
+
+= 4.2 =
+* Fixed bug with translation of mobile button not working due to previous update
+
+= 4.1 =
+* Updated FAQ
+* Fixed pro issue of leaderboard disappearing after idea created
 
 = 4.0 =
 * Pro feature - a new setting for each board which enables users to edit or delete their ideas from the frontend!

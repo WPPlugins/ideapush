@@ -261,15 +261,15 @@ function idea_push_board_shortcode($atts) {
                             
                             $currentOption = $options['idea_push_form_settings'];
 
-                            $explodedOptions = explode('||||',$currentOption);
+                            $explodedOptions = explode('^^^^',$currentOption);
 
                             //gets the submit idea button text from the specific form settings
                             foreach($explodedOptions as $formSetting){
 
                                 $explodedSubOptions = explode('|||',$formSetting);
-                        
+                                
                                 $settingName = $explodedSubOptions[0];
-                        
+                                
                                 if($settingName == $formSettings){
                         
                                     $standardFormLabels = $explodedSubOptions[1];
@@ -278,6 +278,8 @@ function idea_push_board_shortcode($atts) {
 
                                 }
                             }  
+
+                            
 
                             if(isset($standardFormLabelsExploded[6]) && strlen($standardFormLabelsExploded[6])>1){
                                 $ideaButtonText = esc_html($standardFormLabelsExploded[6]);    
@@ -294,10 +296,10 @@ function idea_push_board_shortcode($atts) {
 
                                 //if pro do leaderboard
                                 //we may need to do a condition to show this conditionally based on an option
-                                if($ideapush_is_pro == 'YES' && $hideLeaderboard !== 'Yes'){
-
-                                    $html .= idea_push_leader_board_render_output($a['board']);    
-
+                                if($ideapush_is_pro == 'YES'){
+                                    if($hideLeaderboard !== 'Yes'){
+                                        $html .= idea_push_leader_board_render_output($a['board']); 
+                                    }
                                 }
 
                             $html .= '</div>'; //end container    

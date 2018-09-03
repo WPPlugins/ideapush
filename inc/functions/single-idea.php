@@ -19,9 +19,13 @@ function idea_push_add_content_after_title( $content ) {
         $showBoardTo = $getBoardSettings[14];
         
         $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
-        
-        $currentUserObject = get_user_by( 'id', $currentUserId);
-        $currentUserRole = $currentUserObject->roles;
+
+        if($currentUserId == false){
+            $currentUserRole = array();
+        } else {
+            $currentUserObject = get_user_by( 'id', $currentUserId);
+            $currentUserRole = $currentUserObject->roles;
+        }
         
         if(in_array($showBoardTo, $currentUserRole) || $showBoardTo == "Everyone"){
         

@@ -64,7 +64,7 @@ h1 {
 #ideapush_settings_form .tab-titles {
     display: table !important;
     width: 100% !important;
-    margin-bottom: -7px !important;
+    margin-bottom: -12px !important;
 }
 
 #ideapush_settings_form .ui-tab {
@@ -645,6 +645,7 @@ h1 {
 
 .tab-titles li {
         margin-bottom: 0px;
+        display: inline-block;
 }
 
 .ideapush_settings_row h2, .ui-dialog-titlebar {

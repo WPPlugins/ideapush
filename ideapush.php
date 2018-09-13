@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 4.4
+*		Version: 4.9
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -64,7 +64,7 @@ function idea_push_create_custom_post_type() {
         'labels'              => $labels,
         // Features this CPT supports in Post Editor
     //    'supports'            => array( 'title', 'editor', 'author', 'thumbnail', 'comments', 'revisions', 'custom-fields',),
-        'supports'            => array( 'title', 'editor', 'author', 'thumbnail', 'comments', 'revisions',),
+        'supports'            => array( 'title', 'editor', 'author', 'thumbnail', 'comments', 'revisions','excerpt'),
         
         // You can associate this CPT with a taxonomy or custom taxonomy. 
         'taxonomies'          => array( 'idea-boards' ),
@@ -350,6 +350,17 @@ function idea_push_create_predefined_statuses() {
           )
         );
    }
+
+   if(get_term_by('name', 'Duplicate', 'status') == false){
+        wp_insert_term(
+        'Duplicate', // the term 
+        'status', // the taxonomy
+        array(
+            'description'=> '',  
+            'slug' => 'duplicate'
+        )
+        );
+    }
     
     
     
@@ -808,6 +819,11 @@ function idea_push_above_all_ideas_table() {
             background-color: #f05d55;
             color: #fff !important;
         }
+
+        .column-status .duplicate {
+            background-color: #e2e0e0;
+            color: #fff !important;
+        }
         
         
         .column-status a {
@@ -1169,7 +1185,28 @@ function idea_push_plugin_links( $links, $file ) {
     return $links;
  }
  add_filter( 'plugin_row_meta', 'idea_push_plugin_links', 10, 2 );
+/**
+* 
+*
+*
+* save tab memory
+*/
+function idea_push_save_tab_memory() {
+    
+    //get board name from ajax call
+    $tabName = sanitize_text_field($_POST['tab']);
+ 
+    //set a transient for the tab memory
+    set_transient('ideapush-tab-memory',$tabName,WEEK_IN_SECONDS*1);
 
+    echo 'SUCCESS';
+
+    //die
+    wp_die();
+
+ 
+}
+add_action( 'wp_ajax_save_tab_memory', 'idea_push_save_tab_memory' );
 
 
 

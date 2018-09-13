@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 4.4
+* Stable tag: 4.9
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,8 @@ Upgrade to pro to unlock multiple boards and our powerful idea suggestion system
 * Custom fields and multiple form settings
 * User idea editing and deleting
 * Leaderboards
+* An awesome integration with Jira
+* Merge duplicate ideas
 
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
 
@@ -114,6 +116,24 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.9 =
+* Better encapsulation of board header text so you can hide it with css if necessary
+* Pro feature - now admins and editors can mark an idea as a duplicate and merge it with another idea!
+
+= 4.8 =
+* More advanced tab memory
+* Updated FAQ
+* Pro feature - now there's a JIRA integration!
+
+= 4.7 =
+* Prevents redeclaration of function in the shortcode header
+
+= 4.6 =
+* Fixed bug where if you created a tag in the backend and it had no ideas associated to the tag the tag would not show in tag suggestions
+
+= 4.5 =
+* Fix when putting custom HTML onto ideas from backend affecting the edit and delete buttons
 
 = 4.4 =
 * Minor bug fix for showing single idea to non-logged in user to remove PHP error message
@@ -312,6 +332,24 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.9 =
+* Better encapsulation of board header text so you can hide it with css if necessary
+* Pro feature - now admins and editors can mark an idea as a duplicate and merge it with another idea!
+
+= 4.8 =
+* More advanced tab memory
+* Updated FAQ
+* Pro feature - now there's a JIRA integration!
+
+= 4.7 =
+* Prevents redeclaration of function in the shortcode header
+
+= 4.6 =
+* Fixed bug where if you created a tag in the backend and it had no ideas associated to the tag the tag would not show in tag suggestions
+
+= 4.5 =
+* Fix when putting custom HTML onto ideas from backend affecting the edit and delete buttons
 
 = 4.4 =
 * Minor bug fix for showing single idea to non-logged in user to remove PHP error message

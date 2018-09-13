@@ -61,18 +61,10 @@ function idea_push_header_render_output($boardNumber,$showing){
     //filter
     $html .= '<div class="ideapush-idea-filter">';
 
-        $html .= __( 'Showing', 'ideapush' );
+        $html .= '<span class="showing-text">'.__( 'Showing', 'ideapush' ).'</span>';
         $html .= '<select data-user-id="'.$currentUserId.'" class="ideapush-sort">';
 
-
-            function idea_push_check_default_showing($optionValue,$defaultShowing){
-                if($optionValue == $defaultShowing){
-                    return 'selected="selected"';
-                } else {
-                    return '';
-                }
-            }
-
+        
 
             $html .= '<option value="popular" '.idea_push_check_default_showing('popular',$defaultShowing).'>'.__( 'Popular', 'ideapush' ).'</option>';
             $html .= '<option value="recent" '.idea_push_check_default_showing('recent',$defaultShowing).'>'.__( 'Recent', 'ideapush' ).'</option>';
@@ -102,7 +94,7 @@ function idea_push_header_render_output($boardNumber,$showing){
 
 
 
-        $html .= ' '.__( 'ideas that are', 'ideapush' );
+        $html .= ' <span class="ideas-that-are-text">'.__( 'ideas that are', 'ideapush' ).'</span>';
         $html .= '<select class="ideapush-status-filter">';
 
     
@@ -186,7 +178,7 @@ function idea_push_header_render_output($boardNumber,$showing){
 
 
 
-            $html .= ' '.__( 'with tags', 'ideapush' ); 
+            $html .= ' <span class="with-tags-text">'.__( 'with tags', 'ideapush' ).'</span>'; 
             $html .= '<select class="ideapush-tags-filter">';
 
 
@@ -263,6 +255,7 @@ function idea_push_header_render_output($boardNumber,$showing){
             $ideaScope = 'Board';
         }
 
+        //we want to output this anyway even if suggested ideas are disabled because we can use this for the duplicate idea feature
         $html .= idea_push_output_suggested_ideas($ideaScope,$boardId);
 
     }

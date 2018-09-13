@@ -570,7 +570,13 @@ function idea_push_get_user_author_page($userId){
 
 }
 
-
+function idea_push_check_default_showing($optionValue,$defaultShowing){
+    if($optionValue == $defaultShowing){
+        return 'selected="selected"';
+    } else {
+        return '';
+    }
+}
 
 
 

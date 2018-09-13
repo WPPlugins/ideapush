@@ -378,6 +378,11 @@
     color: #414042;
 }
 
+.idea-item-status-duplicate {
+    border-color: #e2e0e0;
+    color: #e2e0e0;
+}
+
 .idea-item-comments {
     font-weight: 300; 
     margin-left: 20px;
@@ -1423,6 +1428,13 @@ a.ideapush-login-link {
     cursor: pointer;
 }
 
+.duplicate-container {
+    display: inline-block;
+    margin-bottom: 15px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
 .alertify .ok, .alertify .cancel {
     border-width: 2px !important;
     border-radius: 4px;
@@ -1524,4 +1536,10 @@ a.ideapush-login-link {
 
 .ideapush-form-idea-content-popup {
     width: 100% !important;
+}
+
+.original-idea-selection {
+    width: 100%;
+    height: 49px;
+    font-size: 20px;
 }

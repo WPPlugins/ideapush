@@ -245,6 +245,28 @@ function idea_push_settings_init() {
 		'idea_push_notification_author_idea_change_completed_content_render', 
 		'notifications', 
 		'idea_push_notifications' 
+    );
+    
+    //author duplicate
+    add_settings_field( 
+		'idea_push_notification_author_idea_change_duplicate_enable','', 
+		'idea_push_notification_author_idea_change_duplicate_enable_render', 
+		'notifications', 
+		'idea_push_notifications' 
+	);
+    
+    add_settings_field( 
+		'idea_push_notification_author_idea_change_duplicate_subject','', 
+		'idea_push_notification_author_idea_change_duplicate_subject_render', 
+		'notifications', 
+		'idea_push_notifications' 
+	);
+    
+    add_settings_field( 
+		'idea_push_notification_author_idea_change_duplicate_content','', 
+		'idea_push_notification_author_idea_change_duplicate_content_render', 
+		'notifications', 
+		'idea_push_notifications' 
 	);
     
     
@@ -863,7 +885,7 @@ function idea_push_ideapush_support_callback(){
                         
                     </div>
 
-                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'I am a developer, do you provide an filters?', 'ideapush' ); ?></h3>
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'I am a developer, do you provide any filters?', 'ideapush' ); ?></h3>
                     <div>
                         <?php _e( 'Yes, we currently provide 3 filters:
 
@@ -957,7 +979,20 @@ Now once someone is registered with your site they will be able to log in and ou
                             ', 'ideapush' ); ?> 
                     </div>
 
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'I don\'t need the reviewed status how do I get rid of it?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'It\'s not possible to remove the reviewed status completely from the plugin unlike some of the other statuses because the reviewed status is where graduated ideas live. But it\'s possible to hide it which effectively removes it. This can be done by setting the vote threshold limit so high like 9999 let\'s say that no idea can graduate. You can then use CSS to hide the Reviewed option in the status dropdown with the following code:</br><code>.ideapush-status-filter option[value=reviewed] {display: none !important;}</code> ', 'ideapush' ); ?> 
+                    </div>
 
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'When I put the shortcode on the page nothing shows!', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'This is likely due to a plugin conflict. Please disable all plugins and see if IdeaPush works, then activate the plugins one by one and see which one is causing the issue. For example there is a known plugin conflict with the plugin called "Open Graph Protocol". This conflict is not due to any fault of IdeaPush and I am extremely doubtful that any plugin conflict would be caused by IdeaPush because the shortcode is fairly straight forward and does not rely on anything external to work. You should also try using a stock standard theme like Twenty Sixteen and see if this resolves the issue. Another issue could be a javascript error caused by your theme or another plugin. IdeaPush needs javascript to carry out a lot of the interactivity of the plugin. If there is a javascript error some of this functionality may not work and some things may not even render/show correctly. Please open your browser console and see if there are any errors.', 'ideapush' ); ?> 
+                    </div>
+
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'How does idea duplicate merging work?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'When you click the mark as duplicate icon next to an idea you will be prompted to select the original idea you want to merge with. Once you click submit, the duplicate idea will be given the status "Duplicate", a notification will be sent to the duplicate idea author (if enabled in the plugin settings), and the votes from the duplicate idea will be transferred over to the original idea. How this transfer works is that a check is done to ensure that if someone voted on both the original and duplicate idea this vote will not transfer as this person has already declared their position for the idea. Only votes where the person did not vote for the original idea will be transferred across.', 'ideapush' ); ?> 
+                    </div>
 
 
 
@@ -1205,8 +1240,8 @@ function idea_push_notification_email_render(){
     idea_push_settings_code_generator('idea_push_notification_email','Admin Notification Email','','text','','','','');  
 }
 
-function idea_push_tab_memory_render() {                                     idea_push_settings_code_generator('idea_push_tab_memory','Tab Memory','Remembers the last settings tab','text','','','','hidden-row');   
-}
+// function idea_push_tab_memory_render() {                                     idea_push_settings_code_generator('idea_push_tab_memory','Tab Memory','Remembers the last settings tab','text','','','','hidden-row');   
+// }
 
 
 
@@ -1448,6 +1483,27 @@ function idea_push_notification_author_idea_change_completed_content_render() {
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
     idea_push_settings_code_generator('idea_push_notification_author_idea_change_completed_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been completed. Thank you',$values,'','email-content');  
+}
+
+//author duplicate
+function idea_push_notification_author_idea_change_duplicate_enable_render() {  
+    
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_duplicate_enable','Author notification when status changed to duplicate','','checkbox','','','','enable-email-notification-checkbox');   
+}
+
+
+function idea_push_notification_author_idea_change_duplicate_subject_render() { 
+    
+    $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
+    
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_duplicate_subject','Email subject','','shortcode','Your idea - [Idea Title] - has been marked as a duplicate and it has been merged with another idea.',$values,'','email-subject');  
+}
+
+function idea_push_notification_author_idea_change_duplicate_content_render() { 
+    
+    $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
+    
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_duplicate_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been marked as a duplicate and it has been merged with another idea. Thank you',$values,'','email-content');  
 }
 
 

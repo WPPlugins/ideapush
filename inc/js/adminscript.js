@@ -76,19 +76,21 @@ jQuery(document).ready(function ($) {
     });
     
     
-    //add link to hidden link setting when a tab is clicked
-    $('.wrap').on("click", ".nav-tab", function () {
-        var tab = $(this).attr('href');
-        $('#idea_push_tab_memory').val(tab);
-    });
+    // //add link to hidden link setting when a tab is clicked
+    // $('.wrap').on("click", ".nav-tab", function () {
+    //     var tab = $(this).attr('href');
+    //     $('#idea_push_tab_memory').val(tab);
+    // });
     
     
     
     //load previous tab when opening settings page
-    if($('#idea_push_tab_memory').length) {
-        if($('#idea_push_tab_memory').val().length > 1) {
+    if($('#ideapush_settings_form').length) {
 
-        var tab = $('#idea_push_tab_memory').val();  
+        //get tab memory
+        var tab = $('#ideapush_settings_form').attr('data-tab-memory');
+
+        if(tab.length > 1) {
 
         var index = $(tab).index() - 1;
         $('#tabs').tabs({
@@ -96,6 +98,24 @@ jQuery(document).ready(function ($) {
         });
         }
     }
+
+    //save tab memory via ajax
+    $('.wrap').on("click", ".nav-tab", function () {
+
+        var tab = $(this).attr('href');
+
+        var data = {
+            'action': 'save_tab_memory',
+            'tab': tab,
+        };
+
+        jQuery.post(ajaxurl, data, function (response) {
+            console.log(response);
+        });
+
+    });
+
+
     
     
     //makes shortcode buttons push values over
@@ -1181,6 +1201,39 @@ jQuery(document).ready(function ($) {
         
     
     }); //end zendesk finalisation
+
+
+    $('.wrap').on("click",".jira-finalisation",function(event) {
+        event.preventDefault();
+        
+        
+        $('<div class="notice notice-warning is-dismissible jira-loading-message"><p><i class="fa fa-spinner" aria-hidden="true"></i> Please wait while we carry out these actions on your Jira account...</p></div>').insertAfter('.jira-finalisation');
+        
+        var data = {
+            'action': 'jira_finalisation',
+
+        };
+
+        jQuery.post(ajaxurl, data, function (response) {
+
+            console.log(response);
+  
+            $('.jira-loading-message').remove();
+
+            $('<div class="notice notice-success is-dismissible jira-saved-message"><p>The actions on your Jira account have been completed. There is no need to save the settings.</p></div>').insertAfter('.jira-finalisation');
+
+            setTimeout(function() {
+                $('.jira-saved-message').slideUp();
+            }, 5000);
+            
+
+        }); //end jquery post
+
+        
+        
+    
+    }); //end zendesk finalisation
+
     
     
     
@@ -1202,10 +1255,26 @@ jQuery(document).ready(function ($) {
             $('.unique-phrase-message').slideUp();
             
         }
-       
+     
+    });
+
+    $('body').on('keyup', '#idea_push_jira_unique_phrase',function(){
+        
+        var inputValue = $(this).val();
+        var hasNumber = /\d/;
         
         
-        
+        if(inputValue.length < 8 || inputValue.indexOf(' ') >= 0 || hasNumber.test(inputValue) == false || /[a-z]/i.test(inputValue) == false){
+            
+            $('.unique-phrase-message').remove();
+            
+            $('<div class="notice notice-error is-dismissible unique-phrase-message inline"><p>Please ensure you enter a phrase which has letters, numbers and is at least 8 characters long and does not have spaces.</p></div>').insertAfter('#idea_push_jira_unique_phrase');    
+            
+        } else {
+            $('.unique-phrase-message').slideUp();
+            
+        }
+     
     });
     
     

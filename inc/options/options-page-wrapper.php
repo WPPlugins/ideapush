@@ -145,8 +145,20 @@ $options = get_option('idea_push_settings');
         
         
 
-    <!--start form-->    
-    <form id="ideapush_settings_form" action="options.php" method="post">
+    <!--start form-->   
+    <?php
+        //set tab memory if exists
+        //get transient
+        if(!get_transient('ideapush-tab-memory')){
+            $tabMemory = '#boards';   
+        } else {
+            $tabMemory = get_transient('ideapush-tab-memory');
+        }
+
+
+    ?>
+
+    <form id="ideapush_settings_form" data-tab-memory="<?php echo $tabMemory; ?>" action="options.php" method="post">
        
         <div id="tabs" class="nav-tab-wrapper"> 
             <ul class="tab-titles">

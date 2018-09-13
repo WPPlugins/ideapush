@@ -548,16 +548,29 @@
             
         }
 
-        //do user edit/delete if enabled
-        if(isset($boardSettings[25]) && $boardSettings[25] == 'Yes'){
+        global $ideapush_is_pro;
 
-            //only show if the user has permission to do the action
-            if(get_the_author_meta('ID',$ideaPost->post_author) == get_current_user_id()){
-                $html .= idea_push_user_edit_delete($ideaPost->ID);
+        if($ideapush_is_pro == 'YES'){
+            //do user edit/delete if enabled
+            if(isset($boardSettings[25]) && $boardSettings[25] == 'Yes'){
+
+                //only show if the user has permission to do the action
+                if(get_the_author_meta('ID',$ideaPost->post_author) == get_current_user_id()){
+                    $html .= idea_push_user_edit_delete($ideaPost->ID);
+                }
+
             }
 
+            //if the user is admin also enable duplicate feature
+            if( current_user_can('editor') || current_user_can('administrator') ) {
+                $html .= idea_push_admin_duplicate($ideaPost->ID);
+            }
             
+
         }
+
+        
+
 
         $html .= '</div>';
 

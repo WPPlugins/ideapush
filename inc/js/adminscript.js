@@ -729,14 +729,14 @@ jQuery(document).ready(function ($) {
             
             
             
-            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'|'+pagination+'|'+enableChallenge +'|'+challengeVictory+'|'+challengeDate +'|'+challengeTime+'|'+challengeMessage+'|'+challengeVictoryMessage+'|'+tagScope+'|'+fieldSettings+'|'+ideaScope+'|'+userIdeaEditDelete+'|'+hideLeaderboard+'||';
+            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'|'+pagination+'|'+enableChallenge +'|'+challengeVictory+'|'+challengeDate +'|'+challengeTime+'|'+challengeMessage+'|'+challengeVictoryMessage+'|'+tagScope+'|'+fieldSettings+'|'+ideaScope+'|'+userIdeaEditDelete+'|'+hideLeaderboard+'^^^';
 
             // console.log(singleBoardSetting);
 
             
             data += singleBoardSetting;
             
-            var singleComparisonData = boardId+'|'+boardName+'||';
+            var singleComparisonData = boardId+'|'+boardName+'^^^';
             
             comparisonData += singleComparisonData;
             
@@ -911,7 +911,13 @@ jQuery(document).ready(function ($) {
         var dataToAppend = '';
         
         //turn the value into array
-        var boardConfigurationArray = boardConfiguration.split('||');
+        //if the board configuration contains ^^^ split by that value, otherwise split by the legacy ||
+        if( boardConfiguration.indexOf('^^^') !== -1 ){
+            var boardConfigurationArray = boardConfiguration.split('^^^');
+        } else {
+            var boardConfigurationArray = boardConfiguration.split('||');
+        }
+        
         
         //loop through array
         for(var i =0; i<boardConfigurationArray.length;i++){

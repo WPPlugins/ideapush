@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 4.9
+*		Version: 4.10
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -650,7 +650,7 @@ function idea_push_taxonomy_save_routine() {
 
     //get board name from ajax call
     $comparisonData = $_POST['comparisonData'];
-    $explodeTheData = explode("||", $comparisonData);
+    $explodeTheData = explode("^^^", $comparisonData);
     
     $boardIdArray = array();
     

@@ -1097,24 +1097,35 @@ function idea_push_boards_callback(){
     //get current option
     $currentOption = $options['idea_push_form_settings'];
 
- 
-    //get the options and split it into chunks
-    if(strpos($currentOption, '^^^^') !== false){
-        $explodedOptions = explode('^^^^',$currentOption);
+    if( isset($currentOption) ){
+
+        //get the options and split it into chunks
+        if(strpos($currentOption, '^^^^') !== false){
+            $explodedOptions = explode('^^^^',$currentOption);
+        } else {
+            $explodedOptions = explode('||||',$currentOption);   
+        }
+
+        //if there are no items also set the default value to Default
+        if( count($explodedOptions)>0 ){
+            foreach($explodedOptions as $formSetting){
+
+                $explodedSubOptions = explode('|||',$formSetting);
+    
+                $settingName = $explodedSubOptions[0];
+    
+                $formSettingData .= $settingName.'|';
+    
+            }
+        } else {
+            $formSettingData = 'Default';     
+        }
+
+        
+
     } else {
-        $explodedOptions = explode('||||',$currentOption);   
+        $formSettingData = 'Default';    
     }
-
-
-    foreach($explodedOptions as $formSetting){
-
-        $explodedSubOptions = explode('|||',$formSetting);
-
-        $settingName = $explodedSubOptions[0];
-
-        $formSettingData .= $settingName.'|';
-
-    }   
 
 
     echo '<div id="idea-push-form-settings" style="display: none;" data="'.$formSettingData .'"></div>';
@@ -1776,7 +1787,6 @@ function idea_push_form_settings_render() {
     $html .= '<ul id="form-settings-container">';
 
 
-
     function idea_push_form_setting_builder($currentOption){
 
         $html = '';
@@ -1787,10 +1797,6 @@ function idea_push_form_settings_render() {
         } else {
             $explodedOptions = explode('||||',$currentOption);   
         }
-
-        
-        
-
 
         //if the values are blank actually make blank
         function idea_push_replace_blank_value($input){
@@ -1809,7 +1815,6 @@ function idea_push_form_settings_render() {
             $settingName = $explodedSubOptions[0];
 
             // print_r($explodedSubOptions);
-            
 
             if(strlen($settingName)>0){
 
@@ -1981,7 +1986,7 @@ function idea_push_form_settings_render() {
     //here we run check whether setting exists or not, if it does use the option and send to function, otherwise create a new string using the existing settings
     if(isset($currentOption) && strlen($currentOption)>0){
         $html .= idea_push_form_setting_builder($currentOption);
-    } elseif(isset($options['idea_push_form_title'])) {
+    } elseif(isset($options['idea_push_form_title']) && strlen($options['idea_push_form_title'])>0) {
         //build the option from existing settings
         $oldSettings = '||||Default|||'.$options['idea_push_form_title'].'||'.$options['idea_push_idea_title'].'||'.$options['idea_push_idea_description'].'||'.$options['idea_push_idea_tags'].'||'.$options['idea_push_attachment_text'].'||'.$options['idea_push_submit_button'].'||'.$options['idea_push_submit_idea_button'].'||';
         
@@ -1989,7 +1994,6 @@ function idea_push_form_settings_render() {
 
     } else {
         $noSettings = '||||Default||| || || || || || || ||';
-        
         $html .= idea_push_form_setting_builder($noSettings);
     }
 

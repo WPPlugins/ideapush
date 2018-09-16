@@ -256,7 +256,11 @@ function idea_push_get_board_settings($boardId){
 
     $boardSettings = $options['idea_push_board_configuration'];
         
-    $explodeBoardSettings = explode('||',$boardSettings);
+    if( strpos($boardSettings, '^^^') !== false ){
+        $explodeBoardSettings = explode('^^^',$boardSettings);
+    } else {
+        $explodeBoardSettings = explode('||',$boardSettings);
+    }
 
     foreach ($explodeBoardSettings as $boardSetting){
 

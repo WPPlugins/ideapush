@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 4.10
+* Stable tag: 4.11
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.11 =
+* Critical fix for issue caused by recent update in version 4.10
 
 = 4.10 =
 * Finally a fix for the issue which would create multiple boards unexpectedly
@@ -335,6 +338,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.11 =
+* Critical fix for issue caused by recent update in version 4.10
 
 = 4.10 =
 * Finally a fix for the issue which would create multiple boards unexpectedly

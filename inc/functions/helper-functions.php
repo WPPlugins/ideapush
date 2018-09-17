@@ -581,7 +581,51 @@ function idea_push_check_default_showing($optionValue,$defaultShowing){
         return '';
     }
 }
+/**
+* 
+*
+*
+* Adds a counter to either rosters, teams or dates or members
+* input should be either roster,team,date, notification,autonotification
+*/
+function idea_push_user_counter($type) {
 
+    $optionName = 'idea_push_counter';
+
+    //get existing option
+    $existingValue = get_option($optionName);
+
+    //if the option doesnt even exist we need to create it
+    if($existingValue == false){
+        //the option doesn't exist so we need to create it
+        $existingValue = array($type=>1);  
+        $updatedNumber = 1; 
+    } else {
+        //the option at least exists
+        //check to see if the type is in the array
+        if(array_key_exists($type,$existingValue)){
+            //the item exists so we need to update it
+            $typeValue = $existingValue[$type];
+            //add one to it
+            $typeValue++;
+            //now update the option
+            $existingValue[$type] = $typeValue;
+
+            $updatedNumber = $typeValue;
+            
+        } else {
+            //the option exists but the type doesnt
+            $existingValue[$type] = 1;
+            $updatedNumber = 1; 
+
+        }
+    }
+
+
+    update_option($optionName,$existingValue);
+    return $updatedNumber;
+
+} 
 
 
 

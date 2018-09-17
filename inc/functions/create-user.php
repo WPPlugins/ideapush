@@ -20,9 +20,10 @@ function idea_push_create_user_common($firstName,$lastName,$email){
         return 'The input is not valid';
     }
     
+    $getUserCounter = idea_push_user_counter('user');
     
     $userdata = array(
-        'user_login'  =>  strtolower($firstName).'-'.strtolower($lastName).'-'.$ipAddress,
+        'user_login'  =>  strtolower($firstName).'-'.strtolower($lastName).'-'.$getUserCounter,
         'display_name'  =>  $firstName,
         'nickname'  =>  $firstName,
         'first_name'  =>  $firstName,

@@ -187,7 +187,9 @@ function idea_push_header_render_output($boardNumber,$showing){
 
                 $tagTerms = idea_push_get_tags($boardId);
 
-                //lets only grab the top 15 tags otherwise the dropdown will become too big
+                //lets sort these tags alphabetically
+                $tagTermsArray = array();
+
                 foreach($tagTerms as $tagTerm){
 
                     //if tag contains BoardTag, remove it from the tag name
@@ -201,21 +203,27 @@ function idea_push_header_render_output($boardNumber,$showing){
                         $tagName = $tagTerm->name;
                     }
 
+                    $tagTermsArray[$tagTerm->term_id] = $tagName; 
 
-                    if($tagTerm->term_id == $defaultTag){
 
-                        $html .= '<option value="'.esc_attr($tagTerm->term_id).'" selected="selected">'.esc_html($tagName).'</option>';
+                }    
+
+                //sort the array by value
+                natcasesort($tagTermsArray);
+
+                //lets only grab the top 15 tags otherwise the dropdown will become too big
+                foreach($tagTermsArray as $tagId => $tagName){
+
+                    if($tagId == $defaultTag){
+
+                        $html .= '<option value="'.esc_attr($tagId).'" selected="selected">'.esc_html($tagName).'</option>';
 
                         // $tagMatch = $tagTerm->term_id;
 
                     } else {
-                        $html .= '<option value="'.esc_attr($tagTerm->term_id).'">'.esc_html($tagName).'</option>';    
+                        $html .= '<option value="'.esc_attr($tagId).'">'.esc_html($tagName).'</option>';    
 
                     }
-
-
-
-
                 }    
 
             $html .= '</select>';

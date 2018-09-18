@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 4.12
+* Stable tag: 4.13
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.13 =
+* Tags are now sorted alphabetically in the board header drop down
 
 = 4.12 =
 * We now no longer store user ip addresses in usernames and instead use a counter system which is better practice
@@ -341,6 +344,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.13 =
+* Tags are now sorted alphabetically in the board header drop down
 
 = 4.12 =
 * We now no longer store user ip addresses in usernames and instead use a counter system which is better practice

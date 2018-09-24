@@ -568,7 +568,7 @@ function idea_push_get_user_author_page($userId){
         
         $userObject = get_user_by('id',$userId);    
 
-        return get_site_url().'/author/'.$userObject->user_login.'/?post_type=idea';
+        return get_home_url().'/author/'.$userObject->user_login.'/?post_type=idea';
 
     }
 

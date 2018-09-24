@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 4.13
+* Stable tag: 4.17
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,19 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.17 =
+* Fix to voter notifications not working
+
+= 4.16 =
+* Fix to notification not working caused by version 4.15
+
+= 4.15 =
+* New notification to send notification to idea author when their idea is published after being on hold
+
+= 4.14 =
+* Small bug fix when the home url was different to site url which can affect author links
+* Small bug fix when showing related ideas thanks @jenshaizmann
 
 = 4.13 =
 * Tags are now sorted alphabetically in the board header drop down
@@ -344,6 +357,19 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.17 =
+* Fix to voter notifications not working
+
+= 4.16 =
+* Fix to notification not working caused by version 4.15
+
+= 4.15 =
+* New notification to send notification to idea author when their idea is published after being on hold
+
+= 4.14 =
+* Small bug fix when the home url was different to site url which can affect author links
+* Small bug fix when showing related ideas thanks @jenshaizmann
 
 = 4.13 =
 * Tags are now sorted alphabetically in the board header drop down

@@ -164,26 +164,23 @@ function idea_push_common_status($ideaId,$oldStatus,$newStatus,$currentUser){
         }
 
 
-        //lets do our voters
+        //lets do our voters notifications
         if(isset($options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_enable'])){
 
+
             //get positive voters
-            $positiveVoters = get_post_meta($ideaId,'up-voters',true);    
+            $positiveVoters = get_post_meta($ideaId,'up-voters',true);  
 
-            //split the string into an array
-            $positiveVotersArray = explode(',',$positiveVoters);
+            foreach($positiveVoters as $voter){
 
+                if(strlen($voter[0])>0){
 
-            foreach($positiveVotersArray as $voter){
+                    $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_subject'],$voter[0]);
 
-                if(strlen($voter)>0){
-
-                    $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_subject'],$voter);
-
-                    $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_content'],$voter);
+                    $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_voter_idea_change_'.$statusRenamed.'_content'],$voter[0]);
 
                     //get voter email
-                    $voterEmail = get_user_by('id',$voter);    
+                    $voterEmail = get_user_by('id',$voter[0]);    
                     $voterEmail = $voterEmail->user_email;
 
                     //send email to author on first publush
@@ -283,6 +280,42 @@ function idea_push_render_status($status,$onlyOrExcept){
     return $html;
     
 }
+
+//lets do an author notification when an idea goes from pending to published
+function idea_push_when_post_is_published( $new_status, $old_status, $post ) {
+    if ( ( 'publish' === $new_status && 'pending' === $old_status )
+        && 'idea' === $post->post_type) {
+
+        //get settings
+        $options = get_option('idea_push_settings');
+
+        if(isset($options['idea_push_notification_author_idea_published_enable'])){
+
+            $ideaId = $post->ID;
+
+            $subject = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_author_idea_published_subject'],'');
+
+            $body = idea_push_shortcode_replacement($ideaId, $options['idea_push_notification_author_idea_published_content'],'');
+
+            $postAuthorId = get_post_field( 'post_author', $ideaId );
+            $postAuthor = get_user_by('id',$postAuthorId);
+            $postAuthorEmail = $postAuthor->user_email;
+
+            //send the notification
+            idea_push_send_email($postAuthorEmail,$subject,$body);
+
+            //also add this to idea history...
+            do_action('idea_push_idea_published_after_pending_author_notification',$ideaId,$options['idea_push_notification_author_idea_published_subject'].'|'.$options['idea_push_notification_author_idea_published_content']);
+            
+
+
+        }
+
+
+
+    }
+}
+add_action( 'transition_post_status', 'idea_push_when_post_is_published', 10, 3 );
 
 
 ?>

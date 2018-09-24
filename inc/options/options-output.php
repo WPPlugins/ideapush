@@ -129,6 +129,28 @@ function idea_push_settings_init() {
 		'idea_push_notification_author_idea_created_reviewed_content_render', 
 		'notifications', 
 		'idea_push_notifications' 
+    );
+    
+    //author review published
+    add_settings_field( 
+		'idea_push_notification_author_idea_published_enable','', 
+		'idea_push_notification_author_idea_published_enable_render', 
+		'notifications', 
+		'idea_push_notifications' 
+	);
+    
+    add_settings_field( 
+		'idea_push_notification_author_idea_published_subject','', 
+		'idea_push_notification_author_idea_published_subject_render', 
+		'notifications', 
+		'idea_push_notifications' 
+	);
+    
+    add_settings_field( 
+		'idea_push_notification_author_idea_published_content','', 
+		'idea_push_notification_author_idea_published_content_render', 
+		'notifications', 
+		'idea_push_notifications' 
 	);
     
     
@@ -296,22 +318,22 @@ function idea_push_settings_init() {
     
     //voter review
     add_settings_field( 
-		'idea_push_notification_voter_idea_change_review_enable','', 
-		'idea_push_notification_voter_idea_change_review_enable_render', 
+		'idea_push_notification_voter_idea_change_reviewed_enable','', 
+		'idea_push_notification_voter_idea_change_reviewed_enable_render', 
 		'notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
-		'idea_push_notification_voter_idea_change_review_subject','', 
-		'idea_push_notification_voter_idea_change_review_subject_render', 
+		'idea_push_notification_voter_idea_change_reviewed_subject','', 
+		'idea_push_notification_voter_idea_change_reviewed_subject_render', 
 		'notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
-		'idea_push_notification_voter_idea_change_review_content','', 
-		'idea_push_notification_voter_idea_change_review_content_render', 
+		'idea_push_notification_voter_idea_change_reviewed_content','', 
+		'idea_push_notification_voter_idea_change_reviewed_content_render', 
 		'notifications', 
 		'idea_push_notifications' 
 	);
@@ -768,6 +790,12 @@ function idea_push_ideapush_support_callback(){
                                     <td class="action-purpose">Author notification when an idea is pending review for admin approval</td>
                                     <td class="action-name">idea_push_idea_created_reviewed_author_notification</td>
                                     <td class="action-parameters">$newIdeaId, $content</td>
+                                </tr>
+
+                                <tr class="action-item">
+                                    <td class="action-purpose">Author notification when an idea is published afetr being on hold/pending</td>
+                                    <td class="action-name">idea_push_idea_published_after_pending_author_notification</td>
+                                    <td class="action-parameters">$ideaId, $content</td>
                                 </tr>
                                 
                                 
@@ -1382,6 +1410,36 @@ function idea_push_notification_author_idea_created_reviewed_content_render() {
 
 
 
+
+
+//author idea published after being on hold
+function idea_push_notification_author_idea_published_enable_render() {  
+    
+    idea_push_settings_code_generator('idea_push_notification_author_idea_published_enable','Author notification when idea is published after being under review','','checkbox','','','','enable-email-notification-checkbox');   
+}
+
+
+
+function idea_push_notification_author_idea_published_subject_render() { 
+    
+    $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
+    
+    idea_push_settings_code_generator('idea_push_notification_author_idea_published_subject','Email subject','','shortcode','Your idea - [Idea Title] - has been approved and is now published',$values,'','email-subject');  
+}
+
+function idea_push_notification_author_idea_published_content_render() { 
+    
+    $values = array('Idea Title','Idea Content','Author First Name','Author Last Name','Board Name');
+    
+    idea_push_settings_code_generator('idea_push_notification_author_idea_published_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been approved and is now published. Thank you',$values,'','email-content');  
+}
+
+
+
+
+
+
+
 //author review
 function idea_push_notification_author_idea_change_review_enable_render() {  
     
@@ -1562,7 +1620,7 @@ function idea_push_notification_author_voter_voted_content_render() {
 
 
 //voter review
-function idea_push_notification_voter_idea_change_review_enable_render() {  
+function idea_push_notification_voter_idea_change_reviewed_enable_render() {  
     
     echo '<tr class="ideapush_settings_row" valign="top">
             <td scope="row" colspan="2">
@@ -1574,22 +1632,22 @@ function idea_push_notification_voter_idea_change_review_enable_render() {
         </td>
     </tr>';
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_review_enable','Voter notification when status changed to review','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_reviewed_enable','Voter notification when status changed to review','','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
-function idea_push_notification_voter_idea_change_review_subject_render() { 
+function idea_push_notification_voter_idea_change_reviewed_subject_render() { 
     
     $values = array('Idea Title','Voter First Name','Voter Last Name','Vote Count','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_review_subject','Email subject','','shortcode','An idea you voted on is now being reviewed',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_reviewed_subject','Email subject','','shortcode','An idea you voted on is now being reviewed',$values,'','email-subject');  
 }
 
-function idea_push_notification_voter_idea_change_review_content_render() { 
+function idea_push_notification_voter_idea_change_reviewed_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Voter First Name','Voter Last Name','Author First Name','Author Last Name','Vote Count','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_review_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] has now reached [Vote Count] votes and is now being reviewed. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_reviewed_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] has now reached [Vote Count] votes and is now being reviewed. Thank you',$values,'','email-content');  
 }
 
 

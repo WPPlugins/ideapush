@@ -59,6 +59,30 @@ function idea_push_add_content_after_title( $content ) {
             //edit idea popup heading
             $custom_content .= '<div style="display: none;" id="dialog-idea-edited" data="'.__( 'The idea has been updated.', 'ideapush' ).'"></div>';
 
+            //duplicate idea
+            $custom_content .= '<div style="display: none;" id="dialog-idea-duplicate" data="'.__( 'Please search for and select the original idea. Once you click submit the duplicate idea will be given a duplicate status and no more votes will be allowed for this idea and votes given to this idea will be transferred to the original idea where appropriate. The author of this duplicate idea will be notified of this status change if notifications are enabled in the plugin settings.', 'ideapush' ).'"></div>';
+
+            //duplicate idea success
+            $custom_content .= '<div style="display: none;" id="dialog-idea-duplicate-success" data="'.__( 'Idea successfully marked as duplicate', 'ideapush' ).'"></div>';
+
+
+            global $ideapush_is_pro;
+
+            //add suggested idea if pro
+            if($ideapush_is_pro == 'YES'){
+
+                //output suggested tags
+                //temporarily lets make the ideascope 'Board'
+                $ideaScope = $getBoardSettings[24];
+                if(!isset($ideaScope)){
+                    $ideaScope = 'Board';
+                }
+        
+                //we want to output this anyway even if suggested ideas are disabled because we can use this for the duplicate idea feature
+                $custom_content .= idea_push_output_suggested_ideas($ideaScope,$getBoardId);
+        
+            }
+
 
 
             $custom_content .= $content;

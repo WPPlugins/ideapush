@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 4.17
+* Stable tag: 4.19
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,13 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.19 =
+* Now we provide a fallback user name if the first name is not set 
+* Imrpovement to author page in case of custom permalink structure 
+
+= 4.18 =
+* Pro version fix for duplicate idea tool on the single idea page and archive page
 
 = 4.17 =
 * Fix to voter notifications not working
@@ -357,6 +364,13 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.19 =
+* Now we provide a fallback user name if the first name is not set 
+* Imrpovement to author page in case of custom permalink structure 
+
+= 4.18 =
+* Pro version fix for duplicate idea tool on the single idea page and archive page
 
 = 4.17 =
 * Fix to voter notifications not working

@@ -554,8 +554,15 @@ function idea_push_get_user_name($userId){
     if(has_filter( 'idea_push_change_user_name' )){
         return apply_filters( 'idea_push_change_user_name', $userId );
     } else {
-        $userObject = get_user_by('id',$userId);  
-        return $userObject->first_name; 
+        $userObject = get_user_by('id',$userId); 
+        
+        $returnName = $userObject->first_name;
+
+        if(strlen($returnName)<1){
+            $returnName = $userObject->display_name;
+        }
+
+        return $returnName; 
     }
 }
 
@@ -566,9 +573,9 @@ function idea_push_get_user_author_page($userId){
         return apply_filters( 'idea_push_change_author_link', $userId );
     } else {
         
-        $userObject = get_user_by('id',$userId);    
-
-        return get_home_url().'/author/'.$userObject->user_login.'/?post_type=idea';
+        // $userObject = get_user_by('id',$userId);    
+        
+        return get_author_posts_url($userId).'?post_type=idea';
 
     }
 

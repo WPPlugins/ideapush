@@ -58,7 +58,11 @@ get_header(); ?>
             $currentUserObject = get_user_by( 'id', $currentUserId);
             $currentUserRole = $currentUserObject->roles;
             
-            $boardSettings = idea_push_get_board_settings(idea_push_get_board_id_from_post_id($ideaPost->ID));
+            $boardId = idea_push_get_board_id_from_post_id($ideaPost->ID);
+
+            $boardSettings = idea_push_get_board_settings($boardId);
+
+            // var_dump($boardSettings);
             
             $paginationNumber = $boardSettings[15];
         
@@ -233,8 +237,31 @@ get_header(); ?>
 
             //user idea deleted dialog
             echo '<div style="display: none;" id="dialog-idea-deleted" data="'.__( 'The idea has been deleted.', 'ideapush' ).'"></div>';
+
+            //duplicate idea
+            echo '<div style="display: none;" id="dialog-idea-duplicate" data="'.__( 'Please search for and select the original idea. Once you click submit the duplicate idea will be given a duplicate status and no more votes will be allowed for this idea and votes given to this idea will be transferred to the original idea where appropriate. The author of this duplicate idea will be notified of this status change if notifications are enabled in the plugin settings.', 'ideapush' ).'"></div>';
+
+            //duplicate idea success
+            echo '<div style="display: none;" id="dialog-idea-duplicate-success" data="'.__( 'Idea successfully marked as duplicate', 'ideapush' ).'"></div>';
             
-            
+            //output duplicate idea
+            global $ideapush_is_pro;
+
+            //add suggested idea if pro
+            if($ideapush_is_pro == 'YES'){
+
+                //output suggested tags
+                //temporarily lets make the ideascope 'Board'
+               
+                $ideaScope = 'Global';
+        
+                //we want to output this anyway even if suggested ideas are disabled because we can use this for the duplicate idea feature
+                echo idea_push_output_suggested_ideas($ideaScope,$boardId);
+                
+        
+            }
+
+
 			// Previous/next page navigation.
 			the_posts_pagination( array(
 				'prev_text'          => __( 'Previous page', 'ideapush' ),

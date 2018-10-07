@@ -177,6 +177,8 @@ function idea_push_submit_vote(){
             //change the status
             wp_set_object_terms($ideaId,'reviewed','status',false);
 
+            update_post_meta($ideaId,'current-status', 'reviewed');
+
             //change status from open to reviewed
             $returnVariable .= 'true|';   
 

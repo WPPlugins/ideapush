@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 4.19
+*		Version: 4.22
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -986,44 +986,49 @@ add_action( 'pre_get_posts', function ( $query ) {
     //get board configuration
     $boardConfiguration = $options['idea_push_board_configuration'];
     
-    //split board configuration
-    $splitBoardConfiguration = explode('||',$boardConfiguration);
-    
-    $boardsToHide = array();
-    
-    //cycle through boards
-    foreach($splitBoardConfiguration as $boardConfig){
+    if(isset($boardConfiguration) && strlen($boardConfiguration)>0){
+
+
+        //split board configuration
+        $splitBoardConfiguration = explode('||',$boardConfiguration);
         
-        if(!empty($boardConfig)){
+        $boardsToHide = array();
+        
+        //cycle through boards
+        foreach($splitBoardConfiguration as $boardConfig){
             
-            $furtherSplitBoardConfiguration = explode('|',$boardConfig);   
-        
-            if($furtherSplitBoardConfiguration[13] == 'Yes'){
+            if(!empty($boardConfig)){
+                
+                $furtherSplitBoardConfiguration = explode('|',$boardConfig);   
+            
+                if($furtherSplitBoardConfiguration[13] == 'Yes'){
 
-                $term = get_term($furtherSplitBoardConfiguration[0], 'boards' );
-                $slug = $term->slug;
+                    $term = get_term($furtherSplitBoardConfiguration[0], 'boards' );
+                    $slug = $term->slug;
 
-                array_push($boardsToHide,$slug);
-            }     
+                    array_push($boardsToHide,$slug);
+                }     
+            }
+    
         }
+        
+
+        global $wp_the_query;
+        if($query === $wp_the_query && $query->is_search() && !is_admin()) {
+            $tax_query = array(
+                array(
+                    'taxonomy' => 'boards',
+                    'field' => 'slug',
+                    'terms' => $boardsToHide,
+                    'operator' => 'NOT IN',
+                )
+            );
+            $query->set( 'tax_query', $tax_query );
+        }
+
+    }
+
  
-    }
-    
-
-    global $wp_the_query;
-    if($query === $wp_the_query && $query->is_search() && !is_admin()) {
-        $tax_query = array(
-            array(
-                'taxonomy' => 'boards',
-                'field' => 'slug',
-                'terms' => $boardsToHide,
-                'operator' => 'NOT IN',
-            )
-        );
-        $query->set( 'tax_query', $tax_query );
-    }
-    
-
 });
 
 

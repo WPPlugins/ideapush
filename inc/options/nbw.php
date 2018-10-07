@@ -134,10 +134,16 @@
 
         foreach($installledPlugins as $key => $value) {
 
-            $valueToInsert = explode('/',$key);
-            $valueToInsert = str_replace('.php','',$valueToInsert[1]);
-            //array_push($installledPluginsArray,$value['Name']);
-            array_push($installledPluginsArray,$valueToInsert);
+            if( strlen($key) > 0 && strpos($key, '/') !== false && strpos($key, '.php') !== false ){
+
+                $valueToInsert = explode('/',$key);
+
+                $valueToInsert = str_replace('.php','',$valueToInsert[1]);
+                //array_push($installledPluginsArray,$value['Name']);
+                array_push($installledPluginsArray,$valueToInsert);
+            }
+
+            
         }
 
         $html .= '<div class="northern_beaches_websites">';

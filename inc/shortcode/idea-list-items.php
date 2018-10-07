@@ -423,8 +423,8 @@
                     } else {
                         $tagName = $ideaTag->name;
                     }
-
-                    $html .= '<a href="'.esc_url(get_site_url()).'/ip-tag/'.$ideaTag->slug.'" class="idea-item-tag">'.esc_html($tagName).'</a>';    
+                    
+                    $html .= '<a href="'.esc_url(get_tag_link($ideaTag->term_id)).'" class="idea-item-tag">'.esc_html($tagName).'</a>';    
                 }    
 
                 $html .= '</span>';
@@ -523,13 +523,16 @@
             }
 
             //comment link
-            
-            if(get_permalink() == get_post_permalink($ideaPost->ID)){
-                $commentLink = '#comments';    
-                
+            global $wp;
+            $currentPageUrl = home_url( $wp->request ).'/';
+
+            // var_dump(get_post_permalink($ideaPost->ID));
+            // var_dump($currentPageUrl);
+
+            if($currentPageUrl == get_post_permalink($ideaPost->ID)){
+                $commentLink = '#comments';       
             } else {
-                
-                $commentLink = esc_url(get_post_permalink($ideaPost->ID)).'/#comments';   
+                $commentLink = esc_url(get_post_permalink($ideaPost->ID)).'#comments';   
             }
             
             

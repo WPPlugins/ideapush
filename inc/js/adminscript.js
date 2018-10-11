@@ -526,7 +526,7 @@ jQuery(document).ready(function ($) {
                     //enable challenge
                     listItem += '<tr class="enable-challenge">';
                     listItem += '<td><label>Enable Challenge</label></td>';
-                    listItem += selectElement(enableChallenge,'enable-challenge-select',['Yes','No']);
+                    listItem += selectElement(enableChallenge,'enable-challenge-select',['No','Yes']);
                     listItem += '</tr>';
 
 

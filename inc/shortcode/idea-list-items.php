@@ -230,7 +230,21 @@
                 //we need to rename the status variable to the status of the post as oppose to the status sent to the function as we are now enabling all ideas
                 $status = get_post_meta($ideaPost->ID,'current-status',true);
 
-            
+
+                if(!isset($status) || strlen($status)<1){
+
+                    //get current status
+                    $currentStatus = get_the_terms( $ideaPost->ID, 'status' );
+
+                    $status = $currentStatus[0]->slug;
+
+                    //update the post meta for ideas created in the backend
+                    update_post_meta($ideaPost->ID, 'current-status', $status );
+
+                }
+
+                
+
                 //left side
                 $html .= '<div class="idea-item-left">';
 
@@ -592,8 +606,15 @@ function idea_push_vote_part($postId,$status,$boardSettings){
     $html = '';
     
     $html .= '<div class="idea-vote-container" data="'.esc_attr($postId).'">';
+
+        $voteAmount = get_post_meta($postId,'votes',true);
+
+        if(!isset($voteAmount) || strlen($voteAmount) == 0){
+            $voteAmount = 0;
+        }
+
     
-        $html .= '<span class="idea-vote-number">'.esc_html(get_post_meta($postId,'votes',true)).'</span>';
+        $html .= '<span class="idea-vote-number">'.esc_html($voteAmount).'</span>';
 
         //we only want to show voting for open statuses
         if($status == 'open'){
@@ -611,10 +632,9 @@ function idea_push_vote_part($postId,$status,$boardSettings){
                     $challengeDate = $boardSettings[18];
                     $challengeTime = $boardSettings[19];
                 }
-                
-                
+
                 //do challenge check
-                if(($ideapush_is_pro == 'NO') || (!isset($enableChallenge)) || ($ideapush_is_pro == 'YES' && $enableChallenge == 'No') || ($ideapush_is_pro == 'YES' && $enableChallenge == 'Yes' && strtotime(current_time('mysql')) < strtotime($challengeDate.' '.$challengeTime.':00'))){
+                if(($ideapush_is_pro == 'NO') || (!isset($enableChallenge)) || ($ideapush_is_pro == 'YES' && $enableChallenge !== 'Yes') || ($ideapush_is_pro == 'YES' && $enableChallenge == 'Yes' && strtotime(current_time('mysql')) < strtotime($challengeDate.' '.$challengeTime.':00'))){
                
                     $downVotersArray = idea_push_get_voter_array($postId,'down-voters');
                     $upVotersArray = idea_push_get_voter_array($postId,'up-voters');

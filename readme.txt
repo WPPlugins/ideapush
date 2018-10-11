@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 4.22
+* Stable tag: 4.23
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,11 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.23 =
+* Updates to our support terms for free users of the plugin because of increased rule enforcement on WordPress forums
+* Challenges not enabled by default when upgrading from free to pro which can cause confusion
+* Fix for ideas created in the backend and not being able to vote on them
 
 = 4.22 =
 * Fixed tag link for custom permalink structure
@@ -373,6 +378,11 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.23 =
+* Updates to our support terms for free users of the plugin because of increased rule enforcement on WordPress forums
+* Challenges not enabled by default when upgrading from free to pro which can cause confusion
+* Fix for ideas created in the backend and not being able to vote on them
 
 = 4.22 =
 * Fixed tag link for custom permalink structure

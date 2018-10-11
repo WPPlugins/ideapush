@@ -1049,7 +1049,7 @@ Now once someone is registered with your site they will be able to log in and ou
 
                 <a class="button-secondary" target="_blank" href="https://wordpress.org/support/plugin/ideapush" >Create a support request on the forum</a>
 
-                <p>For priority support please <a target="_blank" href="https://northernbeacheswebsites.com.au/ideapush-pro/">upgrade to the pro version of the plugin</a>.</p>
+                <p>We can only provide limited support through the WordPress forums because of the rules enforced by WordPress. For priority and more comprehensive support please <a target="_blank" href="https://northernbeacheswebsites.com.au/ideapush-pro/">upgrade to the pro version of the plugin</a>.</p>
                 
                 
             </div>

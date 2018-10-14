@@ -17,8 +17,13 @@ function idea_push_add_content_after_title( $content ) {
         $getBoardSettings = idea_push_get_board_settings($getBoardId);
         
         $showBoardTo = $getBoardSettings[14];
+        $multiIp = $getBoardSettings[27];
+
+        if(!isset($multiIp)){
+            $multiIp = 'No';
+        }
         
-        $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
+        $currentUserId = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
 
         if($currentUserId == false){
             $currentUserRole = array();

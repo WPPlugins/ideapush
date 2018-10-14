@@ -53,14 +53,19 @@ get_header(); ?>
             </style>';
             
             
-            
-            $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
+            $boardId = idea_push_get_board_id_from_post_id($ideaPost->ID);
+            $boardSettings = idea_push_get_board_settings($boardId);
+            $multiIp = $boardSettings[27];
+
+            if(!isset($multiIp)){
+                $multiIp = 'No';
+            }
+
+            $currentUserId = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
             $currentUserObject = get_user_by( 'id', $currentUserId);
             $currentUserRole = $currentUserObject->roles;
             
-            $boardId = idea_push_get_board_id_from_post_id($ideaPost->ID);
-
-            $boardSettings = idea_push_get_board_settings($boardId);
+            
 
             // var_dump($boardSettings);
             

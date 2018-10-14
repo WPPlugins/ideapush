@@ -6,10 +6,27 @@
 
 function idea_push_submit_vote(){
     
+    //the idea id
+    $ideaId = idea_push_sanitization_validation($_POST['ideaId'],'id');
+    
+    if($ideaId == false){
+        wp_die();    
+    }
+
+
+    //we need to get the board number so we can see what the voting threshold is
+    $boardId = idea_push_get_board_id_from_post_id($ideaId);
+    $individualBoardSetting = idea_push_get_board_settings($boardId);
+    $voteThreshold = $individualBoardSetting[2];
+    $multiIp = $individualBoardSetting[27];
+
+    if(!isset($multiIp)){
+        $multiIp = 'No';
+    }
 
     //the very first thing we want to check is if the person is logged in or not
     //if they are not logged in echo an error and kill the function
-    $userId = idea_push_check_if_non_logged_in_user_is_guest();
+    $userId = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
 
     if($userId == false){
         echo 'NOT LOGGED IN';
@@ -19,12 +36,7 @@ function idea_push_submit_vote(){
     //whether the person clicked on an up or down vote
     $voteIntent = sanitize_text_field($_POST['voteIntent']);
     
-    //the idea id
-    $ideaId = idea_push_sanitization_validation($_POST['ideaId'],'id');
     
-    if($ideaId == false){
-        wp_die();    
-    }
     
     
     
@@ -33,14 +45,12 @@ function idea_push_submit_vote(){
     $postAuthor = get_user_by('id',$postAuthorId);
     $postAuthorEmail = $postAuthor->user_email;
     
-    //we need to get the board number so we can see what the voting threshold is
-    $boardId = idea_push_get_board_id_from_post_id($ideaId);
+    
     
     //get the options
     $options = get_option('idea_push_settings');
 
-    $individualBoardSetting = idea_push_get_board_settings($boardId);
-    $voteThreshold = $individualBoardSetting[2];
+    
     
     
     

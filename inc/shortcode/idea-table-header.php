@@ -18,9 +18,13 @@ function idea_push_header_render_output($boardNumber,$showing){
     $showVoteTarget = $individualBoardSetting[8];
     $guestAccess = $individualBoardSetting[9];
     $downVoting = $individualBoardSetting[10];
+    $multiIp = $individualBoardSetting[27];
     
+    if(!isset($multiIp)){
+        $multiIp = 'No';
+    }
     
-    $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
+    $currentUserId = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
     
     //get options
     $options = get_option('idea_push_settings');

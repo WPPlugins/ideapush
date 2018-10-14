@@ -107,6 +107,8 @@ function idea_push_board_shortcode($atts) {
             $showBoardTo = $individualBoardSetting[14];
             $formSettings = $individualBoardSetting[23];
             
+            $multiIp = 'No';
+
             //only get the following settings if pro
             if($ideapush_is_pro == 'YES'){
                 $enableChallenge = $individualBoardSetting[16];
@@ -115,7 +117,8 @@ function idea_push_board_shortcode($atts) {
                 $challengeTime = $individualBoardSetting[19];
                 $challengeMessage = $individualBoardSetting[20];
                 $challengeVictoryMessage = $individualBoardSetting[21];  
-                $hideLeaderboard = $individualBoardSetting[26];    
+                $hideLeaderboard = $individualBoardSetting[26];
+                $multiIp = $individualBoardSetting[27];    
             }
             
             
@@ -124,7 +127,9 @@ function idea_push_board_shortcode($atts) {
             //lets call this function once and use throughout
             //this function will reutn the user id or false
             
-            $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
+            
+
+            $currentUserId = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
             
             //echo 'The user id is: '.$currentUserId.'</br>'; 
             

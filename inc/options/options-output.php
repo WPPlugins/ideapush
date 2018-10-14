@@ -1237,6 +1237,8 @@ function idea_push_boards_callback(){
 
                 <li><strong><?php _e( 'Hide Leaderboard', 'ideapush' ) ?></strong><?php _e( ' - Hides the leaderboard which displays statistics for the board like the most votes aggregated, top ideas and most ideas. This is displayed beneath the create idea form.', 'ideapush' ) ?></li>
 
+                <li><strong><?php _e( 'Enable Multi IP\'s', 'ideapush' ) ?></strong><?php _e( ' - By default IdeaPush prevents people creating multiple user accounts with the same IP address to prevent vote rigging. However this may not work for you especially if you have a work network with a shared IP address where employees vote for example. So in this case please set this setting to yes.', 'ideapush' ) ?></li>
+
                 <?php }  ?>
 
             </ul>

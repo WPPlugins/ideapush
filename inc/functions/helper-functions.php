@@ -164,7 +164,7 @@ function idea_push_get_ip_address(){
 
 
 //returns user id if logged in or returns false if logged out
-function idea_push_check_if_non_logged_in_user_is_guest(){
+function idea_push_check_if_non_logged_in_user_is_guest($multiIp){
     
     
     if(is_user_logged_in()){
@@ -176,29 +176,35 @@ function idea_push_check_if_non_logged_in_user_is_guest(){
                             
     } else {
     
-        //get current visitors ip address
-        $currentVisitorIP = idea_push_get_ip_address();
+        //if the user has enabled multiple ip addresses we don't need to do an IP check and just return false
+        if($multiIp == 'Yes'){
+            $userIpMatchFound = false;
+        } else {
+            //get current visitors ip address
+            $currentVisitorIP = idea_push_get_ip_address();
 
-        //user is not logged in, lets check the user meta to see if their IP is associated with a user account
-        $allIdeaPushUsers = get_users( array( 'role' => 'idea_push_guest' ) );
+            //user is not logged in, lets check the user meta to see if their IP is associated with a user account
+            $allIdeaPushUsers = get_users( array( 'role' => 'idea_push_guest' ) );
 
-        $userIpMatchFound = false;
+            $userIpMatchFound = false;
 
-        // Array of WP_User objects.
-        foreach ($allIdeaPushUsers as $ideaPushUser) {
+            // Array of WP_User objects.
+            foreach ($allIdeaPushUsers as $ideaPushUser) {
 
-            $userID = $ideaPushUser->ID;
+                $userID = $ideaPushUser->ID;
 
-            $userIP = get_user_meta($userID,'ip_address',true);
+                $userIP = get_user_meta($userID,'ip_address',true);
 
-            if($userIP == $currentVisitorIP){
-                //returns user id from lookup
-                $userIpMatchFound = $userID;
-                break;    
+                if($userIP == $currentVisitorIP){
+                    //returns user id from lookup
+                    $userIpMatchFound = $userID;
+                    break;    
+                }
+
             }
 
         }
-        
+
     }
     
     return $userIpMatchFound;
@@ -213,14 +219,14 @@ function idea_push_check_if_non_logged_in_user_is_guest(){
 
 
 
-
-function idea_push_check_if_non_logged_in_user_is_guest_frontend(){
+//i dont believe this function isn't used anywhere...why does it exist...probably delete it soon
+// function idea_push_check_if_non_logged_in_user_is_guest_frontend(){
     
-    echo idea_push_check_if_non_logged_in_user_is_guest();
-    wp_die(); 
-}
-add_action( 'wp_ajax_is_person_logged_in', 'idea_push_check_if_non_logged_in_user_is_guest_frontend' );
-add_action( 'wp_ajax_nopriv_is_person_logged_in', 'idea_push_check_if_non_logged_in_user_is_guest_frontend' );
+//     echo idea_push_check_if_non_logged_in_user_is_guest();
+//     wp_die(); 
+// }
+// add_action( 'wp_ajax_is_person_logged_in', 'idea_push_check_if_non_logged_in_user_is_guest_frontend' );
+// add_action( 'wp_ajax_nopriv_is_person_logged_in', 'idea_push_check_if_non_logged_in_user_is_guest_frontend' );
 
 
 

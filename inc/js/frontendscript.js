@@ -27,32 +27,26 @@ jQuery(document).ready(function ($) {
         var firstName = $('.ideapush-form-first-name-edit').val();
         var lastName = $('.ideapush-form-last-name-edit').val();
         var email = $('.ideapush-form-email-edit').val();
-        
-        
+        var boardNumber = $('.ideapush-container').attr('data');
         
         
         if(firstName.length > 0 && lastName.length > 0 && email.length > 0 && email.indexOf('@') > -1){
-                                
+                    
+
             //do query
             var data = {
                 'action': 'update_user_profile',
                 'firstName': firstName,
                 'lastName': lastName,
                 'email': email,
+                'boardNumber': boardNumber,
             }; 
             
-            
-            
-            
+  
             //get attachment
             if($('.ideapush-user-profile-attachment').length){
                 var attachment = $('.ideapush-user-profile-attachment').prop("files")[0];    
             }
-            
-            
-            
-//            console.log(attachment);
-            
             
             
             var form_data = new FormData();
@@ -60,6 +54,7 @@ jQuery(document).ready(function ($) {
             form_data.append("firstName", firstName);
             form_data.append("lastName", lastName);
             form_data.append("email", email);
+            form_data.append("boardNumber", boardNumber);
             //only send the attachment if it exists
             if($('.ideapush-user-profile-attachment').length){
                 form_data.append("attachment", attachment);
@@ -77,7 +72,7 @@ jQuery(document).ready(function ($) {
             }).done(function(data, textStatus, jqXHR) {
 
 
-//                console.log(data);
+               console.log(data);
                 
                 reRenderHeader('');
                 reRenderForm();

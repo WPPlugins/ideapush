@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 4.23
+* Stable tag: 4.25
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,7 @@ Upgrade to pro to unlock multiple boards and our powerful idea suggestion system
 * Leaderboards
 * An awesome integration with Jira
 * Merge duplicate ideas
+* Have multiple users on the same IP address
 
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
 
@@ -116,6 +117,12 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.25 =
+* Small bug fix to hiding boards from search
+
+= 4.24 =
+* Pro update - new board setting to enable user account creation on the same IP address! Please see the setting "Enable Multi IP's" for more information. Please note a lot of changes had to be made across the plugin to accomodate this feature so it is advised to do this update after a week or two from 12/10/18 if you don't desperately need this feature.
 
 = 4.23 =
 * Updates to our support terms for free users of the plugin because of increased rule enforcement on WordPress forums
@@ -378,6 +385,12 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.25 =
+* Small bug fix to hiding boards from search
+
+= 4.24 =
+* Pro update - new board setting to enable user account creation on the same IP address! Please see the setting "Enable Multi IP's" for more information. Please note a lot of changes had to be made across the plugin to accomodate this feature so it is advised to do this update after a week or two from 12/10/18 if you don't desperately need this feature.
 
 = 4.23 =
 * Updates to our support terms for free users of the plugin because of increased rule enforcement on WordPress forums

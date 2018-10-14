@@ -17,8 +17,13 @@ function idea_push_form_render_output($boardNumber){
     $guestAccess = $individualBoardSetting[9];
     $downVoting = $individualBoardSetting[10];
     $formSettings = $individualBoardSetting[23];
+    $multiIp = $individualBoardSetting[27];
         
-    $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
+    if(!isset($multiIp)){
+        $multiIp = 'No';
+    }
+
+    $currentUserId = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
     
 
     //if not pro set the form settings to the default Default value
@@ -96,6 +101,20 @@ function idea_push_form_render_output($boardNumber){
                         //edit link
                         $html .= '<a class="user-profile-edit" href="#">'.__( 'Edit', 'ideapush' ).'</a>'; 
                     }
+
+                    if(!isset($disableUserProfileEditing) && $multiIp == 'Yes'){
+                        $html .= '<span class="link-separator">|</span>';    
+                    }
+
+                    global $wp;
+                    $currentPage = home_url($wp->request);
+
+                    //show login
+                    if($multiIp == 'Yes'){
+                        $html .= '<a href="'.wp_logout_url($currentPage).'" class="ideapush-logout-link">'.__( 'Logout', 'ideapush' ).'</a>';
+                    }
+
+                     
 
                     
             

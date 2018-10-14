@@ -7,9 +7,17 @@
         
         //get options
         $options = get_option('idea_push_settings');
-        
+
+
+        $individualBoardSetting = idea_push_get_board_settings($boardId);
+        $multiIp = $individualBoardSetting[27];
+
+        if(!isset($multiIp)){
+            $multiIp = 'No';
+        }
+    
         //get current user
-        $currentUser = idea_push_check_if_non_logged_in_user_is_guest();
+        $currentUser = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
         
         //get board settings
         $boardSettings = idea_push_get_board_settings($boardId);
@@ -210,7 +218,7 @@
 
 
                 //get current user id
-                $currentUserId = idea_push_check_if_non_logged_in_user_is_guest();
+                $currentUserId = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
 
                 if(!in_array($currentUserId,$positiveVotersArray)){
 
@@ -600,8 +608,14 @@
 
 function idea_push_vote_part($postId,$status,$boardSettings){
     
+    if(!isset($boardSettings[27])){
+        $multiIp = 'No';
+    } else {
+        $multiIp = $boardSettings[27];    
+    }
+
     //get current user
-    $currentUser = idea_push_check_if_non_logged_in_user_is_guest();
+    $currentUser = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
     
     $html = '';
     

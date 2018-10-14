@@ -34,9 +34,10 @@ function idea_push_create_idea(){
     $holdIdeas = $individualBoardSetting[3];
     $showComments = $individualBoardSetting[4];
     $boardName = $individualBoardSetting[1];
+    $multiIp = $individualBoardSetting[27];
     
     //is user logged in
-    $userId = idea_push_check_if_non_logged_in_user_is_guest();
+    $userId = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
 
     
     if($userId == false){
@@ -359,11 +360,18 @@ function idea_push_delete_idea(){
         wp_die(); 
     }
     
+    $boardNumber = idea_push_get_board_id_from_post_id($ideaId);
+    $individualBoardSetting = idea_push_get_board_settings($boardNumber);
+    $multiIp = $individualBoardSetting[27];
+
+    if(!isset($multiIp)){
+        $multiIp = 'No';
+    }
     
     //lets check if the user is an admin and authorised to this action
-    $currentUser = idea_push_check_if_non_logged_in_user_is_guest();
+    $currentUser = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
     
-    if($currentUser !==false){
+    if($currentUser !== false){
         if(user_can( $currentUser, 'manage_options' )){
             wp_trash_post($ideaId);    
         }

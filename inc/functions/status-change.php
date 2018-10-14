@@ -20,26 +20,33 @@ function idea_push_when_post_is_updated($post_ID, $post_after, $post_before){
         $newStatus = $getStatus[0]->slug;
         
         //get the user who carried out the action - this is untested
-        $currentUser = idea_push_check_if_non_logged_in_user_is_guest();
+        $currentUser = idea_push_check_if_non_logged_in_user_is_guest('Yes');
 
-
-        //do common status change function which sends notifications and allows action hooks
+        if($currentUser !== false){
+            //do common status change function which sends notifications and allows action hooks
         
-        //if the existing status is empty the status change didn't actually occur so therefore we dont need to send notifications of add an item to the idea history list
-        if(!empty($existingStatus)){
-            idea_push_common_status($post_ID,$existingStatus,$newStatus,$currentUser);    
-        }
-        
- 
-        
-        //if there are no votes, let's set this to 0
-        $isThereAVote = get_post_meta($post_ID,'votes',true);
-        
-        if($isThereAVote == false){
-            update_post_meta($post_ID,'votes', 0);    
+            //if the existing status is empty the status change didn't actually occur so therefore we dont need to send notifications of add an item to the idea history list
+            if(!empty($existingStatus)){
+                idea_push_common_status($post_ID,$existingStatus,$newStatus,$currentUser);    
+            }
             
+    
+            
+            //if there are no votes, let's set this to 0
+            $isThereAVote = get_post_meta($post_ID,'votes',true);
+            
+            if($isThereAVote == false){
+                update_post_meta($post_ID,'votes', 0);    
+                
+            }
+
         }
+
+
         
+        
+
+
         
         
     }//end post type check
@@ -67,9 +74,17 @@ function idea_push_change_status(){
     
     
     $html = '';
+
+    $boardNumber = idea_push_get_board_id_from_post_id($ideaId);
+    $individualBoardSetting = idea_push_get_board_settings($boardNumber);
+    $multiIp = $individualBoardSetting[27];
+
+    if(!isset($multiIp)){
+        $multiIp = 'No';
+    }
     
     //lets check if the user is an admin and authorised to this action
-    $currentUser = idea_push_check_if_non_logged_in_user_is_guest();
+    $currentUser = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
     
     if($currentUser !==false){
         if(user_can( $currentUser, 'manage_options' )){

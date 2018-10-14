@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 4.23
+*		Version: 4.25
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -539,7 +539,7 @@ function idea_push_register_frontend_styles()
     wp_register_script( 'custom-frontend-script-ideapush', plugins_url( '/inc/js/frontendscript.js', __FILE__ ), array( 'jquery'), idea_push_plugin_get_version());
     
     wp_localize_script('custom-frontend-script-ideapush','get_new_ideas', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
-    wp_localize_script('custom-frontend-script-ideapush','is_person_logged_in', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
+    // wp_localize_script('custom-frontend-script-ideapush','is_person_logged_in', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     wp_localize_script('custom-frontend-script-ideapush','submit_vote', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     wp_localize_script('custom-frontend-script-ideapush','create_user', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     wp_localize_script('custom-frontend-script-ideapush','header_render', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
@@ -990,18 +990,18 @@ add_action( 'pre_get_posts', function ( $query ) {
 
 
         //split board configuration
-        $splitBoardConfiguration = explode('||',$boardConfiguration);
+        $splitBoardConfiguration = explode('^^^',$boardConfiguration);
         
         $boardsToHide = array();
         
         //cycle through boards
         foreach($splitBoardConfiguration as $boardConfig){
             
-            if(!empty($boardConfig)){
+            if( !empty($boardConfig) && strlen($boardConfig)>0){
                 
                 $furtherSplitBoardConfiguration = explode('|',$boardConfig);   
             
-                if($furtherSplitBoardConfiguration[13] == 'Yes'){
+                if(isset($furtherSplitBoardConfiguration[13]) && $furtherSplitBoardConfiguration[13] == 'Yes'){
 
                     $term = get_term($furtherSplitBoardConfiguration[0], 'boards' );
                     $slug = $term->slug;

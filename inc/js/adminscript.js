@@ -303,7 +303,7 @@ jQuery(document).ready(function ($) {
                     
                     
                     //lets push the line item into the ul
-                    $( "#board-settings" ).append( createBoardSettingLineItem(response,boardName,100,'Yes','Yes','Yes','Yes','Yes','Yes','No','No','-1','-1','No','Everyone','-1','No','Most Votes',currentDate,currentTime,'Create as many ideas by [expiry] ([expiry-countdown]) and win.','The winner is [winner-name] with [win-number]','Global','Default','Board','No','No'));
+                    $( "#board-settings" ).append( createBoardSettingLineItem(response,boardName,100,'Yes','Yes','Yes','Yes','Yes','Yes','No','No','-1','-1','No','Everyone','-1','No','Most Votes',currentDate,currentTime,'Create as many ideas by [expiry] ([expiry-countdown]) and win.','The winner is [winner-name] with [win-number]','Global','Default','Board','No','No','No'));
                     
                     //hide and show challenge fields
                     hideAndShowChallengeFields();
@@ -353,7 +353,7 @@ jQuery(document).ready(function ($) {
     
     
     
-    function createBoardSettingLineItem(termId,boardName,voteThreshold,holdIdeas,comments,tags,attachments,boardTitle,voteTarget,guestAccess,downVoting,maxVotes,maxIdeas,hideFromSearch,showTo,pagination,enableChallenge,challengeVictory,challengeDate,challengeTime,challengeMessage,challengeVictoryMessage,tagScope,fieldSettings,ideaScope,userIdeaEditDelete,hideLeaderboard){
+    function createBoardSettingLineItem(termId,boardName,voteThreshold,holdIdeas,comments,tags,attachments,boardTitle,voteTarget,guestAccess,downVoting,maxVotes,maxIdeas,hideFromSearch,showTo,pagination,enableChallenge,challengeVictory,challengeDate,challengeTime,challengeMessage,challengeVictoryMessage,tagScope,fieldSettings,ideaScope,userIdeaEditDelete,hideLeaderboard,enableMultiIp){
         
         function selectElement(defaultValue,selectClass,values){
             
@@ -596,6 +596,12 @@ jQuery(document).ready(function ($) {
                     listItem += '<td><label>Hide Leaderboard</label></td>';
                     listItem += selectElement(hideLeaderboard,'hide-leaderboard-select',['Yes','No']);
                     listItem += '</tr>';
+
+                    //multiple IP
+                    listItem += '<tr class="enable-multi-ips">';
+                    listItem += '<td><label>Enable Multi IP\'s</label></td>';
+                    listItem += selectElement(enableMultiIp,'enable-multi-ips-select',['No','Yes']);
+                    listItem += '</tr>';
                     
                 }
 
@@ -696,6 +702,7 @@ jQuery(document).ready(function ($) {
             var ideaScope = $(this).find('.idea-scope-select option:selected').text();
             var userIdeaEditDelete = $(this).find('.user-idea-edit-delete-select option:selected').text();
             var hideLeaderboard = $(this).find('.hide-leaderboard-select option:selected').text();
+            var enableMultiIp = $(this).find('.enable-multi-ips-select option:selected').text();
             
             
 
@@ -729,7 +736,7 @@ jQuery(document).ready(function ($) {
             
             
             
-            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'|'+pagination+'|'+enableChallenge +'|'+challengeVictory+'|'+challengeDate +'|'+challengeTime+'|'+challengeMessage+'|'+challengeVictoryMessage+'|'+tagScope+'|'+fieldSettings+'|'+ideaScope+'|'+userIdeaEditDelete+'|'+hideLeaderboard+'^^^';
+            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'|'+pagination+'|'+enableChallenge +'|'+challengeVictory+'|'+challengeDate +'|'+challengeTime+'|'+challengeMessage+'|'+challengeVictoryMessage+'|'+tagScope+'|'+fieldSettings+'|'+ideaScope+'|'+userIdeaEditDelete+'|'+hideLeaderboard+'|'+enableMultiIp+ '^^^';
 
             // console.log(singleBoardSetting);
 
@@ -929,7 +936,7 @@ jQuery(document).ready(function ($) {
             
             if(furtherSplit[0].length > 0){
             
-                dataToAppend += createBoardSettingLineItem(furtherSplit[0],furtherSplit[1],furtherSplit[2],furtherSplit[3],furtherSplit[4],furtherSplit[5],furtherSplit[6],furtherSplit[7],furtherSplit[8],furtherSplit[9],furtherSplit[10],furtherSplit[11],furtherSplit[12],furtherSplit[13],furtherSplit[14],furtherSplit[15],furtherSplit[16],furtherSplit[17],furtherSplit[18],furtherSplit[19],furtherSplit[20],furtherSplit[21],furtherSplit[22],furtherSplit[23],furtherSplit[24],furtherSplit[25],furtherSplit[26]);
+                dataToAppend += createBoardSettingLineItem(furtherSplit[0],furtherSplit[1],furtherSplit[2],furtherSplit[3],furtherSplit[4],furtherSplit[5],furtherSplit[6],furtherSplit[7],furtherSplit[8],furtherSplit[9],furtherSplit[10],furtherSplit[11],furtherSplit[12],furtherSplit[13],furtherSplit[14],furtherSplit[15],furtherSplit[16],furtherSplit[17],furtherSplit[18],furtherSplit[19],furtherSplit[20],furtherSplit[21],furtherSplit[22],furtherSplit[23],furtherSplit[24],furtherSplit[25],furtherSplit[26],furtherSplit[27]);
             }
             
         }

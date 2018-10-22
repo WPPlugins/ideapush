@@ -1120,7 +1120,7 @@ jQuery(document).ready(function ($) {
                 
                 var attachmentSize = attachment['size'];
                 
-                if(attachmentSize <= 2000000 && acceptedFiles.indexOf(attachmentFileType) > -1){
+                if(attachmentSize <= 5000000 && acceptedFiles.indexOf(attachmentFileType) > -1){
  
                 } else { 
                     errors++;    

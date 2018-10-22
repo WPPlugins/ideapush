@@ -62,9 +62,13 @@ get_header(); ?>
             }
 
             $currentUserId = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
-            $currentUserObject = get_user_by( 'id', $currentUserId);
-            $currentUserRole = $currentUserObject->roles;
-            
+
+            if($currentUserId == false){
+                $currentUserRole = array();
+            } else {
+                $currentUserObject = get_user_by( 'id', $currentUserId);
+                $currentUserRole = $currentUserObject->roles;
+            }
             
 
             // var_dump($boardSettings);

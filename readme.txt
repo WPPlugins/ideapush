@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 4.25
+* Stable tag: 4.26
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,10 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.26 =
+* Fix to php error which could show on tag page
+* Increase in max file size for attachments
 
 = 4.25 =
 * Small bug fix to hiding boards from search
@@ -385,6 +389,10 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.26 =
+* Fix to php error which could show on tag page
+* Increase in max file size for attachments
 
 = 4.25 =
 * Small bug fix to hiding boards from search

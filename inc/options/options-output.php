@@ -14,12 +14,12 @@ function idea_push_settings_init() {
 		'notifications'
 	);
     
-    add_settings_field( 
-		'idea_push_tab_memory','', 
-		'idea_push_tab_memory_render', 
-		'notifications', 
-		'idea_push_notifications' 
-	);
+    // add_settings_field( 
+	// 	'idea_push_tab_memory','', 
+	// 	'idea_push_tab_memory_render', 
+	// 	'notifications', 
+	// 	'idea_push_notifications' 
+	// );
     
     add_settings_field( 
 		'idea_push_hide_admin_notice','', 

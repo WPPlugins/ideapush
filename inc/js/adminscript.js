@@ -219,6 +219,9 @@ jQuery(document).ready(function ($) {
 
         tinyMCE.triggerSave();
 
+        //delete plugin update transient
+        deletepluginupdatetransient();
+
         $(this).ajaxSubmit({
             success: function(){
 
@@ -1438,6 +1441,21 @@ jQuery(document).ready(function ($) {
 
     $( '.wrap' ).on( 'change' ,'.custom-field-type' ,function () {
         hideAndShowCustomFieldOptions();
-    });    
+    });   
+    
+    
+
+
+    function deletepluginupdatetransient(){
+        //_site_transient_update_plugins
+
+        var data = {
+            'action': 'idea_push_delete_plugin_updates_transient',
+        };
+
+        jQuery.post(ajaxurl, data, function (response) {
+            // console.log('HELLO WORLD');
+        });    
+    }
     
 });

@@ -644,5 +644,25 @@ function idea_push_user_counter($type) {
 
 
 
+/**
+* 
+*
+*
+* Delete Plugin Updates transient/option
+*/
+function idea_push_delete_plugin_updates_transient() { 
+
+	if (!current_user_can('manage_options')) {
+        wp_die();    
+    }
+
+    delete_option('_site_transient_update_plugins');
+
+    echo 'SUCCESS';
+    wp_die();   
+
+}
+add_action( 'wp_ajax_idea_push_delete_plugin_updates_transient', 'idea_push_delete_plugin_updates_transient' );
+
 
 ?>

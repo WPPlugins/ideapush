@@ -1180,6 +1180,8 @@ jQuery(document).ready(function ($) {
             
             var honeyPot = $('.ideapush-form-extended-description').val();
             
+            // console.log(honeyPot.length);
+
             if(honeyPot.length > 0){
                 allClearOfErrors = false;
                 $('.idea-publish-loading').slideUp();

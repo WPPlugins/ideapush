@@ -123,13 +123,13 @@ function idea_push_form_render_output($boardNumber){
                 if(!isset($disableUserProfileEditing)){
                     $html .= '<div class="user-profile-edit-form">';
                         //first name
-                        $html .= '<input type="text" class="ideapush-form-first-name-edit" value="'.esc_html($userObject->first_name).'" maxlength="100" required>';     
+                        $html .= '<input placeholder="'.__( 'First name', 'ideapush' ).'" type="text" class="ideapush-form-first-name-edit" value="'.esc_html($userObject->first_name).'" maxlength="100" required>';     
 
                         //last name
-                        $html .= '<input type="text" class="ideapush-form-last-name-edit"  maxlength="100" value="'.esc_html($userObject->last_name).'" required>'; 
+                        $html .= '<input placeholder="'.__( 'Last name', 'ideapush' ).'" type="text" class="ideapush-form-last-name-edit"  maxlength="100" value="'.esc_html($userObject->last_name).'" required>'; 
 
                         //email
-                        $html .= '<input type="email" class="ideapush-form-email-edit" value="'.esc_html($userObject->user_email).'" maxlength="150" required>'; 
+                        $html .= '<input placeholder="'.__( 'Email', 'ideapush' ).'" type="email" class="ideapush-form-email-edit" value="'.esc_html($userObject->user_email).'" maxlength="150" required>'; 
                 
                         //image
                         $html .= '<input class="ideapush-user-profile-attachment" type="file" name="fileToUpload" id="userProfileImage" accept=".jpg, .jpeg, .png, .gif">';

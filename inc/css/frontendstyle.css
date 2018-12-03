@@ -1180,7 +1180,7 @@ input.ideapush-form-idea-tags-input {
     border: 0px solid #0000 !important;
     outline: none !important;
     display: inline-block;
-    width: auto !important;
+    border-width: 0px !important;
 }
 
 .tag-error-message {

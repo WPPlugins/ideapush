@@ -5,7 +5,7 @@
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
 * Tested up to: 4.9.8
-* Stable tag: 4.27
+* Stable tag: 4.28
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.28 =
+* Fix for people who don't save form settings initially
 
 = 4.27 =
 * Updated FAQ
@@ -393,6 +396,9 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.28 =
+* Fix for people who don't save form settings initially
 
 = 4.27 =
 * Updated FAQ

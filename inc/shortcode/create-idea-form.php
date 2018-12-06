@@ -38,6 +38,13 @@ function idea_push_form_render_output($boardNumber){
     $options = get_option('idea_push_settings');
 
     $currentOption = $options['idea_push_form_settings'];
+    
+    // var_dump($currentOption);
+    
+    if(strlen($currentOption) < 1){
+        $currentOption = '^^^^Default||| || || || || || || ||| ';
+    }
+
 
     if(strpos($currentOption, '^^^^') !== false){
         $explodedOptions = explode('^^^^',$currentOption);
@@ -45,6 +52,7 @@ function idea_push_form_render_output($boardNumber){
         $explodedOptions = explode('||||',$currentOption);   
     }
 
+    
 
     foreach($explodedOptions as $formSetting){
 

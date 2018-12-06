@@ -276,8 +276,12 @@ function idea_push_board_shortcode($atts) {
                                 $settingName = $explodedSubOptions[0];
                                 
                                 if($settingName == $formSettings){
-                        
-                                    $standardFormLabels = $explodedSubOptions[1];
+
+                                    if (is_array($explodedSubOptions)){
+                                        $standardFormLabels = $explodedSubOptions[1];
+                                    } else {
+                                        $standardFormLabels = "|| || || || || || ";
+                                    }
 
                                     $standardFormLabelsExploded = explode('||',$standardFormLabels);
 

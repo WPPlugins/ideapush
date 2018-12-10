@@ -103,14 +103,12 @@ function idea_push_form_render_output($boardNumber){
 
 
                     //only show edit link if user profile editing enabled
-                    $disableUserProfileEditing = $options['idea_push_disable_profile_edit'];
-
-                    if(!isset($disableUserProfileEditing)){
+                    if(!isset($options['idea_push_disable_profile_edit'])){
                         //edit link
                         $html .= '<a class="user-profile-edit" href="#">'.__( 'Edit', 'ideapush' ).'</a>'; 
                     }
 
-                    if(!isset($disableUserProfileEditing) && $multiIp == 'Yes'){
+                    if(!isset($options['idea_push_disable_profile_edit']) && $multiIp == 'Yes'){
                         $html .= '<span class="link-separator">|</span>';    
                     }
 
@@ -128,7 +126,7 @@ function idea_push_form_render_output($boardNumber){
             
                 $html .= '</div>';
             
-                if(!isset($disableUserProfileEditing)){
+                if(!isset($options['idea_push_disable_profile_edit'])){
                     $html .= '<div class="user-profile-edit-form">';
                         //first name
                         $html .= '<input placeholder="'.__( 'First name', 'ideapush' ).'" type="text" class="ideapush-form-first-name-edit" value="'.esc_html($userObject->first_name).'" maxlength="100" required>';     

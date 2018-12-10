@@ -727,6 +727,11 @@ function idea_push_ideapush_support_callback(){
                     <div>
                         <?php _e( 'You can definitely put the board shortcode onto a post without any issues, however if you put it onto a page, on the single post we will show a back button/breadcrumb so people can go back to the main board page.', 'ideapush' ); ?>
                     </div>
+
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'Can I put more then 1 board on a post or page?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'No, the plugin has only been designed for a single board on a page because of the complicated javascript going on and to maintain performance.', 'ideapush' ); ?>
+                    </div>
                     
                     
                     <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'I am a developer, can I hook into some of the events created by the plugin?', 'ideapush' ); ?></h3>

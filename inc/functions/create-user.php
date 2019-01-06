@@ -42,6 +42,9 @@ function idea_push_create_user_common($firstName,$lastName,$email){
         return false;
     }
 
+    //create session
+    wp_set_auth_cookie($user_id,true);
+
 
     //now add ip meta
     add_user_meta($user_id, 'ip_address', $ipAddress); 

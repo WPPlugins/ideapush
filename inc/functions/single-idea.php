@@ -124,6 +124,8 @@ add_filter( 'the_content', 'idea_push_add_content_after_title' );
 function idea_push_single_page_below_title($ideaId){
     
     
+    global $ideapush_is_pro;
+
     //get options
     $options = get_option('idea_push_settings');
     
@@ -249,6 +251,47 @@ function idea_push_single_page_below_title($ideaId){
 
         $custom_content .= '</div>';    
 
+    }
+
+    //do video
+    //show video if pro
+    if($ideapush_is_pro == "YES" && isset($options['idea_push_show_custom_fields'])){
+
+        $custom_content .= '<div class="ideapush-video-section">';
+
+        $postMeta = get_post_meta($ideaId,'',true);
+
+        foreach($postMeta as $key => $value){
+
+            //check if key has our special prefix
+            if(strpos($key, 'ideapush-custom-field-') !== false) {
+
+                //dont show if youtube or vimeo link as we want to show that inline instead
+                if(strpos(strtolower($value[0]), 'youtube.com') !== false){
+                    //do youtube
+                    $parts = parse_url($value[0]);
+                    parse_str($parts['query'], $query);
+                    $video_id = $query['v'];
+                    $video_id_exploded = explode(' ',$video_id);
+                    $video_id = $video_id_exploded[0];
+
+                    $custom_content .= '<div class="idea-item-attachment-inline-youtube"><iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/'.$video_id.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+                }
+
+                if(strpos(strtolower($value[0]), 'vimeo.com') !== false){
+                    //do vimeo
+                    $positionOfId = strpos ( $value[0] ,'vimeo.com/' );
+                    $video_id = substr ($value[0] ,$positionOfId+10 );
+                    $video_id_exploded = explode(' ',$video_id);
+                    $video_id = $video_id_exploded[0];
+
+                    $custom_content .= '<div class="idea-item-attachment-inline-vimeo" style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/'.$video_id.'" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>';
+                }
+
+            }    
+        } 
+
+        $custom_content .= '</div>';
     }
     
     return $custom_content;

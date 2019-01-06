@@ -4,8 +4,8 @@
 * Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
-* Tested up to: 4.9.8
-* Stable tag: 4.29
+* Tested up to: 5.0.2
+* Stable tag: 4.34
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,12 +69,14 @@ Upgrade to pro to unlock multiple boards and our powerful idea suggestion system
 * An awesome integration with Zendesk
 * A simple but powerful integration with MailChimp
 * Ability to create challenges
-* Custom fields and multiple form settings
+* Custom fields and multiple form settings including video field
 * User idea editing and deleting
 * Leaderboards
 * An awesome integration with Jira
 * Merge duplicate ideas
 * Have multiple users on the same IP address
+* Show images inline on the all ideas page
+
 
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
 
@@ -117,6 +119,23 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.34 =
+* Important fix so guests can login and vote and create ideas. This feature became broken maybe because of WordPress 5.0
+
+= 4.33 =
+* The description field is no longer required so people can create ideas without a description which can be handy for Q&A and other type of 'ideas' which don't need a description
+
+= 4.32 =
+* Pro update - when clicking on suggested idea when single idea page is disabled we will add phrase to search to more easily find/identify idea
+* Pro update - new custom field type called video where a user can copy and paste a YouTube or Vimeo link and it will put it in the idea
+
+= 4.31 =
+* Pro update - new option to show images inline as oppose to a popup
+* Pro update - when single idea page is disabled, now we disable link to single idea page when showing suggested ideas
+
+= 4.30 =
+* Tested WordPress 5 compatibility, improved suggestion logic
 
 = 4.29 =
 * Removal of some PHO errors for free users of the plugin
@@ -399,6 +418,23 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.34 =
+* Important fix so guests can login and vote and create ideas. This feature became broken maybe because of WordPress 5.0
+
+= 4.33 =
+* The description field is no longer required so people can create ideas without a description which can be handy for Q&A and other type of 'ideas' which don't need a description
+
+= 4.32 =
+* Pro update - when clicking on suggested idea when single idea page is disabled we will add phrase to search to more easily find/identify idea
+* Pro update - new custom field type called video where a user can copy and paste a YouTube or Vimeo link and it will put it in the idea
+
+= 4.31 =
+* Pro update - new option to show images inline as oppose to a popup
+* Pro update - when single idea page is disabled, now we disable link to single idea page when showing suggested ideas
+
+= 4.30 =
+* Tested WordPress 5 compatibility, improved suggestion logic
 
 = 4.29 =
 * Removal of some PHO errors for free users of the plugin

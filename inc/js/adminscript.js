@@ -1422,7 +1422,7 @@ jQuery(document).ready(function ($) {
 
         $('.form-setting-pro-options li').each(function () {
             
-            if($(this).find('.custom-field-type').val() == 'text' || $(this).find('.custom-field-type').val() == 'textarea'){
+            if( $(this).find('.custom-field-type').val() == 'text' || $(this).find('.custom-field-type').val() == 'textarea'   || $(this).find('.custom-field-type').val() == 'video'     ){
                 $(this).find('.custom-field-options-container').hide();
                 $(this).find('.custom-field-required-container').show();
             } else if($(this).find('.custom-field-type').val() == 'checkbox' || $(this).find('.custom-field-type').val() == 'radio') {

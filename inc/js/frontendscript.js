@@ -218,7 +218,7 @@ jQuery(document).ready(function ($) {
 
     
     //search functionality
-    $('body').on('keyup', '.ideapush-search-input',function(){
+    $('body').on('keyup change', '.ideapush-search-input',function(){
     
 //        sr.sync();
         //show all ideas
@@ -1075,9 +1075,10 @@ jQuery(document).ready(function ($) {
             var errors = 0;
             
             var title = $('.ideapush-form-idea-title').val();
-            var description = $('.ideapush-form-idea-description').val();
+            // var description = $('.ideapush-form-idea-description').val();
             
-            if(title.length < 1 || description.length < 1){
+            if(title.length < 1){
+            // if(title.length < 1 || description.length < 1){
                 errors++; 
             }
             
@@ -1335,7 +1336,7 @@ jQuery(document).ready(function ($) {
                     //this means for text, textarea, checkbox and radio we may not be sending anything
 
                     //do input
-                    if($(this).attr('data-type') == 'text'){
+                    if($(this).attr('data-type') == 'text' || $(this).attr('data-type') == 'video'){
                         if($(this).find('input').val().length>0){
                             customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+$(this).find('input').val();   
 
@@ -1768,8 +1769,8 @@ jQuery(document).ready(function ($) {
         
     }
     
-    
-    
+
+
     
     
 });

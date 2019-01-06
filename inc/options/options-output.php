@@ -1027,6 +1027,11 @@ Now once someone is registered with your site they will be able to log in and ou
                         <?php _e( 'When you click the mark as duplicate icon next to an idea you will be prompted to select the original idea you want to merge with. Once you click submit, the duplicate idea will be given the status "Duplicate", a notification will be sent to the duplicate idea author (if enabled in the plugin settings), and the votes from the duplicate idea will be transferred over to the original idea. How this transfer works is that a check is done to ensure that if someone voted on both the original and duplicate idea this vote will not transfer as this person has already declared their position for the idea. Only votes where the person did not vote for the original idea will be transferred across.', 'ideapush' ); ?> 
                     </div>
 
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'How do I hide the description field?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'Use the CSS code: <code>.ideapush-form-idea-description {display: none;}</code>', 'ideapush' ); ?> 
+                    </div>
+
                     <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'How can I transate the plugin?', 'ideapush' ); ?></h3>
                     <div>
                         <?php _e( 'A lot of the plugins text can be translated into your language. To do this you need to get the <a target="_blank" href="https://poedit.net/">Poedit</a> program which is free and you can load the plugins files into Poedit and it enables you to translate all the strings. You can then export the .mo and .po files and place that into the plugins language folder and if you send it to me I can put it into the core of the plugin.', 'ideapush' ); ?> 
@@ -1802,7 +1807,7 @@ function idea_push_primary_link_colour_render() {                               
 
 function idea_push_custom_css_render() {     
     
-    $values = array(array('Remove hand from idea submit buttom','.submit-new-idea i {display: none !important;}'),array('Hide empty related images','.no-related-image {display: none !important;}'),array('Hide breadcrumbs on single idea page','.idea-item-breadcrumbs {display: none !important;}'),array('Prevent growing search bar','.ideapush-search-input {width: 125px !important;}'),array('Remove search bar','.ideapush-idea-search {display: none !important;}'));
+    $values = array(array('Remove hand from idea submit buttom','.submit-new-idea i {display: none !important;}'),array('Hide empty related images','.no-related-image {display: none !important;}'),array('Hide breadcrumbs on single idea page','.idea-item-breadcrumbs {display: none !important;}'),array('Prevent growing search bar','.ideapush-search-input {width: 125px !important;}'),array('Remove search bar','.ideapush-idea-search {display: none !important;}'),array('Remove description field','.ideapush-form-idea-description {display: none !important;}'));
     
     idea_push_settings_code_generator('idea_push_custom_css','Custom CSS','Click on shortcodes or enter your custom CSS to change the look of the plugin.','shortcode-advanced','',$values,'','');   
     

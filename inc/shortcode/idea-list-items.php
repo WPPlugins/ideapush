@@ -8,6 +8,7 @@
         //get options
         $options = get_option('idea_push_settings');
 
+        global $ideapush_is_pro;
 
         $individualBoardSetting = idea_push_get_board_settings($boardId);
         $multiIp = $individualBoardSetting[27];
@@ -285,29 +286,74 @@
                         //get the meta
                         $html .= idea_push_get_idea_meta($ideaPost,$status,$boardSettings);
                         
-                
+                        
                         
                         //get the content
                         $html .= '<div class="idea-item-content-container">';
-                        
-                        if(!isset($options['idea_push_disable_single_idea_page']) || $options['idea_push_disable_single_idea_page'] !== "1"){
-                             
-                            if(strlen($ideaPost->post_content)>200){
-                                $readMore = '... <a class="idea-read-more" href="'.esc_url(get_post_permalink($ideaPost->ID)).'">'.__('Read more','ideapush').'...</a>';
-                            } else {
-                                $readMore = '';   
+
+                            //show feature image now if pro
+                            if($ideapush_is_pro == "YES" && isset($options['idea_push_show_image_inline'])){
+                                if(get_the_post_thumbnail_url($ideaPost->ID) !== false){
+                                    $html .= '<img class="idea-item-attachment-inline" src="'.get_the_post_thumbnail_url($ideaPost->ID).'">';
+                                }    
                             }
-    
-                            $html .= '<span class="idea-item-content">'.mb_substr(strip_tags($ideaPost->post_content),0,200).'</span>'.$readMore;     
-                        } else {
-                            
-                            $html .= '<div id="ideaReadMoreText" style="display: none;">'.__('Read more','ideapush').'</div>';
-                            
-                            $html .= '<div id="ideaReadLessText" style="display: none;">'.__('Read less','ideapush').'</div>';
-                            
-                            $html .= '<span class="idea-item-content idea-item-content-read-more">'.strip_tags($ideaPost->post_content).'</span>';    
-                            
-                        }
+
+                            //show video if pro
+                            if($ideapush_is_pro == "YES" && isset($options['idea_push_show_custom_fields'])){
+
+                                $postMeta = get_post_meta($ideaPost->ID,'',true);
+                
+                                foreach($postMeta as $key => $value){
+                
+                                    //check if key has our special prefix
+                                    if(strpos($key, 'ideapush-custom-field-') !== false) {
+                
+                                        //dont show if youtube or vimeo link as we want to show that inline instead
+                                        if(strpos(strtolower($value[0]), 'youtube.com') !== false){
+                                            //do youtube
+                                            $parts = parse_url($value[0]);
+                                            parse_str($parts['query'], $query);
+                                            $video_id = $query['v'];
+                                            $video_id_exploded = explode(' ',$video_id);
+                                            $video_id = $video_id_exploded[0];
+
+                                            $html .= '<div class="idea-item-attachment-inline-youtube"><iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/'.$video_id.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+                                        }
+
+                                        if(strpos(strtolower($value[0]), 'vimeo.com') !== false){
+                                            //do vimeo
+                                            $positionOfId = strpos ( $value[0] ,'vimeo.com/' );
+                                            $video_id = substr ($value[0] ,$positionOfId+10 );
+                                            $video_id_exploded = explode(' ',$video_id);
+                                            $video_id = $video_id_exploded[0];
+
+                                            $html .= '<div class="idea-item-attachment-inline-vimeo" style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/'.$video_id.'" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>';
+                                        }
+                
+                                    }    
+                                } 
+                            }
+
+
+
+                            if(!isset($options['idea_push_disable_single_idea_page']) || $options['idea_push_disable_single_idea_page'] !== "1"){
+                                
+                                if(strlen($ideaPost->post_content)>200){
+                                    $readMore = '... <a class="idea-read-more" href="'.esc_url(get_post_permalink($ideaPost->ID)).'">'.__('Read more','ideapush').'...</a>';
+                                } else {
+                                    $readMore = '';   
+                                }
+        
+                                $html .= '<span class="idea-item-content">'.mb_substr(strip_tags($ideaPost->post_content),0,200).'</span>'.$readMore;     
+                            } else {
+                                
+                                $html .= '<div id="ideaReadMoreText" style="display: none;">'.__('Read more','ideapush').'</div>';
+                                
+                                $html .= '<div id="ideaReadLessText" style="display: none;">'.__('Read less','ideapush').'</div>';
+                                
+                                $html .= '<span class="idea-item-content idea-item-content-read-more">'.strip_tags($ideaPost->post_content).'</span>';    
+                                
+                            }
                         
             
                         $html .= '</div>';
@@ -395,21 +441,27 @@
 
     function idea_push_get_tags_and_attachments($postId){
         
+        //get options
+        $options = get_option('idea_push_settings');
+        global $ideapush_is_pro;
+
         $html = '';
         $html .= '<div class="idea-item-additional-meta">';
 
+            //only show attachments if inline image option not set
+            if(!isset($options['idea_push_show_image_inline'])){
 
-            //do attachments
-            if(get_the_post_thumbnail_url($postId) !== false){
+                //do attachments
+                if(get_the_post_thumbnail_url($postId) !== false){
 
-                $html .= '<span class="idea-item-attachment"><i class="fa fa-picture-o" aria-hidden="true"></i>';
+                    $html .= '<span class="idea-item-attachment"><i class="fa fa-picture-o" aria-hidden="true"></i>';
 
-                $html .= '<a target="_blank" href="'.esc_url(get_the_post_thumbnail_url($postId)).'" class="idea-item-file">'.__( 'Attachment','ideapush' ).'</a>';   
+                    $html .= '<a target="_blank" href="'.esc_url(get_the_post_thumbnail_url($postId)).'" class="idea-item-file">'.__( 'Attachment','ideapush' ).'</a>';   
 
-                $html .= '</span>';    
+                    $html .= '</span>';    
 
+                }
             }
-
 
 
             //do files
@@ -455,8 +507,7 @@
 
             //do custom fields
             //only do if pro and it is enabled in the settings do it
-            global $ideapush_is_pro;
-            $options = get_option('idea_push_settings');
+            
 
             if($ideapush_is_pro == "YES" && isset($options['idea_push_show_custom_fields'])){
 
@@ -469,8 +520,11 @@
                     //check if key has our special prefix
                     if(strpos($key, 'ideapush-custom-field-') !== false) {
 
-                        $customFieldBuilder .= '<strong>'.str_replace("ideapush-custom-field-","",$key).':</strong> ';
-                        $customFieldBuilder .= $value[0].', ';
+                        //dont show if youtube or vimeo link as we want to show that inline instead
+                        if(strpos(strtolower($value[0]), 'youtube.com') === false && strpos(strtolower($value[0]), 'vimeo.com') === false){
+                            $customFieldBuilder .= '<strong>'.str_replace("ideapush-custom-field-","",$key).':</strong> ';
+                            $customFieldBuilder .= $value[0].', ';
+                        }
 
                     }    
 

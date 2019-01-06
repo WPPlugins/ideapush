@@ -1547,3 +1547,39 @@ a.ideapush-login-link {
     height: 49px;
     font-size: 20px;
 }
+
+.idea-item-attachment-inline {
+    width: 100%;
+    clear: both;
+    display: block;
+}
+
+.idea-item-attachment-inline-youtube, .idea-item-attachment-inline-vimeo {
+    display: block;
+}
+
+.idea-item-attachment-inline-youtube {
+    position: relative;
+    padding-bottom: 56.25%;
+    padding-top: 30px; height: 0; overflow: hidden;
+}
+    
+.idea-item-attachment-inline-youtube iframe,
+.idea-item-attachment-inline-youtube object,
+.idea-item-attachment-inline-youtube embed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ideapush-video-section {
+    /* border-top: 3px solid #414042;
+    border-bottom: 3px solid #414042; */
+    display: block;
+    margin-top: 20px;
+    width: 100%;
+    float: left;
+    padding-top: 15px;
+}

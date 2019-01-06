@@ -298,8 +298,17 @@ function idea_push_board_shortcode($atts) {
 
                             $html .= '<button class="create-idea-form-reveal">'.$ideaButtonText.'</button>';
 
+                            //if single idea disabled create data attribute
+                            //this is a necessary indicator to pro users who want suggested ideas but want to disable links to single idea page
+
+                            if(isset($options['idea_push_disable_single_idea_page'])){
+                                $singleIdeaDisabled = 'true';
+                            } else {
+                                $singleIdeaDisabled = 'false';    
+                            }
+
                             //form
-                            $html .= '<div class="ideapush-container-form">';
+                            $html .= '<div class="ideapush-container-form" data-single-idea-disabled="'.$singleIdeaDisabled.'">';
 
                                 $html .= idea_push_form_render_output($a['board']);    
 

@@ -4,8 +4,8 @@
 * Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
-* Tested up to: 5.0.2
-* Stable tag: 4.34
+* Tested up to: 5.0.3
+* Stable tag: 4.36
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,12 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 4.36 =
+* Removes IdeaPush user role on plugin deactivate
+
+= 4.35 =
+* Pro users can now update custom field values created by the plugin for an idea on the single idea edit page. Please see the new column "Update Field Value".
 
 = 4.34 =
 * Important fix so guests can login and vote and create ideas. This feature became broken maybe because of WordPress 5.0
@@ -418,6 +424,12 @@ Please check out the Support tab in the plugin settings for FAQ's
 * Initial launch of the plugin
 
 == Upgrade Notice ==
+
+= 4.36 =
+* Removes IdeaPush user role on plugin deactivate
+
+= 4.35 =
+* Pro users can now update custom field values created by the plugin for an idea on the single idea edit page. Please see the new column "Update Field Value".
 
 = 4.34 =
 * Important fix so guests can login and vote and create ideas. This feature became broken maybe because of WordPress 5.0

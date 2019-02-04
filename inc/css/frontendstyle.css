@@ -1513,7 +1513,7 @@ a.ideapush-login-link {
 }
 
 .leader-board-listing .idea-author {
-    width: calc(100% - 64px);
+    width: calc(100% - 80px);
     display: inline-block;
 }
 

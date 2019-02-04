@@ -708,6 +708,9 @@ function idea_push_statuses_callback(){
 }
 
 function idea_push_ideapush_support_callback(){
+
+    global $ideapush_is_pro;
+
     ?>
     <tr class="ideapush_settings_row" valign="top">
         <td scope="row" colspan="2">
@@ -1054,13 +1057,14 @@ Now once someone is registered with your site they will be able to log in and ou
                 <br></br>
                 <h2><?php _e( 'Support', 'ideapush' ); ?></h2>
                 
-                <p style="font-weight: 900; color: red;"><?php _e( 'Before making a support request please read the above frequently asked questions. When submitting a request on the WordPress forum please include the following information otherwise I may not respond:', 'ideapush' ); ?></p>
+                <p style="font-weight: 900; color: red;"><?php _e( 'Before making a support request please read the above frequently asked questions. When submitting a request on the WordPress forum please include the following information otherwise I probably won\'t respond:', 'ideapush' ); ?></p>
                 
         
 
                 <p><code><?php echo 'PHP Version: <strong>'.phpversion().'</strong>'; ?></br>
                 <?php echo 'Wordpress Version: <strong>'.get_bloginfo('version').'</strong>'; ?></br>
                 Plugin Version: <strong><?php echo idea_push_plugin_get_version(); ?></strong></br>
+                Is Pro User: <strong><?php echo $ideapush_is_pro; ?></strong></br>
                 Current Theme: <strong><?php 
                 $user_theme = wp_get_theme();    
                 echo esc_html( $user_theme->get( 'Name' ) );

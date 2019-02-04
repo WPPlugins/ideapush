@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 4.34
+*		Version: 4.36
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -101,18 +101,11 @@ add_action( 'init', 'idea_push_create_custom_post_type', 0 );
 
 
 //when activating or deactivating the plugin lets fluch the rewrite rules because otherwise the single post pages may produce an error
-register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
+
 register_activation_hook( __FILE__, 'idea_push_flush_rewrites' );
 function idea_push_flush_rewrites() {
 	// call your CPT registration function here (it should also be hooked into 'init')
 	idea_push_create_custom_post_type();
-//	flush_rewrite_rules();
-    
-    
-    
-    
-
-
 }
 
 
@@ -125,6 +118,12 @@ function idea_push_plugin_activate() {
     add_role( 'idea_push_guest', 'IdeaPush Guest', array('read' => true, 'level_1' => true ));
 }
 register_activation_hook( __FILE__, 'idea_push_plugin_activate' );
+
+//run on deactivating the plugin
+function idea_push_plugin_deactivate(){
+    remove_role( 'idea_push_guest' );
+}
+register_deactivation_hook( __FILE__, 'idea_push_plugin_deactivate' );
 
 
 
@@ -977,7 +976,7 @@ add_action('init', 'idea_push_languages');
 
 
 
-
+//hides boards from WordPress search
 add_action( 'pre_get_posts', function ( $query ) {
     
     //get options

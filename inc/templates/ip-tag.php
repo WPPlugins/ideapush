@@ -23,6 +23,11 @@ get_header(); ?>
 
 			<?php
             
+
+            //enqueue scripts and styles
+            wp_enqueue_style(array('custom-frontend-style-ideapush','ideapush-font'));
+            wp_enqueue_script(array('alertify','custom-frontend-script-ideapush','scroll-reveal','read-more','custom-frontend-script-ideapush-pro'));
+
             //get options
             $options = get_option('idea_push_settings');            
             
@@ -51,17 +56,14 @@ get_header(); ?>
                 {background-color: '.$primaryColor.' !important;}
 
             </style>';
-            
-            
-            $boardId = idea_push_get_board_id_from_post_id($ideaPost->ID);
-            $boardSettings = idea_push_get_board_settings($boardId);
-            $multiIp = $boardSettings[27];
+ 
+            // $multiIp = $options['idea_push_tag_multiple_ips'];
 
-            if(!isset($multiIp)){
-                $multiIp = 'No';
-            }
+            // if(!isset($multiIp)){
+            //     $multiIp = 'No';
+            // }
 
-            $currentUserId = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
+            $currentUserId = idea_push_check_if_non_logged_in_user_is_guest('No');
 
             if($currentUserId == false){
                 $currentUserRole = array();
@@ -73,13 +75,17 @@ get_header(); ?>
 
             // var_dump($boardSettings);
             
-            $paginationNumber = $boardSettings[15];
+            $paginationNumber = $options['idea_push_tag_pagination_number'];
+
+            if(!isset($paginationNumber)){
+                $paginationNumber = 0;
+            }
         
             //this is used for pagination
             $ideaNumber = 1;
 
             //check if pagination required
-            if(isset($paginationNumber) && $paginationNumber>0){
+            if($paginationNumber > 0){
                 $paginationEnabled = true;
             } else {
                 $paginationEnabled = false;    
@@ -95,9 +101,8 @@ get_header(); ?>
 			while ( have_posts() ) : the_post();
 
                 $ideaPost = get_post();
-            
-            
-            
+
+    
                 $getTerms = get_the_terms($ideaPost->ID, 'status' );  
           
                 foreach($getTerms as $term) {
@@ -106,8 +111,8 @@ get_header(); ?>
                 $status = strtolower(str_replace(" ","-",$status));
                 
  
-                
-                
+                $boardId = idea_push_get_board_id_from_post_id($ideaPost->ID);
+                $boardSettings = idea_push_get_board_settings($boardId);
                 $showBoardTo = $boardSettings[14];
             
                 
@@ -177,8 +182,44 @@ get_header(); ?>
 
 
 
+
+                            $formSettings = $boardSettings[23];
+                            $currentOption = $options['idea_push_form_settings'];
+                            // var_dump($currentOption);
+                            if(strlen($currentOption) < 1){
+                                $currentOption = '^^^^Default||| || || || || || || ||| ';
+                            }
+                            $explodedOptions = explode('^^^^',$currentOption);
+
+                            foreach($explodedOptions as $formSetting){
+
+                                $explodedSubOptions = explode('|||',$formSetting);
+                        
+                                $settingName = $explodedSubOptions[0];
+                        
+                                if($settingName == $formSettings){
+                                    $customFields = $explodedSubOptions[2];
+                                }
+                        
+                            }  
+
+                            $custom_field_array = array();
+                            $individual_custom_fields = explode('||',$customFields);
+
+                            foreach($individual_custom_fields as $customField){
+                                $further_custom_field_info = explode('|',$customField);
+                                $field_type = $further_custom_field_info[0];
+
+                                if(array_key_exists(1,$further_custom_field_info)){
+                                    $field_name = $further_custom_field_info[1];
+                                    //i dont think we need to get any further info for now
+                                    $custom_field_array[$field_name] = $field_type;
+                                }
+
+                            }
+
                             //get attachment and tags
-                            $html .=  idea_push_get_tags_and_attachments($ideaPost->ID);
+                            $html .=  idea_push_get_tags_and_attachments($ideaPost->ID,$custom_field_array,$boardId);
 
                         $html .= '</div>';
                     $html .= '</div>';
@@ -249,6 +290,12 @@ get_header(); ?>
 
             //duplicate idea
             echo '<div style="display: none;" id="dialog-idea-duplicate" data="'.__( 'Please search for and select the original idea. Once you click submit the duplicate idea will be given a duplicate status and no more votes will be allowed for this idea and votes given to this idea will be transferred to the original idea where appropriate. The author of this duplicate idea will be notified of this status change if notifications are enabled in the plugin settings.', 'ideapush' ).'"></div>';
+
+            //duplicate idea placeholder
+            echo '<div style="display: none;" id="duplicate-idea-placeholder" data="'.__( 'Enter original idea title here', 'ideapush' ).'"></div>';
+
+            //buttons
+            echo '<div style="display: none;" id="ok-cancel-buttons" data-submit="'.__( 'Submit', 'ideapush' ).'" data-cancel="'.__( 'Cancel', 'ideapush' ).'" data-yes="'.__( 'Yes', 'ideapush' ).'" data-no="'.__( 'No', 'ideapush' ).'"></div>';
 
             //duplicate idea success
             echo '<div style="display: none;" id="dialog-idea-duplicate-success" data="'.__( 'Idea successfully marked as duplicate', 'ideapush' ).'"></div>';

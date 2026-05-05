@@ -1,6 +1,6 @@
 <?php
 
-    function idea_push_list_items($boardId,$order,$status,$tag){
+    function idea_push_list_items($boardId,$order,$status,$tag,$customFieldFilter){
         
         //get all posts
         global $post;
@@ -12,6 +12,46 @@
 
         $individualBoardSetting = idea_push_get_board_settings($boardId);
         $multiIp = $individualBoardSetting[27];
+
+
+        $formSettings = $individualBoardSetting[23];
+        $currentOption = $options['idea_push_form_settings'];
+        // var_dump($currentOption);
+        if(strlen($currentOption) < 1){
+            $currentOption = '^^^^Default||| || || || || || || ||| ';
+        }
+        $explodedOptions = explode('^^^^',$currentOption);
+
+        foreach($explodedOptions as $formSetting){
+
+            $explodedSubOptions = explode('|||',$formSetting);
+    
+            $settingName = $explodedSubOptions[0];
+    
+            if($settingName == $formSettings){
+                $customFields = $explodedSubOptions[2];
+            }
+    
+        }  
+
+        $custom_field_array = array();
+
+        if($ideapush_is_pro == "YES"){
+            $individual_custom_fields = explode('||',$customFields);
+
+            foreach($individual_custom_fields as $customField){
+                $further_custom_field_info = explode('|',$customField);
+
+                //only continue if there's a field name
+                if(array_key_exists(1,$further_custom_field_info)){
+                    $field_type = $further_custom_field_info[0];
+                    $field_name = $further_custom_field_info[1];
+                    //i dont think we need to get any further info for now
+                    $custom_field_array[$field_name] = $field_type;
+                }
+            }
+        }
+
 
         if(!isset($multiIp)){
             $multiIp = 'No';
@@ -83,6 +123,39 @@
 
 
 
+        //do custom field filters if necessary
+        if(strlen($customFieldFilter)>0){
+            //this looks like colour|red||flavour|chocolate
+            //do each custom field filter
+            $meta_query_array = array('relation'=>'AND');
+
+            //explode custom fields
+            $customFieldFilters = explode('||',$customFieldFilter);
+
+            foreach($customFieldFilters as $customFieldFilter){
+
+                $customFieldFilterOptions = explode('|',$customFieldFilter);
+                $custom_filter_name = $customFieldFilterOptions[0]; 
+                //note meta is actually like: ideapush-custom-field-Colour
+                $custom_filter_name = 'ideapush-custom-field-'.$custom_filter_name;
+
+                $custom_filter_value = $customFieldFilterOptions[1];
+
+                //if the value is all, don't do anything
+                if($custom_filter_value != 'all'){
+                    array_push($meta_query_array,array('key'=>$custom_filter_name,'value'=>$custom_filter_value));
+                }
+
+                
+
+            }
+
+            //add to main query
+            $args['meta_query'] = $meta_query_array;
+
+        }
+
+
 
         //now lets deal with the tags
         if($tag !== 'all'){
@@ -108,6 +181,7 @@
 
         //now we have to deal with the order
         //lets deal with this as a switch statement
+
         switch ($order) {
 
             case "popular":
@@ -175,6 +249,9 @@
             
             //its "my" order query
             default:
+
+                $order = get_current_user_id();
+                
                 $args['orderby'] = 'publish_date';
                 $args['order'] = 'DESC';
                 $args['meta_key'] = '';
@@ -227,17 +304,19 @@
                 } 
             }    
             
+            //we need to rename the status variable to the status of the post as oppose to the status sent to the function as we are now enabling all ideas
+            $status = get_post_meta($ideaPost->ID,'current-status',true);
+
        
             if($paginationEnabled){
-                $html .= '<li data-page="'.ceil($ideaNumber/$paginationNumber).'" class="idea-item idea-item-'.$ideaPost->ID.' hidden-idea">';    
+                $html .= '<li data-page="'.ceil($ideaNumber/$paginationNumber).'" class="idea-item idea-item-'.$ideaPost->ID.' idea-status-'.$status.' hidden-idea">';    
             } else {
-                $html .= '<li class="idea-item idea-item-'.$ideaPost->ID.'">';    
+                $html .= '<li class="idea-item idea-item-'.$ideaPost->ID.' idea-status-'.$status.'">';    
             }    
             
             
 
-                //we need to rename the status variable to the status of the post as oppose to the status sent to the function as we are now enabling all ideas
-                $status = get_post_meta($ideaPost->ID,'current-status',true);
+                
 
 
                 if(!isset($status) || strlen($status)<1){
@@ -252,7 +331,8 @@
 
                 }
 
-                
+                // //do action here for before item
+                // $html .= do_action( 'idea_push_before_idea',$ideaPost->ID);
 
                 //left side
                 $html .= '<div class="idea-item-left">';
@@ -269,7 +349,9 @@
                     $html .= '<div class="idea-item-right-inner">';
                         
             
-                            
+                        
+                        //do before title filter
+                        $html .= apply_filters( 'idea_push_before_idea_title', '', $ideaPost->ID );
                     
                         //title
                         //if pro option is set
@@ -280,7 +362,10 @@
                         }
             
                         $html .= esc_html($ideaPost->post_title);
-                        $html .= '</a>';    
+                        $html .= '</a>'; 
+                        
+                        //do before title filter
+                        $html .= apply_filters( 'idea_push_after_idea_title', '', $ideaPost->ID );
 
 
                         //get the meta
@@ -294,11 +379,14 @@
                             //show feature image now if pro
                             if($ideapush_is_pro == "YES" && isset($options['idea_push_show_image_inline'])){
                                 if(get_the_post_thumbnail_url($ideaPost->ID) !== false){
-                                    $html .= '<img class="idea-item-attachment-inline" src="'.get_the_post_thumbnail_url($ideaPost->ID).'">';
+                                    $html .= '<img class="idea-item-attachment-inline" src="'.get_the_post_thumbnail_url($ideaPost->ID,'full').'">';
                                 }    
                             }
 
-                            //show video if pro
+                            //show additional images here
+
+
+                            //show video and images if pro
                             if($ideapush_is_pro == "YES" && isset($options['idea_push_show_custom_fields'])){
 
                                 $postMeta = get_post_meta($ideaPost->ID,'',true);
@@ -329,12 +417,51 @@
 
                                             $html .= '<div class="idea-item-attachment-inline-vimeo" style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/'.$video_id.'" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>';
                                         }
+
+                                        //do images
+                                        $actual_field_name = str_replace('ideapush-custom-field-','',$key);
+
+                                        if(array_key_exists($actual_field_name,$custom_field_array)){
+
+                                            if($custom_field_array[$actual_field_name] == 'image'){
+
+                                                if($value[0]){
+                                                    $image_url = wp_get_attachment_image_src( $value[0], 'full',false );
+
+                                                    if(!$image_url){
+                                                        $image_url = wp_get_attachment_url( $value[0] ); 
+
+                                                        $html .= '<a class="idea-item-attachment-inline-file" target="_blank" href="'.$image_url.'">'.__('Download file','ideapush').'</a>';
+
+                                                    } else {
+                                                        $image_url = $image_url[0];
+                                                        $html .= '<img class="idea-item-attachment-inline-image" src="'.$image_url.'">'; 
+                                                    }
+                                                    
+                                                }
+                                                
+
+
+                                            }
+                                        }
+
                 
                                     }    
                                 } 
                             }
 
+                            //strip html or not
+                            if( isset($options['idea_push_allow_html_input']) ){
 
+                                if( isset($options['idea_push_render_html']) ){
+                                    $idea_description = $ideaPost->post_content;
+                                } else {
+                                    $idea_description = htmlentities($ideaPost->post_content);
+                                }
+                                
+                            } else {
+                                $idea_description = strip_tags($ideaPost->post_content);
+                            }
 
                             if(!isset($options['idea_push_disable_single_idea_page']) || $options['idea_push_disable_single_idea_page'] !== "1"){
                                 
@@ -344,14 +471,16 @@
                                     $readMore = '';   
                                 }
         
-                                $html .= '<span class="idea-item-content">'.mb_substr(strip_tags($ideaPost->post_content),0,200).'</span>'.$readMore;     
+                                $html .= '<span class="idea-item-content">'.mb_substr($idea_description,0,200).'</span>'.$readMore;     
                             } else {
                                 
                                 $html .= '<div id="ideaReadMoreText" style="display: none;">'.__('Read more','ideapush').'</div>';
                                 
                                 $html .= '<div id="ideaReadLessText" style="display: none;">'.__('Read less','ideapush').'</div>';
                                 
-                                $html .= '<span class="idea-item-content idea-item-content-read-more">'.strip_tags($ideaPost->post_content).'</span>';    
+
+
+                                $html .= '<span class="idea-item-content idea-item-content-read-more">'.$idea_description.'</span>';    
                                 
                             }
                         
@@ -360,11 +489,15 @@
     
                 
                         //get attachment and tags
-                        $html .=  idea_push_get_tags_and_attachments($ideaPost->ID);
+                        $html .=  idea_push_get_tags_and_attachments($ideaPost->ID,$custom_field_array,$boardId);
                     
                     $html .= '</div>';
                 $html .= '</div>';
-            
+                
+                //do action here for after item
+                $html .= apply_filters('idea_push_after_idea', '',$ideaPost->ID);
+
+
             $html .= '</li>';  
             
             
@@ -428,8 +561,9 @@
         $sortFilter = $_POST['sortFilter'];
         $statusFilter = $_POST['statusFilter'];
         $tagFilter = $_POST['tagFilter'];
+        $customFieldFilter = $_POST['customFieldFilter'];
 
-        echo idea_push_list_items($boardNumber,$sortFilter,$statusFilter,$tagFilter);
+        echo idea_push_list_items($boardNumber,$sortFilter,$statusFilter,$tagFilter,$customFieldFilter);
         
         wp_die(); 
 
@@ -439,11 +573,14 @@
 
     
 
-    function idea_push_get_tags_and_attachments($postId){
+    function idea_push_get_tags_and_attachments($postId,$custom_field_array,$boardId){
         
         //get options
         $options = get_option('idea_push_settings');
         global $ideapush_is_pro;
+
+        
+
 
         $html = '';
         $html .= '<div class="idea-item-additional-meta">';
@@ -454,7 +591,7 @@
                 //do attachments
                 if(get_the_post_thumbnail_url($postId) !== false){
 
-                    $html .= '<span class="idea-item-attachment"><i class="fa fa-picture-o" aria-hidden="true"></i>';
+                    $html .= '<span class="idea-item-attachment"><i class="ideapush-icon-Image"></i>';
 
                     $html .= '<a target="_blank" href="'.esc_url(get_the_post_thumbnail_url($postId)).'" class="idea-item-file">'.__( 'Attachment','ideapush' ).'</a>';   
 
@@ -469,7 +606,7 @@
 
                 $ideaAttachment =  get_post_meta($postId,'idea-attachment',true);
 
-                $html .= '<span class="idea-item-attachment-file"><i class="fa fa-file" aria-hidden="true"></i>';
+                $html .= '<span class="idea-item-attachment-file"><i class="ideapush-icon-File"></i>';
 
                 $html .= '<a target="_blank" href="'.esc_url($ideaAttachment).'" class="idea-item-file-download">'.__( 'File','ideapush' ).'</a>';   
 
@@ -484,7 +621,7 @@
             //check to see if tags exist
             if(!empty($ideaTags)){    
 
-                $html .= '<span class="idea-item-tags"><i class="fa fa-tags" aria-hidden="true"></i> ';
+                $html .= '<span class="idea-item-tags"><i class="ideapush-icon-Tag"></i> ';
 
                 foreach($ideaTags as $ideaTag){
 
@@ -511,32 +648,73 @@
 
             if($ideapush_is_pro == "YES" && isset($options['idea_push_show_custom_fields'])){
 
+                $individualBoardSetting = idea_push_get_board_settings($boardId);
+                
+
+
+
+
                 $postMeta = get_post_meta($postId,'',true);
 
                 $customFieldBuilder = '';
 
                 foreach($postMeta as $key => $value){
 
+                    // var_dump($key);
+                    // var_dump($value);
+
                     //check if key has our special prefix
                     if(strpos($key, 'ideapush-custom-field-') !== false) {
 
+                        //we need to get the actual field name and get the type from our settings rather then checking for the value
+                        $actual_field_name = str_replace('ideapush-custom-field-','',$key);
+
+                        // if($custom_field_array[$actual_field_name] != 'video' || $custom_field_array[$actual_field_name] != 'image'){
+
+                        // }
+                        // var_dump($actual_field_name);
+
                         //dont show if youtube or vimeo link as we want to show that inline instead
-                        if(strpos(strtolower($value[0]), 'youtube.com') === false && strpos(strtolower($value[0]), 'vimeo.com') === false){
-                            $customFieldBuilder .= '<strong>'.str_replace("ideapush-custom-field-","",$key).':</strong> ';
-                            $customFieldBuilder .= $value[0].', ';
+                        if(is_array($custom_field_array) && array_key_exists($actual_field_name,$custom_field_array)){
+                            if(
+                                strpos(strtolower($value[0]), 'youtube.com') === false && 
+                                strpos(strtolower($value[0]), 'vimeo.com') === false &&
+                                $custom_field_array[$actual_field_name] != 'image'
+                            ){
+
+                                $separator = apply_filters('idea_push_custom_field_separator', ', ');
+
+                                $actual_field_name_as_class = str_replace(' ','-',$actual_field_name);
+                                $actual_field_name_as_class = strtolower($actual_field_name_as_class);
+
+                                $customFieldBuilder .= '<span class="ideapush-custom-field-'.$actual_field_name_as_class.'"><strong>'.$actual_field_name.':</strong> ';
+
+                                //we are going to check if date or website
+                                if(substr( $value[0], 0, 4 ) === "http"){
+                                    $customFieldBuilder .= '<a href="'.$value[0].'" target="_blank">'.$value[0].'</a>'.$separator;
+                                } elseif(preg_match("/^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$/",$value[0])){
+                                    $customFieldBuilder .= date_i18n(get_option( 'date_format' ),strtotime($value[0])).$separator;   
+                                } else {
+                                    $customFieldBuilder .= $value[0].$separator;
+                                }
+
+                                $customFieldBuilder .= '</span>';
+
+                            }
                         }
+
 
                     }    
 
                 } 
 
                 if(strlen($customFieldBuilder) > 0){
-                    $html .= '<span class="idea-item-custom-fields"><i class="fa fa-list" aria-hidden="true"></i> ';
+                    $html .= '<span class="idea-item-custom-fields"><i class="ideapush-icon-List"></i> ';
                 }
-                
-                $customFieldBuilder = rtrim($customFieldBuilder,', ');
 
-                $html .= '<span class="custom-field-content">'.$customFieldBuilder.'</span>';
+                    $customFieldBuilder = rtrim($customFieldBuilder,', ');
+
+                    $html .= '<span class="custom-field-content">'.$customFieldBuilder.'</span>';
 
                 $html .= '</span>';
 
@@ -557,6 +735,8 @@
 
     function idea_push_get_idea_meta($ideaPost,$status,$boardSettings){
         
+        global $ideapush_is_pro;
+
         //get options
         $options = get_option('idea_push_settings');
         
@@ -565,7 +745,9 @@
         $html .= '<div class="idea-item-meta">';
                         
         //date published
-        $html .= '<span class="idea-item-date">'.esc_html(human_time_diff(strtotime($ideaPost->post_date), current_time( 'timestamp' ) )).' '.__( 'ago','ideapush' ).'</span>';
+        $date_of_idea = apply_filters('idea_push_time_ago_prefix','').sprintf( __( '%s', 'ideapush' ), human_time_diff( strtotime($ideaPost->post_date), current_time( 'timestamp' ))).' '.__('ago','ideapush');
+
+        $html .= '<span class="idea-item-date">'.esc_html($date_of_idea).'</span>';
 
         //author
         $html .= '<div class="idea-author-container">';
@@ -573,7 +755,7 @@
         
             //do admin star            
             if(idea_push_is_user_admin(get_the_author_meta('ID',$ideaPost->post_author))){
-                $html .= '<span class="admin-star-outer"><i class="fa fa-star admin-star-icon" aria-hidden="true"></i></span>';    
+                $html .= '<span class="admin-star-outer"><i class="ideapush-icon-Star"></i></span>';    
             }
 
             $html .= '<a href="'.esc_url(idea_push_get_user_author_page(get_the_author_meta('ID',$ideaPost->post_author))).'" class="idea-author">'.esc_html(idea_push_get_user_name(get_the_author_meta('ID',$ideaPost->post_author))).'</a>';
@@ -602,24 +784,31 @@
             global $wp;
             $currentPageUrl = home_url( $wp->request ).'/';
 
-            // var_dump(get_post_permalink($ideaPost->ID));
-            // var_dump($currentPageUrl);
-
             if($currentPageUrl == get_post_permalink($ideaPost->ID)){
                 $commentLink = '#comments';       
             } else {
                 $commentLink = esc_url(get_post_permalink($ideaPost->ID)).'#comments';   
             }
             
-            
-            if(!isset($options['idea_push_disable_single_idea_page']) || $options['idea_push_disable_single_idea_page'] !== "1"){
-                $html .= '<a class="idea-item-comments '.esc_html($commentClass).'" href="'.esc_url($commentLink).'">';  
+
+            //check if pro
+            //if pro show inline comments
+            //otherwise check if single idea page is disabled
+
+            if($ideapush_is_pro == 'YES' && !isset($options['idea_push_disable_inline_comments'])){
+                $html .= '<a data="'.$ideaPost->ID.'" class="idea-item-comments-inline idea-item-comments '.esc_html($commentClass).'" >';    
             } else {
-                $html .= '<a class="idea-item-comments '.esc_html($commentClass).'" >';     
+                if(!isset($options['idea_push_disable_single_idea_page']) || $options['idea_push_disable_single_idea_page'] !== "1"){
+                    $html .= '<a class="idea-item-comments '.esc_html($commentClass).'" href="'.esc_url($commentLink).'">';  
+                } else {
+                    $html .= '<a class="idea-item-comments '.esc_html($commentClass).'" >';     
+                }
             }
             
             
-            $html .= esc_html($ideaPost->comment_count).'<i class="fa fa-comment-o comments-icon" aria-hidden="true"></i>';
+            
+            
+            $html .= esc_html($ideaPost->comment_count).'<i class="ideapush-icon-Comment comments-icon"></i>';
             
             
             $html .= '</a>';    
@@ -627,7 +816,7 @@
             
         }
 
-        global $ideapush_is_pro;
+        
 
         if($ideapush_is_pro == 'YES'){
             //do user edit/delete if enabled
@@ -641,7 +830,7 @@
             }
 
             //if the user is admin also enable duplicate feature
-            if( current_user_can('editor') || current_user_can('administrator') ) {
+            if( current_user_can('editor') || current_user_can('administrator') ||  current_user_can('idea_push_manager')) {
                 $html .= idea_push_admin_duplicate($ideaPost->ID);
             }
             
@@ -684,9 +873,10 @@ function idea_push_vote_part($postId,$status,$boardSettings){
     
         $html .= '<span class="idea-vote-number">'.esc_html($voteAmount).'</span>';
 
+        $statuses_to_allow_voting = apply_filters('idea_push_voting_statuses', array('open'));
+
         //we only want to show voting for open statuses
-        if($status == 'open'){
-            
+        if( in_array($status, $statuses_to_allow_voting) ){    
             
 
             //now we need to check whether guest voting is enabled
@@ -708,9 +898,9 @@ function idea_push_vote_part($postId,$status,$boardSettings){
                     $upVotersArray = idea_push_get_voter_array($postId,'up-voters');
 
                     if(idea_push_check_voter_history($upVotersArray,$currentUser) && $currentUser !== false){
-                        $html .= '<i class="fa fa-thumbs-up vote-up-unvoted" aria-hidden="true"></i>';  
+                        $html .= '<i class="ideapush-icon-Up-Vote-Solid vote-up-unvoted"></i>';  
                     } else {
-                        $html .= '<i class="fa fa-thumbs-o-up vote-up-unvoted" aria-hidden="true"></i>';     
+                        $html .= '<i class="ideapush-icon-Up-Vote vote-up-unvoted"></i>';     
                     }
 
 
@@ -721,10 +911,10 @@ function idea_push_vote_part($postId,$status,$boardSettings){
 
 
                         if(idea_push_check_voter_history($downVotersArray,$currentUser) && $currentUser !== false){
-                            $html .= '<i class="fa fa-thumbs-down vote-down-unvoted" aria-hidden="true"></i>';   
+                            $html .= '<i class="ideapush-icon-Down-Vote-Solid vote-down-unvoted"></i>';   
 
                         } else {
-                            $html .= '<i class="fa fa-thumbs-o-down vote-down-unvoted" aria-hidden="true"></i>';
+                            $html .= '<i class="ideapush-icon-Down-Vote vote-down-unvoted"></i>';
                         }
 
                     }  
@@ -758,12 +948,11 @@ function idea_push_update_vote_counter(){
         wp_die();    
     }
     
-    
-    
-    $boardSettings = idea_push_get_board_settings(idea_push_get_board_id_from_post_id($ideaId));
-    
-    
-    echo idea_push_vote_part($ideaId,$status,$boardSettings);
+    $status = get_post_status($ideaId);
+    if ($status !== 'private') {
+        $boardSettings = idea_push_get_board_settings(idea_push_get_board_id_from_post_id($ideaId));
+        echo idea_push_vote_part($ideaId,$status,$boardSettings);
+    }
    
     wp_die();    
 }

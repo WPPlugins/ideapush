@@ -86,8 +86,8 @@ function idea_push_change_status(){
     //lets check if the user is an admin and authorised to this action
     $currentUser = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
     
-    if($currentUser !==false){
-        if(user_can( $currentUser, 'manage_options' )){
+    if($currentUser !== false){
+        if(user_can( $currentUser, 'administrator' ) || user_can( $currentUser, 'idea_push_manager' )){
             
     
             //we can do this in one process by using wp_set_object_terms, this will remove existing terms as well as adding the new one
@@ -173,7 +173,7 @@ function idea_push_common_status($ideaId,$oldStatus,$newStatus,$currentUser){
 
             idea_push_send_email($postAuthorEmail,$subject,$body);
 
-            do_action('idea_push_idea_status_change_author_notification',$ideaId,$options['idea_push_notification_author_idea_change_'.$statusRenamed.'_subject'].'|'.$options['idea_push_notification_author_idea_change_'.$statusRenamed.'_content']);
+            do_action('_author_notification',$ideaId,$options['idea_push_notification_author_idea_change_'.$statusRenamed.'_subject'].'|'.$options['idea_push_notification_author_idea_change_'.$statusRenamed.'_content']);
 
 
         }
@@ -270,6 +270,23 @@ function idea_push_render_status($status,$onlyOrExcept){
         //remove the provided status from the array
         if (($key = array_search($status, $statusesArray)) !== false) {
             unset($statusesArray[$key]);
+        }
+
+        //we also need to remove statuses which have been removed in the settings
+        if(isset($options['idea_push_disable_approved_status']) && $options['idea_push_disable_approved_status']){
+            unset($statusesArray[2]);
+        }
+
+        if(isset($options['idea_push_disable_declined_status']) && $options['idea_push_disable_declined_status']){
+            unset($statusesArray[3]);
+        }
+
+        if(isset($options['idea_push_disable_in_progress_status']) && $options['idea_push_disable_in_progress_status']){
+            unset($statusesArray[4]);
+        }
+
+        if(isset($options['idea_push_disable_completed_status']) && $options['idea_push_disable_completed_status']){
+            unset($statusesArray[5]);
         }
         
         //now lets render the list

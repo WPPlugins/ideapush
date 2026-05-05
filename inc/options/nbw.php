@@ -2,6 +2,12 @@
 
     function northernbeacheswebsites_information(){
 
+        global $ideapush_is_pro;
+
+        if($ideapush_is_pro == 'YES'){
+            idea_push_force_check_for_updates();
+        }
+
         $html = '<style type="text/css">
         
         @media only screen and (min-width: 768px){

@@ -5,33 +5,26 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 function idea_push_settings_init() { 
     
     //start authorisation section
-	register_setting( 'notifications', 'idea_push_settings' );
+	register_setting( 'ip_notifications', 'idea_push_settings' );
     
     //notification settings
 	add_settings_section(
 		'idea_push_notifications','', 
 		'idea_push_notifications_callback', 
-		'notifications'
+		'ip_notifications'
 	);
-    
-    // add_settings_field( 
-	// 	'idea_push_tab_memory','', 
-	// 	'idea_push_tab_memory_render', 
-	// 	'notifications', 
-	// 	'idea_push_notifications' 
-	// );
     
     add_settings_field( 
 		'idea_push_hide_admin_notice','', 
 		'idea_push_hide_admin_notice_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
 
 	add_settings_field( 
 		'idea_push_notification_email','', 
 		'idea_push_notification_email_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -41,21 +34,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_idea_submitted','', 
 		'idea_push_notification_idea_submitted_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_idea_submitted_subject','', 
 		'idea_push_notification_idea_submitted_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_idea_submitted_content','', 
 		'idea_push_notification_idea_submitted_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -65,21 +58,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_idea_review','', 
 		'idea_push_notification_idea_review_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_idea_review_subject','', 
 		'idea_push_notification_idea_review_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_idea_review_content','', 
 		'idea_push_notification_idea_review_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -89,21 +82,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_author_idea_created_published_enable','', 
 		'idea_push_notification_author_idea_created_published_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_created_published_subject','', 
 		'idea_push_notification_author_idea_created_published_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_created_published_content','', 
 		'idea_push_notification_author_idea_created_published_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -113,21 +106,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_author_idea_created_reviewed_enable','', 
 		'idea_push_notification_author_idea_created_reviewed_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_created_reviewed_subject','', 
 		'idea_push_notification_author_idea_created_reviewed_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_created_reviewed_content','', 
 		'idea_push_notification_author_idea_created_reviewed_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
     );
     
@@ -135,21 +128,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_author_idea_published_enable','', 
 		'idea_push_notification_author_idea_published_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_published_subject','', 
 		'idea_push_notification_author_idea_published_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_published_content','', 
 		'idea_push_notification_author_idea_published_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -160,21 +153,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_author_idea_change_review_enable','', 
 		'idea_push_notification_author_idea_change_review_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_review_subject','', 
 		'idea_push_notification_author_idea_change_review_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_review_content','', 
 		'idea_push_notification_author_idea_change_review_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -183,21 +176,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_author_idea_change_approved_enable','', 
 		'idea_push_notification_author_idea_change_approved_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_approved_subject','', 
 		'idea_push_notification_author_idea_change_approved_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_approved_content','', 
 		'idea_push_notification_author_idea_change_approved_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -206,21 +199,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_author_idea_change_declined_enable','', 
 		'idea_push_notification_author_idea_change_declined_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_declined_subject','', 
 		'idea_push_notification_author_idea_change_declined_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_declined_content','', 
 		'idea_push_notification_author_idea_change_declined_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -229,21 +222,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_author_idea_change_in_progress_enable','', 
 		'idea_push_notification_author_idea_change_in_progress_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_in_progress_subject','', 
 		'idea_push_notification_author_idea_change_in_progress_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_in_progress_content','', 
 		'idea_push_notification_author_idea_change_in_progress_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -251,21 +244,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_author_idea_change_completed_enable','', 
 		'idea_push_notification_author_idea_change_completed_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_completed_subject','', 
 		'idea_push_notification_author_idea_change_completed_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_completed_content','', 
 		'idea_push_notification_author_idea_change_completed_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
     );
     
@@ -273,21 +266,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_author_idea_change_duplicate_enable','', 
 		'idea_push_notification_author_idea_change_duplicate_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_duplicate_subject','', 
 		'idea_push_notification_author_idea_change_duplicate_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_idea_change_duplicate_content','', 
 		'idea_push_notification_author_idea_change_duplicate_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -296,21 +289,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_author_voter_voted_enable','', 
 		'idea_push_notification_author_voter_voted_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_voter_voted_subject','', 
 		'idea_push_notification_author_voter_voted_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_author_voter_voted_content','', 
 		'idea_push_notification_author_voter_voted_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -320,21 +313,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_reviewed_enable','', 
 		'idea_push_notification_voter_idea_change_reviewed_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_reviewed_subject','', 
 		'idea_push_notification_voter_idea_change_reviewed_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_reviewed_content','', 
 		'idea_push_notification_voter_idea_change_reviewed_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -343,21 +336,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_approved_enable','', 
 		'idea_push_notification_voter_idea_change_approved_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_approved_subject','', 
 		'idea_push_notification_voter_idea_change_approved_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_approved_content','', 
 		'idea_push_notification_voter_idea_change_approved_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -366,21 +359,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_declined_enable','', 
 		'idea_push_notification_voter_idea_change_declined_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_declined_subject','', 
 		'idea_push_notification_voter_idea_change_declined_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_declined_content','', 
 		'idea_push_notification_voter_idea_change_declined_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -389,21 +382,21 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_in_progress_enable','', 
 		'idea_push_notification_voter_idea_change_in_progress_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_in_progress_subject','', 
 		'idea_push_notification_voter_idea_change_in_progress_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_in_progress_content','', 
 		'idea_push_notification_voter_idea_change_in_progress_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
@@ -411,81 +404,88 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_completed_enable','', 
 		'idea_push_notification_voter_idea_change_completed_enable_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_completed_subject','', 
 		'idea_push_notification_voter_idea_change_completed_subject_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     add_settings_field( 
 		'idea_push_notification_voter_idea_change_completed_content','', 
 		'idea_push_notification_voter_idea_change_completed_content_render', 
-		'notifications', 
+		'ip_notifications', 
 		'idea_push_notifications' 
 	);
     
     
     
     //status settings
-    register_setting( 'statuses', 'idea_push_settings' );
+    register_setting( 'ip_statuses', 'idea_push_settings' );
     
 	add_settings_section(
 		'idea_push_statuses','', 
 		'idea_push_statuses_callback', 
-		'statuses'
+		'ip_statuses'
 	);
 
     //translate statuses
 	add_settings_field( 
 		'idea_push_change_open_status','', 
 		'idea_push_change_open_status_render', 
-		'statuses', 
+		'ip_statuses', 
 		'idea_push_statuses' 
 	);
     
     add_settings_field( 
 		'idea_push_change_reviewed_status','', 
 		'idea_push_change_reviewed_status_render', 
-		'statuses', 
+		'ip_statuses', 
 		'idea_push_statuses' 
 	);
     add_settings_field( 
 		'idea_push_change_approved_status','', 
 		'idea_push_change_approved_status_render', 
-		'statuses', 
+		'ip_statuses', 
 		'idea_push_statuses' 
 	);
     
     add_settings_field( 
 		'idea_push_change_declined_status','', 
 		'idea_push_change_declined_status_render', 
-		'statuses', 
+		'ip_statuses', 
 		'idea_push_statuses' 
 	);
     
     add_settings_field( 
 		'idea_push_change_in_progress_status','', 
 		'idea_push_change_in_progress_status_render', 
-		'statuses', 
+		'ip_statuses', 
 		'idea_push_statuses' 
 	);
     
     add_settings_field( 
 		'idea_push_change_completed_status','', 
 		'idea_push_change_completed_status_render', 
-		'statuses', 
+		'ip_statuses', 
 		'idea_push_statuses' 
     );
 
     add_settings_field( 
 		'idea_push_change_all_statuses_status','', 
 		'idea_push_change_all_statuses_status_render', 
-		'statuses', 
+		'ip_statuses', 
+		'idea_push_statuses' 
+    );
+
+    add_settings_field( 
+		'idea_push_change_duplicate_status','', 
+		'idea_push_change_duplicate_status_render', 
+		'ip_statuses', 
 		'idea_push_statuses' 
     );
     
@@ -495,148 +495,180 @@ function idea_push_settings_init() {
     add_settings_field( 
 		'idea_push_disable_approved_status','', 
 		'idea_push_disable_approved_status_render', 
-		'statuses', 
+		'ip_statuses', 
 		'idea_push_statuses' 
 	);
     
     add_settings_field( 
 		'idea_push_disable_declined_status','', 
 		'idea_push_disable_declined_status_render', 
-		'statuses', 
+		'ip_statuses', 
 		'idea_push_statuses' 
 	);
     
     add_settings_field( 
 		'idea_push_disable_in_progress_status','', 
 		'idea_push_disable_in_progress_status_render', 
-		'statuses', 
+		'ip_statuses', 
 		'idea_push_statuses' 
 	);
     
     add_settings_field( 
 		'idea_push_disable_completed_status','', 
 		'idea_push_disable_completed_status_render', 
-		'statuses', 
+		'ip_statuses', 
 		'idea_push_statuses' 
     );
     
     add_settings_field( 
 		'idea_push_disable_all_statuses_status','', 
 		'idea_push_disable_all_statuses_status_render', 
-		'statuses', 
+		'ip_statuses', 
 		'idea_push_statuses' 
 	);
     
     
     //design settings
-    register_setting( 'design', 'idea_push_settings' );
+    register_setting( 'ip_design', 'idea_push_settings' );
     
 	add_settings_section(
 		'idea_push_design','', 
 		'idea_push_design_callback', 
-		'design'
+		'ip_design'
 	);
 
 	add_settings_field( 
 		'idea_push_primary_link_colour','', 
 		'idea_push_primary_link_colour_render', 
-		'design', 
+		'ip_design', 
 		'idea_push_design' 
 	);
     
     add_settings_field( 
 		'idea_push_custom_css','', 
 		'idea_push_custom_css_render', 
-		'design', 
+		'ip_design', 
 		'idea_push_design' 
 	);
     
     
     //idea form settings
-    register_setting( 'idea_form', 'idea_push_settings' );
+    register_setting( 'ip_idea_form', 'idea_push_settings' );
     
 	add_settings_section(
 		'idea_push_idea_form','', 
 		'idea_push_idea_form_callback', 
-		'idea_form'
+		'ip_idea_form'
 	);
 
 	add_settings_field( 
 		'idea_push_form_title','', 
 		'idea_push_form_title_render', 
-		'idea_form', 
+		'ip_idea_form', 
 		'idea_push_idea_form' 
 	);
     
     add_settings_field( 
 		'idea_push_idea_title','', 
 		'idea_push_idea_title_render', 
-		'idea_form', 
+		'ip_idea_form', 
 		'idea_push_idea_form' 
 	);
     
     add_settings_field( 
 		'idea_push_idea_description','', 
 		'idea_push_idea_description_render', 
-		'idea_form', 
+		'ip_idea_form', 
 		'idea_push_idea_form' 
 	);
     
     add_settings_field( 
 		'idea_push_idea_tags','', 
 		'idea_push_idea_tags_render', 
-		'idea_form', 
+		'ip_idea_form', 
 		'idea_push_idea_form' 
 	);
     
     add_settings_field( 
 		'idea_push_attachment_text','', 
 		'idea_push_attachment_text_render', 
-		'idea_form', 
+		'ip_idea_form', 
 		'idea_push_idea_form' 
 	);
     
     add_settings_field( 
 		'idea_push_submit_button','', 
 		'idea_push_submit_button_render', 
-		'idea_form', 
+		'ip_idea_form', 
 		'idea_push_idea_form' 
     );
     
     add_settings_field( 
 		'idea_push_submit_idea_button','', 
 		'idea_push_submit_idea_button_render', 
-		'idea_form', 
+		'ip_idea_form', 
 		'idea_push_idea_form' 
     );
     
     add_settings_field( 
 		'idea_push_form_settings','', 
 		'idea_push_form_settings_render', 
-		'idea_form', 
+		'ip_idea_form', 
 		'idea_push_idea_form' 
 	);
-    
-//    add_settings_field( 
-//		'idea_push_recaptcha_site_key','', 
-//		'idea_push_recaptcha_site_key_render', 
-//		'idea_form', 
-//		'idea_push_idea_form' 
-//	);
     
     add_settings_field( 
 		'idea_push_enable_bot_protection','', 
 		'idea_push_enable_bot_protection_render', 
-		'idea_form', 
+		'ip_idea_form', 
 		'idea_push_idea_form' 
     );
     
     add_settings_field( 
 		'idea_push_disable_profile_edit','', 
 		'idea_push_disable_profile_edit_render', 
-		'idea_form', 
+		'ip_idea_form', 
 		'idea_push_idea_form' 
+    );
+    
+    add_settings_field( 
+		'idea_push_privacy_confirmation','', 
+		'idea_push_privacy_confirmation_render', 
+		'ip_idea_form', 
+		'idea_push_idea_form' 
+    );
+
+    add_settings_field( 
+		'idea_push_max_file_size','', 
+		'idea_push_max_file_size_render', 
+		'ip_idea_form', 
+		'idea_push_idea_form' 
+    );
+    
+
+    //tag page settings
+    register_setting( 'ip_tag_page', 'idea_push_settings' );
+    
+	add_settings_section(
+		'idea_push_tage_page','', 
+		'idea_push_tage_page_callback', 
+		'ip_tag_page'
 	);
+
+	add_settings_field( 
+		'idea_push_tag_pagination_number','', 
+		'idea_push_tag_pagination_number_render', 
+		'ip_tag_page', 
+		'idea_push_tage_page' 
+	);
+    
+    // add_settings_field( 
+	// 	'idea_push_tag_multiple_ips','', 
+	// 	'idea_push_tag_multiple_ips_render', 
+	// 	'ip_tag_page', 
+	// 	'idea_push_tage_page' 
+	// );
+    
     
 
     
@@ -644,38 +676,38 @@ function idea_push_settings_init() {
     
     
     //board settings
-    register_setting( 'boards', 'idea_push_settings' );
+    register_setting( 'ip_boards', 'idea_push_settings' );
     
 	add_settings_section(
 		'idea_push_boards','', 
 		'idea_push_boards_callback', 
-		'boards'
+		'ip_boards'
 	);
 
 	add_settings_field( 
 		'idea_push_board_configuration','', 
 		'idea_push_board_configuration_render', 
-		'boards', 
+		'ip_boards', 
 		'idea_push_boards' 
 	);
     
 
     //locked
-    register_setting( 'licence', 'idea_push_settings' );
+    register_setting( 'ip_licence', 'idea_push_settings' );
     
 	add_settings_section(
 		'idea_push_locked','', 
 		'idea_push_locked_callback', 
-		'licence'
+		'ip_licence'
 	);
     
     //support
-    register_setting( 'ideapush_support', 'idea_push_settings' );
+    register_setting( 'ip_ideapush_support', 'idea_push_settings' );
     
 	add_settings_section(
 		'idea_push_ideapush_support','', 
 		'idea_push_ideapush_support_callback', 
-		'ideapush_support'
+		'ip_ideapush_support'
 	);
     
  
@@ -690,6 +722,7 @@ function idea_push_settings_init() {
 */
 function idea_push_notifications_callback(){}
 function idea_push_design_callback(){}
+function idea_push_tage_page_callback(){}
 function idea_push_statuses_callback(){
     ?>
     <tr class="ideapush_settings_row" valign="top">
@@ -906,13 +939,80 @@ function idea_push_ideapush_support_callback(){
                                     <td class="action-parameters">$newIdeaId, $userId, $title, $description</td>
                                 </tr>
                                 
-                            
-                                
-                                
-
-     
+            
                             </tbody>
                         </table>
+                        <br></br>
+
+                        <?php _e( 'Below is an example of how to send an email when someone casts a vote using the above specification:', 'ideapush' ); ?> 
+                        <br><br>
+                        <code>
+                            function send_an_email_to_vote($ideaId, $userId, $voteIntent, $ideaScoreNow, $voteThreshold){<br>
+                                <br>
+                                $voter = get_user_by('id',$userId);<br>
+                                $voter_email = $voter->user_email;<br>
+                                $voter_first_name = $voter->first_name;<br>
+                                $idea_title = get_the_title($ideaId);<br>
+                                <br>
+                                $message = 'Hey '.$voter_first_name.', you just vote successfully for '.$idea_title;<br>
+                                <br>
+                                //send an email wordpress<br>
+                                $to = $voter_email;<br>
+                                $subject = 'My subject';<br>
+                                $body = $message;<br>
+                                $headers = array('Content-Type: text/html; charset=UTF-8');<br>
+                                wp_mail( $to, $subject, $body, $headers );<br>
+                                <br>
+                            }<br>
+                            add_action('idea_push_vote_cast','send_an_email_to_vote',10,5);
+                        </code><br><br>
+                        
+
+                        <h3>jQuery Events</h3>
+                        
+                        <p><?php _e( 'We also have the following javascript events:', 'ideapush' ); ?></p>
+
+                        <table class="action-reference-table">
+                            <colgroup>
+                                <col class="action-hook-column">
+                                <col class="action-name-column">
+                            </colgroup>
+                            
+                            <tbody>
+                                <tr>
+                                    <th>Event Purpose</th>
+                                    <th>Event Name</th>
+                                </tr>
+                                
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">When the form is rendered</td>
+                                    <td class="action-name">formRendered</td>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">When the header is rendered</td>
+                                    <td class="action-name">headerRendered</td>
+                                </tr>
+                                
+                                <tr class="action-item">
+                                    <td class="action-purpose">When the main ideas of the board are rendered</td>
+                                    <td class="action-name">ideasRendered</td>
+                                </tr>
+                                
+            
+                            </tbody>
+                        </table>
+                        <br></br>
+                        <p><?php _e( 'This can be ran like:', 'ideapush' ); ?></p>
+
+                        <code>
+                        $('body').on('ideasRendered headerRendered formRendered', function(){ //remove any events needed for your purpose<br>
+                            console.log('I WAS RAN');<br>
+                        });
+                        </code>
+                        
+
                         <br></br>
                         <?php _e( 'This specification is still being worked on so please expect changes to occur. Your feedback on this specification is welcome.', 'ideapush' ); ?>
             
@@ -938,6 +1038,15 @@ function idea_push_ideapush_support_callback(){
 
                         <br></br><strong>Modify Users Link</strong></br>
                         <em>Modifies the link when clicking on the users name, by default it goes to the author page showing all their ideas. The below example removes the link.</em></br>
+                        <code>add_filter( "idea_push_change_author_link", "idea_push_change_author_link_callback", 10, 1 );
+                        function idea_push_change_author_link_callback( $userId ) {
+                        
+                            return "#";
+                        
+                        }</code></br>
+
+                        <br></br><strong>Modify Users Image</strong></br>
+                        <em>Modifies the user image. The below example changes the users image to a cow. By default we try and get the users IdeaPush image, and if this does not exist we try and get the users WordPress avatar.</em></br>
                         <code>add_filter( "idea_push_change_user_image", "idea_push_change_user_image_callback", 10, 1 );
                         function idea_push_change_user_image_callback( $userId ) {
                         
@@ -946,14 +1055,212 @@ function idea_push_ideapush_support_callback(){
                         
                         }</code></br>
 
-                        <br></br><strong>Modify Users Image</strong></br>
-                        <em>Modifies the user image. The below example changes the users image to a cow. By default we try and get the users IdeaPush image, and if this does not exist we try and get the users WordPress avatar.</em></br>
-                        <code>add_filter( "idea_push_change_author_link", "idea_push_change_author_link_callback", 10, 1 );
-                        function idea_push_change_author_link_callback( $userId ) {
+                        <br></br><strong>Add Content Before Idea Title</strong></br>
+                        <em>Adds content before idea title on the board and single idea page</em></br>
+                        <code>add_filter( "idea_push_before_idea_title", "idea_push_before_idea_title_callback", 10, 1 );
+                        function idea_push_before_idea_title_callback( $ideaId ) {
                         
-                            return "#";
+                            //do something awesome with $ideaId
+                            return "Hello World";
                         
                         }</code></br>
+
+                        <br></br><strong>Add Content After Idea Title</strong></br>
+                        <em>Adds content after idea title on the board and single idea page</em></br>
+                        <code>add_filter( "idea_push_after_idea_title", "idea_push_after_idea_title_callback", 10, 1 );
+                        function idea_push_after_idea_title_callback( $ideaId ) {
+                        
+                            //do something awesome with $ideaId
+                            return "Hello World";
+                        
+                        }</code></br>
+
+
+
+                        <br></br><strong>Add Content before Idea</strong></br>
+                        <em>Adds content before the idea on the board and single idea page</em></br>
+                        <code>add_filter( "idea_push_before_idea", "idea_push_before_idea_callback", 10, 1 );
+                        function idea_push_before_idea_callback( $ideaId ) {
+                        
+                            //do something awesome with $ideaId
+                            return "Hello World";
+                        
+                        }</code></br>
+
+
+                        <br></br><strong>Add Content After Idea</strong></br>
+                        <em>Adds content after the idea on the board and single idea page</em></br>
+                        <code>add_filter( "idea_push_after_idea", "idea_push_after_idea_callback", 10, 1 );
+                        function idea_push_after_idea_callback( $ideaId ) {
+                        
+                            //do something awesome with $ideaId
+                            return "Hello World";
+                        
+                        }</code></br>
+
+
+                        
+
+
+
+
+                        <br></br><strong>Change login link</strong></br>
+                        <em>Changes the login link on the idea form shown on the board page</em></br>
+                        <code>add_filter("idea_push_change_comment_login_link", "idea_push_change_comment_login_link_callback", 10, 2);
+
+                        function idea_push_change_comment_login_link_callback($redirect_link, $user_id){
+                            return "https://yourcustomlogin.com";
+                        }</code></br>
+
+                        <br></br><strong>Change comment login link</strong></br>
+                        <em>Changes the login redirect link on the login to comment link which is shown to logged out users before they can make a comment</em></br>
+                        <code>add_filter( "idea_push_change_login_link", "idea_push_change_login_link_callback", 10, 1 );
+                        function idea_push_change_login_link_callback( $link ) {
+                        
+                            //do something awesome with $link
+                            return "https://mycustomloginlink.com";
+                        
+                        }</code></br>
+
+
+
+
+                        <br></br><strong>Change edit link</strong></br>
+                        <em>Changes the edit link on the idea form shown on the board page - the default behaviour is to toggle a quick profile edit section</em></br>
+                        <code>add_filter( "idea_push_change_edit_link", "idea_push_change_edit_link_callback", 10, 2 );
+                        function idea_push_change_edit_link_callback( $link, $user_id ) {
+                        
+                            //do something awesome with $link
+                            return "https://mycustomeditlink.com";
+                        
+                        }</code></br>
+
+
+                        <br></br><strong>Change Vote Amount</strong></br>
+                        <em>Changes the vote amount when a vote is cast. Typically this should return an integer value between -2 or 2 but this can be modified with this filter</em></br>
+                        <code>add_filter( "idea_push_change_vote_amount", "idea_push_change_vote_amount_callback", 10, 1 );
+                        function idea_push_change_vote_amount_callback( $int ) {
+                        
+                            return 1;
+                        
+                        }</code></br>
+
+
+                        <br></br><strong>Change Vote Render</strong></br>
+                        <em>This one is a bit complicated but it is used to change how the vote icons render on the frontend after a vote has been cast. It can be used in conjunction with the above filter for certain use cases.</em></br>
+                        <code>add_filter( "idea_push_change_vote_render", "idea_push_change_vote_render_callback", 10, 1 );
+                        function idea_push_change_vote_render_callback( $string ) {
+                        
+                            //explode the string
+                            $string_exploded = explode("|",$string);
+
+                            //set values in the array i.e. force them
+                            $string_exploded[0] = 1;
+                            $string_exploded[1] = 3;
+
+                            //turn back to string
+                            $string_imploded = implode("|",$string_exploded);
+
+                            return $string_imploded;
+                        
+                        }</code></br>
+
+                        <br></br><strong>Disable Single Ideas</strong></br>
+                        <em>With this filter you can fully disable single ideas.</em></br>
+                        <code>add_filter( "ideapush_display_single_ideas", "ideapush_display_single_ideas_callback", 10, 1 );
+                        function ideapush_display_single_ideas_callback( $bool ) {
+                        
+                            //turn to false to disable single ideas
+                            $bool = false;
+
+                            return $bool;
+                        
+                        }</code></br>
+
+
+                        <br></br><strong>Change Seperator Between Custom Fields</strong></br>
+                        <em>You can change the separator between custom fields, this is usually a comma</em></br>
+                        <code>add_filter( "idea_push_custom_field_separator", "idea_push_custom_field_separator_callback", 10, 1 );
+                        function idea_push_custom_field_separator_callback( $separator ) {
+                        
+                            $separator = \'| \';
+
+                            return $separator;
+                        
+                        }</code></br>
+
+                        <br></br><strong>Allowed Idea Statuses for Voting</strong></br>
+                        <em>The only allowed statuses for voting are open ideas. You can use the filter to expand this to other statuses.</em></br>
+                        <code>add_filter( "idea_push_voting_statuses", "idea_push_voting_statuses_callback", 10, 1 );
+                        function idea_push_voting_statuses_callback( $statuses ) {
+                            //this will allow voting for the reviewed status as well
+                            array_push($statuses,\'reviewed\');
+
+                            return $statuses;
+                        
+                        }</code></br>
+
+
+                        <br></br><strong>Additional File Types for Custom Fields</strong></br>
+                        <em>By default we only allow jpg, .jpeg, .png, .gif files to be uploaded via custom fields, but with this filter it can be extended to cover other file types.</em></br>
+                        <code>add_filter("idea_push_allowed_file_types","idea_push_allowed_file_types_callback", 10, 1);
+
+                        function idea_push_allowed_file_types_callback($file_types){
+                        
+                            $file_types .= ", .pdf";
+                        
+                            return $file_types;
+                        
+                        }</code></br>
+
+
+                        <br></br><strong>Change max length of idea description</strong></br>
+                        <em>By default we cap the idea description to 2000 characters, but you can change this to a different number by using this filter</em></br>
+                        <code>add_filter("idea_push_max_characters_for_description","idea_push_max_characters_for_description_callback", 10, 1);
+
+                        function idea_push_max_characters_for_description_callback($number){
+                        
+                            $number = 3000;
+                        
+                            return $number;
+                        
+                        }</code></br>
+
+                        <br></br><strong>Show the board to multiple roles</strong></br>
+                        <em>In the board setting "Show Board To" it allows you to select a specific user role the board should be shown to. With this filter you can extend this so that administrtaors can view the board if editors is selected for example.</em></br>
+                        <code>add_filter("idea_push_extend_role_permissions", "idea_push_extend_role_permissions_callback", 10, 1);
+
+                        function idea_push_extend_role_permissions_callback($roles) {
+                        
+                            if( in_array("administrator", $roles) ){
+                                array_push($roles, "editor");
+                            }
+                        
+                            return $roles;
+                        
+                        }</code></br>
+
+
+                        <br></br><strong>Prevent certain roles from creating ideas</strong></br>
+                        <em>Prevent specific roles from creating an idea, that is, the idea form won\'t show</em></br>
+                        <code>add_filter("idea_push_deny_roles_from_creating_ideas", "idea_push_deny_roles_from_creating_ideas_callback", 10, 1);
+
+                        function idea_push_deny_roles_from_creating_ideas_callback($roles) {
+                        
+                            array_push($roles,"editor");
+
+	                        return $roles;
+                        
+                        }</code></br>
+
+                        <br></br><strong>Prevent flushing of rewrite rules on idea creation</strong></br>
+                        <em>Prevent flushing of rewrite rules on idea creation. The below code would prevent the flushing of rewrite rules.</em></br>
+                        <code>add_filter("idea_push_flush_rewrite_rules_on_idea_creation","idea_push_flush_rewrite_rules_on_idea_creation_callback",10,1);
+
+                        function idea_push_flush_rewrite_rules_on_idea_creation_callback($value){
+                            return false;
+                        }</code></br>
+
                         
                         
                         ', 'ideapush' ); ?>
@@ -970,7 +1277,7 @@ You can now change this ideas status depending on your business needs or require
 
                     <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'Things don\'t look great, how I can change that?', 'ideapush' ); ?></h3>
                     <div>
-                        <?php _e( 'Because the plugin has quite a lot of frontend design your existing theme or other plugins may change the style of IdeaPush. The plugin tries to strike a balance between respecting your existing styles whilst trying to make things look and work ok. Whilst it\'s possible to have settings for every possible thing on the frontend, the plugin would turn into settings overload which can be quite overwhelming to new users of the plugin who may just want to get things up and running quickly. To best resolve styling issues it requires you or someone you know to have <a href="https://www.w3schools.com/css/css_intro.asp" target="_blank">CSS knowledge</a>. You can then enter in custom CSS code into the Custom CSS field on the <a class="open-tab" href="#design">Design</a> tab. To help you with some common CSS changes I have put some quick buttons which implement the CSS code for you beside this field. If you upgrade to IdeaPush Pro I promise I will give you around 15 minutes of my time to implement custom styles to make things look just right.', 'ideapush' ); ?> 
+                        <?php _e( 'Because the plugin has quite a lot of frontend design your existing theme or other plugins may change the style of IdeaPush. The plugin tries to strike a balance between respecting your existing styles whilst trying to make things look and work ok. Whilst it\'s possible to have settings for every possible thing on the frontend, the plugin would turn into settings overload which can be quite overwhelming to new users of the plugin who may just want to get things up and running quickly. To best resolve styling issues it requires you or someone you know to have <a href="https://www.w3schools.com/css/css_intro.asp" target="_blank">CSS knowledge</a>. You can then enter in custom CSS code into the Custom CSS field on the <a class="open-tab" href="#design">Design</a> tab. To help you with some common CSS changes I have put some quick buttons which implement the CSS code for you beside this field. If you want to override the styles of theme in your child theme for example you should list our style as a dependency that way you don\'t need to use the <code>!important</code> tag in your CSS, this can be done like this for example:<code>wp_enqueue_style( \'my-custom-style\', get_stylesheet_directory_uri() . \'/style.css\', array(\'custom-frontend-style-ideapush\') );</code>. You can learn more about this <a target="_blank" href="https://codex.wordpress.org/Plugin_API/Action_Reference/wp_enqueue_scripts">here</a>.', 'ideapush' ); ?> 
                     </div>
 
                     <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'Can I have a board show in a fixed height container?', 'ideapush' ); ?></h3>
@@ -1035,13 +1342,28 @@ Now once someone is registered with your site they will be able to log in and ou
                         <?php _e( 'Use the CSS code: <code>.ideapush-form-idea-description {display: none;}</code>', 'ideapush' ); ?> 
                     </div>
 
-                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'How can I transate the plugin?', 'ideapush' ); ?></h3>
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'What roles are available/made by the plugin?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'The plugin creates 2 roles: "IdeaPush Guest" and "IdeaPush Manager". When users vote or create an idea they are given a role of "IdeaPush Guest" which is basically a role of no importance or capability. This role is created as WordPress requires posts to be assigned to an author, so when idea "posts" are created we need to create a WordPress user for them so we can assign the post to the user. Also by creating a WordPress user it means the user can log in and and out of your site to maintain their IdeaPush history. The other role we provide "IdeaPush Manager" is a role which you can manually assign to a user which enables them to create/edit/delete ideas from the backend and also change the IdeaPush settings but it gives them no other permissions. Note: IdeaPush Manager\'s don\'t have the ability to access IdeaPush Reports.', 'ideapush' ); ?> 
+                    </div>
+
+
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'I do not see comments on the single idea page?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'The plugin uses the standard WordPress comment system, so the display of these comments is dependant on your theme and WordPress comment settings. Here are some things you can try: 1) From the main WordPress admin menu go to Settings > Discussion and then check the checkbox "Allow people to submit comments on new posts". 2) Some themes disable comments or have an option to enable/disable comments, so make comments are enabled for single posts. 3) If you have any custom code or plugins mucking around with comments perhaps try turning this off for now. 4) It\'s important in your theme that the single.php file has the comments_template(); tag called. You can also create a custom template file for ideapush called single-idea.php and include the comment tag in there. See this article <a href="https://developer.wordpress.org/reference/functions/comments_template/" target="_blank">here</a> for more information on this.', 'ideapush' ); ?> 
+                    </div>
+
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'How can I translate the plugin?', 'ideapush' ); ?></h3>
                     <div>
                         <?php _e( 'A lot of the plugins text can be translated into your language. To do this you need to get the <a target="_blank" href="https://poedit.net/">Poedit</a> program which is free and you can load the plugins files into Poedit and it enables you to translate all the strings. You can then export the .mo and .po files and place that into the plugins language folder and if you send it to me I can put it into the core of the plugin.', 'ideapush' ); ?> 
                     </div>
                     <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'I purchased the pro version and entered my purchase email and order ID in the plugin settings but on the plugin page I get a red error: "The Order ID and Purchase ID you entered is not correct"?', 'ideapush' ); ?></h3>
                     <div>
                         <?php _e( 'WordPress caches plugin updates every several hours. So please <a href="'.get_admin_url().'update-core.php">click here</a> to manually check for updates by clicking the button at the top of the page and this should clear the error message.', 'ideapush' ); ?> 
+                    </div>
+                    <h3><i class="fa fa-question-circle-o" aria-hidden="true"></i> <?php _e( 'When I try and vote I get a NAN error where the vote numbers/icons are supposed to be?', 'ideapush' ); ?></h3>
+                    <div>
+                        <?php _e( 'This is likely because you have wrapped your shortcode in additional code or formatted the shortcode itself. So on your post/page where you have the board shortcode, just make sure it isn\'t bold or italic (or some other formatting) and make sure you don\'t have the shortcode wrapped in any other div elements which may have an HTML error.', 'ideapush' ); ?> 
                     </div>
 
                     
@@ -1057,7 +1379,7 @@ Now once someone is registered with your site they will be able to log in and ou
                 <br></br>
                 <h2><?php _e( 'Support', 'ideapush' ); ?></h2>
                 
-                <p style="font-weight: 900; color: red;"><?php _e( 'Before making a support request please read the above frequently asked questions. When submitting a request on the WordPress forum please include the following information otherwise I probably won\'t respond:', 'ideapush' ); ?></p>
+                <p style="font-weight: 900; color: red;"><?php _e( 'Before making a support request please read the above frequently asked questions. When submitting a request it\'s very important you include the following information:', 'ideapush' ); ?></p>
                 
         
 
@@ -1068,13 +1390,32 @@ Now once someone is registered with your site they will be able to log in and ou
                 Current Theme: <strong><?php 
                 $user_theme = wp_get_theme();    
                 echo esc_html( $user_theme->get( 'Name' ) );
-                ?></strong></br></code></p>
+                ?></strong></br>
+                <?php echo 'Website address: <strong>'.home_url().'</strong>'; ?></br>
                 
-                <p><?php _e( 'URL\'s and Screenshots of issues can also be extremely helpful in diagnosing things so please include this where possible. We typically reply to support requests within 48 hours. To show your appreciation of our support we would be grateful if you could give us a <a target="_blank" href="https://wordpress.org/support/plugin/ideapush/reviews/?rate=5#new-post">positive review <i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i></a>.', 'ideapush' ); ?></p>
+                </code></p>
+                
+                <p><?php _e( 'URL\'s and Screenshots of issues can also be extremely helpful in diagnosing things so please include this where possible.', 'ideapush' ); ?></p> 
+                
+                
+                
 
-                <a class="button-secondary" target="_blank" href="https://wordpress.org/support/plugin/ideapush" >Create a support request on the forum</a>
+                <?php
+                    if($ideapush_is_pro == 'YES'){
+                        ?>
+                            <a class="button-secondary" target="_blank" href="https://northernbeacheswebsites.com.au/support/" >Create a priority support request</a>
+                        <?php
+                    } else {
+                        ?>
+                            <p><?php _e( 'To show your appreciation of our support we would be grateful if you could give us a <a target="_blank" href="https://wordpress.org/support/plugin/ideapush/reviews/?rate=5#new-post">positive review <i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i><i class="fa fa-star" aria-hidden="true"></i></a>.', 'ideapush' ); ?></p>
 
-                <p>We can only provide limited support through the WordPress forums because of the rules enforced by WordPress. For priority and more comprehensive support please <a target="_blank" href="https://northernbeacheswebsites.com.au/ideapush-pro/">upgrade to the pro version of the plugin</a>.</p>
+                            <a class="button-secondary" target="_blank" href="https://wordpress.org/support/plugin/ideapush" >Create a support request on the forum</a>
+                            <p>We can only provide limited support through the WordPress forums because of the rules enforced by WordPress. For priority and more comprehensive support please <a target="_blank" href="https://northernbeacheswebsites.com.au/ideapush-pro/">upgrade to the pro version of the plugin</a>.</p>
+                        <?php
+                    }
+                ?>
+
+                
                 
                 
             </div>
@@ -1127,148 +1468,52 @@ function idea_push_boards_callback(){
     
     global $ideapush_is_pro;
 
-    //get user roles and put them into a hidden div
-    $editable_roles = get_editable_roles();
-    
-    $roleData = '';
-    
-    foreach ($editable_roles as $role => $details) {
-        $roleData .= $role.'|';
-        $roleData .= $details['name'].'||';
-    }
-    
-    
-    echo '<div id="idea-push-user-roles" style="display: none;" data="'.$roleData.'"></div>';
-
-
-    
-    $formSettingData = '';
-
     //get options
     $options = get_option('idea_push_settings');
-
-    //get current option
-    $currentOption = $options['idea_push_form_settings'];
-
-    if( isset($currentOption) ){
-
-        //get the options and split it into chunks
-        if(strpos($currentOption, '^^^^') !== false){
-            $explodedOptions = explode('^^^^',$currentOption);
-        } else {
-            $explodedOptions = explode('||||',$currentOption);   
-        }
-
-        //if there are no items also set the default value to Default
-        if( count($explodedOptions)>0 ){
-            foreach($explodedOptions as $formSetting){
-
-                $explodedSubOptions = explode('|||',$formSetting);
-    
-                $settingName = $explodedSubOptions[0];
-    
-                $formSettingData .= $settingName.'|';
-    
-            }
-        } else {
-            $formSettingData = 'Default';     
-        }
-
-        
-
-    } else {
-        $formSettingData = 'Default';    
-    }
-
-
-    echo '<div id="idea-push-form-settings" style="display: none;" data="'.$formSettingData .'"></div>';
-    
     
     ?>
 
-
-
-
-<tr class="ideapush_settings_row" valign="top">
+    <tr class="ideapush_settings_row" valign="top" >
         <td scope="row" colspan="2">
             <div class="inside">
-    <label for="idea_push_create_board">Create Board</label>
-        
-    <input type="text" class="regular-text" style="margin-left:10px;" id="idea_push_create_board">
+                <label for="idea_push_create_board"><?php echo __('Create Board','ideapush'); ?></label>
+                <input type="text" class="regular-text" style="margin-left:10px;" id="idea_push_create_board">
+                    <button data-nonce="<?php echo wp_create_nonce( 'ideapush_create_board' ); ?>" class="button-secondary" style="margin-left:5px;" id="idea_push_create_board_button"><?php echo __('Add','ideapush'); ?></button>
+                    
+                    <br>
                 
-    <button class="button-secondary" style="margin-left:5px;" id="idea_push_create_board_button">Add</button>
-                
-                <br></br>
-            
-            <ul id="board-settings"></ul>
+                    <ul id="board-settings" data-nonce="<?php echo wp_create_nonce('taxonomy_save_routine'); ?>">
+                    
+                        <?php
+                            //lets re-write these settings so it makes it easier to edit in the future
+                            //get the board settings
 
-            <br></br>     
-            <h3><?php _e( 'Board Setting Information', 'ideapush' ) ?></h3>
-            <ul style="list-style: disc; margin-left: 20px;">
-                <li><strong><?php _e( 'Board Name', 'ideapush' ) ?></strong><?php _e( ' - is simply the name of your board and also acts as the title shown at the top of the idea board.', 'ideapush' ) ?></li>
+                            if(get_option('idea_push_settings')){
+
+                                $options = get_option('idea_push_settings');
+                                $board_settings = $options['idea_push_board_configuration'];
+
+                                //explode to get each board
+                                $boards = explode('^^^',$board_settings);
+
+                                //loop through the boards
+                                foreach($boards as $board){
+                                    if(strlen($board)>0){
+                                        echo idea_push_render_board($board);
+                                    }
+                                }
+
+                                
+                            }
+                            
+                        ?>
+                    
+                    </ul>
+
                 
-                <li><strong><?php _e( 'Vote threshold', 'ideapush' ) ?></strong><?php _e( ' - is the amount of votes required for an idea to go from open to \'Reviewed\' status.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Hold Ideas', 'ideapush' ) ?></strong><?php _e( ' - by default when people create new ideas it creates a new idea with a \'Pending Review\' status. This enables you to check over the idea before it is published. If you turn this to \'No\' ideas will be published immidiately.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Show Comments', 'ideapush' ) ?></strong><?php _e( ' - whether people will be able to comment on ideas and show comments on the idea board listing.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Show Tags', 'ideapush' ) ?></strong><?php _e( ' - whether people will be able to add tags to an idea and whether tags will be visible on the idea board listing.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Show Attachments', 'ideapush' ) ?></strong><?php _e( ' - whether to enable people to attach an image when creating a new idea from the idea form.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Show Board Title', 'ideapush' ) ?></strong><?php _e( ' - whether to show the board title above the idea board listing.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Show Vote Target', 'ideapush' ) ?></strong><?php _e( ' - whether to show the target vote score for the board which is displayed just below the board title.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Guest Votes/Ideas', 'ideapush' ) ?></strong><?php _e( ' - whether to enable guests to be able to vote and also publish new ideas. For a guest to vote or create a new idea they must enter in a name and email address so it\'s not fully anonymous. Although guests from their perspective will appear to be guests, what actually is happening is a user account will be created for them in WordPress with the user role \'IdeaPush Guest\' which is assigned to the visitors IP Address. This does mean that using a proxy server is a method for someone to vote multiple times but this is not an easy process for most and it is a drawback to any guest system.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Enable Down Voting', 'ideapush' ) ?></strong><?php _e( ' - enables someone to vote positively or negatively for an idea.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Max Votes/Ideas Per Day', 'ideapush' ) ?></strong><?php _e( ' - these settings set the limit of the maximum amount of times a user can create an idea or cast a vote. Admin users are excluded from this limit and can create as many ideas or cast as many votes as they would like. A day starts from the first idea created or first vote cast and then spans for 24 hours. A value of minus one or blank means unlimited, a value of zero essentially blocks further idea creation and voting and a positive value sets the upper limit. Any vote contributes to the users vote count, this includes negative votes and votes that are for the same idea or rescinded votes.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Hide From Search', 'ideapush' ) ?></strong><?php _e( ' - whether to hide ideas associated with this board from WordPress\'s search.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Show Board To', 'ideapush' ) ?></strong><?php _e( ' - elect to show the board to only a certain WordPress user role. Please leave on the default "Everyone" option to show to everyone (logged in and logged out visitors).', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Pagination Number', 'ideapush' ) ?></strong><?php _e( ' - Choose how many ideas to show per a page. Please set to -1 or 0 if you want to show all ideas in an endless scroll.', 'ideapush' ) ?></li>
-                
-                <?php if($ideapush_is_pro == "YES"){  ?>
-                
-                <li><strong><?php _e( 'Enable Challenge', 'ideapush' ) ?></strong><?php _e( ' - By enabling challenges you can set a time and date which will be the end time/date of your challenge and at this time users won\'t be able to create any more ideas or cast votes. You can also set a victory condition of your challenge. Challenges can be used to incentivise good ideas, voting and idea creation and to work within project deadlines.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Challenge Victory', 'ideapush' ) ?></strong><?php _e( ' - "Most Votes" is the person who created ideas that received the most votes (it\'s not the person who voted the most), "Most Ideas" is the person who created the most ideas (if creating a large amount of ideas is your goal make sure your "Max idea per day" option is set to -1), "Popular Idea" is the person who created the idea with the most votes.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Challenge Date', 'ideapush' ) ?></strong><?php _e( ' - The date the challenge expires.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Challenge Time', 'ideapush' ) ?></strong><?php _e( ' - The time of the day on the chosen date the challenge will expire.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Challenge Message', 'ideapush' ) ?></strong><?php _e( ' - A message that shows above the board describing the challenge. Use the shortcodes [expiry] and [expiry-countdown] to display the date and/or a countdown in your challenge description. This message is hidden once the challenge has expired.', 'ideapush' ) ?></li>
-                
-                <li><strong><?php _e( 'Challenge Vic. Message', 'ideapush' ) ?></strong><?php _e( ' - (Challenge Victory Message) A message that shows once the challenge has expired above the board. Use the shortcodes [winner-name] and [win-number] to display the victor name(s) and the number that they achieved (this could be the amount of aggregated votes, the amount of ideas created or the amount of votes for the winning idea).', 'ideapush' ) ?></li>
-                
-                <?php }  ?>
 
 
-                <li><strong><?php _e( 'Tag Scope', 'ideapush' ) ?></strong><?php _e( ' - If the tag scope is set to "Global" all tags created will be added to the global pool of tags and all suggested tags will come from this global pool of tags (this means that ideas from different boards can belong to the same tag). If the tag scope is set to "board" all tags created will be specific to the board which means suggested tags will also only come from the board. This can be handy if you want the same tag on different boards but they mean different things or having the tag archive page specific to the board topic is important. Please note if the tag scope is set to "Board" all tags created will have the prefix "BoardTag-#-" and this will show in the archive page of the tag.', 'ideapush' ) ?></li>
-
-                <?php if($ideapush_is_pro == "YES"){  ?>
-
-                <li><strong><?php _e( 'Field Setting', 'ideapush' ) ?></strong><?php _e( ' - In the <a class="open-tab" href="#idea_form">Idea Form</a> tab you can create multiple forms which are used to create new ideas. You can select what form to use for your board.', 'ideapush' ) ?></li>
-
-                <li><strong><?php _e( 'Idea Scope', 'ideapush' ) ?></strong><?php _e( ' - If you have enabled idea suggestions in the <a class="open-tab" href="#ideapush_pro">IdeaPush Pro</a> tab then this setting enables you to choose whether suggested ideas are only retrieved from the current board (Board), or whether they are retrieved from all boards (Global).', 'ideapush' ) ?></li>
-
-                <li><strong><?php _e( 'User Idea Edit/Delete', 'ideapush' ) ?></strong><?php _e( ' - By setting this to Yes, new icons will be added beside each idea which will enable users to edit and delete their ideas. Of course this will only show for ideas that the user has created, it won\'t enable this functionality for other peoples ideas!', 'ideapush' ) ?></li>
-
-                <li><strong><?php _e( 'Hide Leaderboard', 'ideapush' ) ?></strong><?php _e( ' - Hides the leaderboard which displays statistics for the board like the most votes aggregated, top ideas and most ideas. This is displayed beneath the create idea form.', 'ideapush' ) ?></li>
-
-                <li><strong><?php _e( 'Enable Multi IP\'s', 'ideapush' ) ?></strong><?php _e( ' - By default IdeaPush prevents people creating multiple user accounts with the same IP address to prevent vote rigging. However this may not work for you especially if you have a work network with a shared IP address where employees vote for example. So in this case please set this setting to yes.', 'ideapush' ) ?></li>
-
-                <?php }  ?>
-
-            </ul>
-            
-                </div>
+            </div>
         </td>
     </tr>        
             
@@ -1303,7 +1548,7 @@ function idea_push_notification_email_render(){
         </td>
     </tr>';
     
-    idea_push_settings_code_generator('idea_push_notification_email','Admin Notification Email','','text','','','','');  
+    idea_push_settings_code_generator('idea_push_notification_email',__('Admin Notification Email','ideapush'),'','text','','','','');  
 }
 
 // function idea_push_tab_memory_render() {                                     idea_push_settings_code_generator('idea_push_tab_memory','Tab Memory','Remembers the last settings tab','text','','','','hidden-row');   
@@ -1323,7 +1568,8 @@ function idea_push_notification_email_render(){
 
 //administrator notification idea submitted
 
-function idea_push_notification_idea_submitted_render() {                                     idea_push_settings_code_generator('idea_push_notification_idea_submitted','Receive admin notifications when any idea is submitted','','checkbox','','','','enable-email-notification-checkbox');   
+function idea_push_notification_idea_submitted_render() {                                     
+    idea_push_settings_code_generator('idea_push_notification_idea_submitted',__('Receive admin notifications when any idea is submitted','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
    
@@ -1331,14 +1577,14 @@ function idea_push_notification_idea_submitted_subject_render() {
     
     $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_idea_submitted_subject','Email subject','','shortcode','A new idea has been created: [Idea Title]',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_idea_submitted_subject',__(__('Email subject','ideapush'),'ideapush'),'','shortcode','A new idea has been created: [Idea Title]',$values,'','email-subject');  
 }
 
 function idea_push_notification_idea_submitted_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name','Idea Edit Link');
     
-    idea_push_settings_code_generator('idea_push_notification_idea_submitted_content','Email content','','textarea-advanced','A new idea has been created by [Author First Name] [Author Last Name]: [Idea Title] and can be edited here: [Idea Edit Link]. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_idea_submitted_content',__(__('Email content','ideapush'),'ideapush'),'','textarea-advanced','A new idea has been created by [Author First Name] [Author Last Name]: [Idea Title] and can be edited here: [Idea Edit Link]. Thank you',$values,'','email-content');  
 }
 
     
@@ -1348,7 +1594,8 @@ function idea_push_notification_idea_submitted_content_render() {
 
 //administrator notification idea ready for review
 
-function idea_push_notification_idea_review_render() {                                     idea_push_settings_code_generator('idea_push_notification_idea_review','Receive admin notifications when an idea is ready for review','','checkbox','','','','enable-email-notification-checkbox');   
+function idea_push_notification_idea_review_render() {                                     
+    idea_push_settings_code_generator('idea_push_notification_idea_review',__('Receive admin notifications when an idea is ready for review','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1356,14 +1603,14 @@ function idea_push_notification_idea_review_subject_render() {
     
     $values = array('Idea Title','Author First Name','Author Last Name','Vote Count','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_idea_review_subject','Email subject','','shortcode','[Idea Title] has reached the vote threshold',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_idea_review_subject',__(__('Email subject','ideapush'),'ideapush'),'','shortcode','[Idea Title] has reached the vote threshold',$values,'','email-subject');  
 }
 
 function idea_push_notification_idea_review_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Vote Count','Board Name','Idea Edit Link');
     
-    idea_push_settings_code_generator('idea_push_notification_idea_review_content','Email content','','textarea-advanced','The idea [Idea Title] submitted by [Author First Name] [Author Last Name] has reached [Vote Count] so it\'s now ready to be reviewed: [Idea Edit Link]',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_idea_review_content',__(__('Email content','ideapush'),'ideapush'),'','textarea-advanced','The idea [Idea Title] submitted by [Author First Name] [Author Last Name] has reached [Vote Count] so it\'s now ready to be reviewed: [Idea Edit Link]',$values,'','email-content');  
 }
 
 
@@ -1388,7 +1635,7 @@ function idea_push_notification_author_idea_created_published_enable_render() {
         </td>
     </tr>';
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_created_published_enable','Author notification when idea is created and published','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_author_idea_created_published_enable',__('Author notification when idea is created and published','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1397,14 +1644,14 @@ function idea_push_notification_author_idea_created_published_subject_render() {
     
     $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_created_published_subject','Email subject','','shortcode','Your idea - [Idea Title] - has been published',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_created_published_subject',__(__('Email subject','ideapush'),'ideapush'),'','shortcode','Your idea - [Idea Title] - has been published',$values,'','email-subject');  
 }
 
 function idea_push_notification_author_idea_created_published_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_created_published_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been published and is accessible here: [Idea Link]. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_created_published_content',__(__('Email content','ideapush'),'ideapush'),'','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been published and is accessible here: [Idea Link]. Thank you',$values,'','email-content');  
 }
 
 
@@ -1412,7 +1659,7 @@ function idea_push_notification_author_idea_created_published_content_render() {
 //author idea created ready for review
 function idea_push_notification_author_idea_created_reviewed_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_created_reviewed_enable','Author notification when idea is created and under review','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_author_idea_created_reviewed_enable',__('Author notification when idea is created and under review','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1421,14 +1668,14 @@ function idea_push_notification_author_idea_created_reviewed_subject_render() {
     
     $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_created_reviewed_subject','Email subject','','shortcode','Your idea - [Idea Title] - has been received and is currently undergoing review',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_created_reviewed_subject',__(__('Email subject','ideapush'),'ideapush'),'','shortcode','Your idea - [Idea Title] - has been received and is currently undergoing review',$values,'','email-subject');  
 }
 
 function idea_push_notification_author_idea_created_reviewed_content_render() { 
     
     $values = array('Idea Title','Idea Content','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_created_reviewed_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been received and is currently undergoing review. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_created_reviewed_content',__(__('Email content','ideapush'),'ideapush'),'','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been received and is currently undergoing review. Thank you',$values,'','email-content');  
 }
 
 
@@ -1442,7 +1689,7 @@ function idea_push_notification_author_idea_created_reviewed_content_render() {
 //author idea published after being on hold
 function idea_push_notification_author_idea_published_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_published_enable','Author notification when idea is published after being under review','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_author_idea_published_enable',__('Author notification when idea is published after being under review','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1451,14 +1698,14 @@ function idea_push_notification_author_idea_published_subject_render() {
     
     $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_published_subject','Email subject','','shortcode','Your idea - [Idea Title] - has been approved and is now published',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_published_subject',__('Email subject','ideapush'),'','shortcode','Your idea - [Idea Title] - has been approved and is now published',$values,'','email-subject');  
 }
 
 function idea_push_notification_author_idea_published_content_render() { 
     
-    $values = array('Idea Title','Idea Content','Author First Name','Author Last Name','Board Name');
+    $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_published_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been approved and is now published. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_published_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been approved and is now published. Thank you',$values,'','email-content');  
 }
 
 
@@ -1470,7 +1717,7 @@ function idea_push_notification_author_idea_published_content_render() {
 //author review
 function idea_push_notification_author_idea_change_review_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_review_enable','Author notification when status changed to review','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_review_enable',__('Author notification when status changed to review','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1478,14 +1725,14 @@ function idea_push_notification_author_idea_change_review_subject_render() {
     
     $values = array('Idea Title','Author First Name','Author Last Name','Vote Count','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_review_subject','Email subject','','shortcode','Your idea is now undergoing review as it has now reached [Vote Count] votes',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_review_subject',__('Email subject','ideapush'),'','shortcode','Your idea is now undergoing review as it has now reached [Vote Count] votes',$values,'','email-subject');  
 }
 
 function idea_push_notification_author_idea_change_review_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Vote Count','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_review_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has now reached [Vote Count] votes so it will now be reviewed. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_review_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has now reached [Vote Count] votes so it will now be reviewed. Thank you',$values,'','email-content');  
 }
 
 
@@ -1493,7 +1740,7 @@ function idea_push_notification_author_idea_change_review_content_render() {
 //author approved
 function idea_push_notification_author_idea_change_approved_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_approved_enable','Author notification when status changed to approved','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_approved_enable',__('Author notification when status changed to approved','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1501,14 +1748,14 @@ function idea_push_notification_author_idea_change_approved_subject_render() {
     
     $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_approved_subject','Email subject','','shortcode','Your idea - [Idea Title] - has been approved',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_approved_subject',__('Email subject','ideapush'),'','shortcode','Your idea - [Idea Title] - has been approved',$values,'','email-subject');  
 }
 
 function idea_push_notification_author_idea_change_approved_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_approved_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been approved. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_approved_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been approved. Thank you',$values,'','email-content');  
 }
 
 
@@ -1518,7 +1765,7 @@ function idea_push_notification_author_idea_change_approved_content_render() {
 //author declined
 function idea_push_notification_author_idea_change_declined_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_declined_enable','Author notification when status changed to declined','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_declined_enable',__('Author notification when status changed to declined','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1526,21 +1773,21 @@ function idea_push_notification_author_idea_change_declined_subject_render() {
     
     $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_declined_subject','Email subject','','shortcode','Your idea - [Idea Title] - has been declined',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_declined_subject',__('Email subject','ideapush'),'','shortcode','Your idea - [Idea Title] - has been declined',$values,'','email-subject');  
 }
 
 function idea_push_notification_author_idea_change_declined_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_declined_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been declined. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_declined_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been declined. Thank you',$values,'','email-content');  
 }
 
 
 //author inprogress
 function idea_push_notification_author_idea_change_in_progress_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_in_progress_enable','Author notification when status changed to in progress','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_in_progress_enable',__('Author notification when status changed to in progress','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1548,14 +1795,14 @@ function idea_push_notification_author_idea_change_in_progress_subject_render() 
     
     $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_in_progress_subject','Email subject','','shortcode','Your idea - [Idea Title] - is currently being worked on',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_in_progress_subject',__('Email subject','ideapush'),'','shortcode','Your idea - [Idea Title] - is currently being worked on',$values,'','email-subject');  
 }
 
 function idea_push_notification_author_idea_change_in_progress_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_in_progress_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] is currently being worked on. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_in_progress_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] is currently being worked on. Thank you',$values,'','email-content');  
 }
 
 
@@ -1563,7 +1810,7 @@ function idea_push_notification_author_idea_change_in_progress_content_render() 
 //author completed
 function idea_push_notification_author_idea_change_completed_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_completed_enable','Author notification when status changed to completed','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_completed_enable',__('Author notification when status changed to completed','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1571,20 +1818,20 @@ function idea_push_notification_author_idea_change_completed_subject_render() {
     
     $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_completed_subject','Email subject','','shortcode','Your idea - [Idea Title] - has been completed',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_completed_subject',__('Email subject','ideapush'),'','shortcode','Your idea - [Idea Title] - has been completed',$values,'','email-subject');  
 }
 
 function idea_push_notification_author_idea_change_completed_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_completed_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been completed. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_completed_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been completed. Thank you',$values,'','email-content');  
 }
 
 //author duplicate
 function idea_push_notification_author_idea_change_duplicate_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_duplicate_enable','Author notification when status changed to duplicate','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_duplicate_enable',__('Author notification when status changed to duplicate','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1592,14 +1839,14 @@ function idea_push_notification_author_idea_change_duplicate_subject_render() {
     
     $values = array('Idea Title','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_duplicate_subject','Email subject','','shortcode','Your idea - [Idea Title] - has been marked as a duplicate and it has been merged with another idea.',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_duplicate_subject',__('Email subject','ideapush'),'','shortcode','Your idea - [Idea Title] - has been marked as a duplicate and it has been merged with another idea.',$values,'','email-subject');  
 }
 
 function idea_push_notification_author_idea_change_duplicate_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_idea_change_duplicate_content','Email content','','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been marked as a duplicate and it has been merged with another idea. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_idea_change_duplicate_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Author First Name], your idea: [Idea Title] has been marked as a duplicate and it has been merged with another idea. Thank you',$values,'','email-content');  
 }
 
 
@@ -1608,7 +1855,7 @@ function idea_push_notification_author_idea_change_duplicate_content_render() {
 //author notification when voter voted on their idea
 function idea_push_notification_author_voter_voted_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_author_voter_voted_enable','Author notification when someone votes on their idea','This notification is only sent upon a positive vote.','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_author_voter_voted_enable',__('Author notification when someone votes on their idea','ideapush'),'This notification is only sent upon a positive vote.','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1616,14 +1863,14 @@ function idea_push_notification_author_voter_voted_subject_render() {
     
     $values = array('Idea Title','Author First Name','Author Last Name','Board Name','Voter First Name','Voter Last Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_voter_voted_subject','Email subject','','shortcode','Someone just voted on your idea - [Idea Title]',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_author_voter_voted_subject',__('Email subject','ideapush'),'','shortcode','Someone just voted on your idea - [Idea Title]',$values,'','email-subject');  
 }
 
 function idea_push_notification_author_voter_voted_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Author First Name','Author Last Name','Board Name','Voter First Name','Voter Last Name');
     
-    idea_push_settings_code_generator('idea_push_notification_author_voter_voted_content','Email content','','textarea-advanced','Hi [Author First Name], [Voter First Name] just voted on your idea: [Idea Title]. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_author_voter_voted_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Author First Name], [Voter First Name] just voted on your idea: [Idea Title]. Thank you',$values,'','email-content');  
 }
 
 
@@ -1659,7 +1906,7 @@ function idea_push_notification_voter_idea_change_reviewed_enable_render() {
         </td>
     </tr>';
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_reviewed_enable','Voter notification when status changed to review','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_reviewed_enable',__('Voter notification when status changed to review','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1667,14 +1914,14 @@ function idea_push_notification_voter_idea_change_reviewed_subject_render() {
     
     $values = array('Idea Title','Voter First Name','Voter Last Name','Vote Count','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_reviewed_subject','Email subject','','shortcode','An idea you voted on is now being reviewed',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_reviewed_subject',__('Email subject','ideapush'),'','shortcode','An idea you voted on is now being reviewed',$values,'','email-subject');  
 }
 
 function idea_push_notification_voter_idea_change_reviewed_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Voter First Name','Voter Last Name','Author First Name','Author Last Name','Vote Count','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_reviewed_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] has now reached [Vote Count] votes and is now being reviewed. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_reviewed_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] has now reached [Vote Count] votes and is now being reviewed. Thank you',$values,'','email-content');  
 }
 
 
@@ -1682,7 +1929,7 @@ function idea_push_notification_voter_idea_change_reviewed_content_render() {
 //voter approved
 function idea_push_notification_voter_idea_change_approved_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_approved_enable','Voter notification when status changed to approved','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_approved_enable',__('Voter notification when status changed to approved','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1690,14 +1937,14 @@ function idea_push_notification_voter_idea_change_approved_subject_render() {
     
     $values = array('Idea Title','Voter First Name','Voter Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_approved_subject','Email subject','','shortcode','An idea you voted on is now approved',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_approved_subject',__('Email subject','ideapush'),'','shortcode','An idea you voted on is now approved',$values,'','email-subject');  
 }
 
 function idea_push_notification_voter_idea_change_approved_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Voter First Name','Voter Last Name','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_approved_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] is now approved. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_approved_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] is now approved. Thank you',$values,'','email-content');  
 }
 
 
@@ -1707,7 +1954,7 @@ function idea_push_notification_voter_idea_change_approved_content_render() {
 //voter declined
 function idea_push_notification_voter_idea_change_declined_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_declined_enable','Voter notification when status changed to declined','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_declined_enable',__('Voter notification when status changed to declined','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1715,21 +1962,21 @@ function idea_push_notification_voter_idea_change_declined_subject_render() {
     
     $values = array('Idea Title','Voter First Name','Voter Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_declined_subject','Email subject','','shortcode','An idea you voted on has been declined',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_declined_subject',__('Email subject','ideapush'),'','shortcode','An idea you voted on has been declined',$values,'','email-subject');  
 }
 
 function idea_push_notification_voter_idea_change_declined_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Voter First Name','Voter Last Name','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_declined_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] has been declined. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_declined_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] has been declined. Thank you',$values,'','email-content');  
 }
 
 
 //voter inprogress
 function idea_push_notification_voter_idea_change_in_progress_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_in_progress_enable','Voter notification when status changed to in progress','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_in_progress_enable',__('Voter notification when status changed to in progress','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1737,14 +1984,14 @@ function idea_push_notification_voter_idea_change_in_progress_subject_render() {
     
     $values = array('Idea Title','Voter First Name','Voter Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_in_progress_subject','Email subject','','shortcode','An idea you voted on is now being worked on',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_in_progress_subject',__('Email subject','ideapush'),'','shortcode','An idea you voted on is now being worked on',$values,'','email-subject');  
 }
 
 function idea_push_notification_voter_idea_change_in_progress_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Voter First Name','Voter Last Name','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_in_progress_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] is now being worked on. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_in_progress_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] is now being worked on. Thank you',$values,'','email-content');  
 }
 
 
@@ -1752,7 +1999,7 @@ function idea_push_notification_voter_idea_change_in_progress_content_render() {
 //voter completed
 function idea_push_notification_voter_idea_change_completed_enable_render() {  
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_completed_enable','Voter notification when status changed to completed','','checkbox','','','','enable-email-notification-checkbox');   
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_completed_enable',__('Voter notification when status changed to completed','ideapush'),'','checkbox','','','','enable-email-notification-checkbox');   
 }
 
 
@@ -1760,14 +2007,14 @@ function idea_push_notification_voter_idea_change_completed_subject_render() {
     
     $values = array('Idea Title','Voter First Name','Voter Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_completed_subject','Email subject','','shortcode','An idea you voted on has now been completed',$values,'','email-subject');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_completed_subject',__('Email subject','ideapush'),'','shortcode','An idea you voted on has now been completed',$values,'','email-subject');  
 }
 
 function idea_push_notification_voter_idea_change_completed_content_render() { 
     
     $values = array('Idea Title','Idea Content','Idea Link','Voter First Name','Voter Last Name','Author First Name','Author Last Name','Board Name');
     
-    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_completed_content','Email content','','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] has now been completed. Thank you',$values,'','email-content');  
+    idea_push_settings_code_generator('idea_push_notification_voter_idea_change_completed_content',__('Email content','ideapush'),'','textarea-advanced','Hi [Voter First Name], an idea you voted on: [Idea Title] has now been completed. Thank you',$values,'','email-content');  
 }
 
 
@@ -1776,44 +2023,49 @@ function idea_push_notification_voter_idea_change_completed_content_render() {
 
 //status settings
 function idea_push_change_open_status_render() { 
-    idea_push_settings_code_generator('idea_push_change_open_status','Change Open Status Name','If you leave this blank the default "Open" status will be used.','text','','','','');  
+    idea_push_settings_code_generator('idea_push_change_open_status',__('Change Open Status Name','ideapush'),'If you leave this blank the default "Open" status will be used.','text','','','','');  
 }
 
 function idea_push_change_reviewed_status_render() { 
-    idea_push_settings_code_generator('idea_push_change_reviewed_status','Change Reviewed Status Name','If you leave this blank the default "Reviewed" status will be used.','text','','','','');  
+    idea_push_settings_code_generator('idea_push_change_reviewed_status',__('Change Reviewed Status Name','ideapush'),'If you leave this blank the default "Reviewed" status will be used.','text','','','','');  
 }
 
 function idea_push_change_approved_status_render() { 
-    idea_push_settings_code_generator('idea_push_change_approved_status','Change Approved Status Name','If you leave this blank the default "Approved" status will be used.','text','','','','');  
+    idea_push_settings_code_generator('idea_push_change_approved_status',__('Change Approved Status Name','ideapush'),'If you leave this blank the default "Approved" status will be used.','text','','','','');  
 }
 
 function idea_push_change_declined_status_render() { 
-    idea_push_settings_code_generator('idea_push_change_declined_status','Change Declined Status Name','If you leave this blank the default "Declined" status will be used.','text','','','','');  
+    idea_push_settings_code_generator('idea_push_change_declined_status',__('Change Declined Status Name','ideapush'),'If you leave this blank the default "Declined" status will be used.','text','','','','');  
 }
 
 function idea_push_change_in_progress_status_render() { 
-    idea_push_settings_code_generator('idea_push_change_in_progress_status','Change In Progress Status Name','If you leave this blank the default "In Progress" status will be used.','text','','','','');  
+    idea_push_settings_code_generator('idea_push_change_in_progress_status',__('Change In Progress Status Name','ideapush'),'If you leave this blank the default "In Progress" status will be used.','text','','','','');  
 }
 
 function idea_push_change_completed_status_render() { 
-    idea_push_settings_code_generator('idea_push_change_completed_status','Change Completed Status Name','If you leave this blank the default "Completed" status will be used.','text','','','','');  
+    idea_push_settings_code_generator('idea_push_change_completed_status',__('Change Completed Status Name','ideapush'),'If you leave this blank the default "Completed" status will be used.','text','','','','');  
 }
 
 function idea_push_change_all_statuses_status_render() { 
-    idea_push_settings_code_generator('idea_push_change_all_statuses_status','Change All Statuses Name','If you leave this blank the default "All Statuses" status will be used.','text','','','','');  
+    idea_push_settings_code_generator('idea_push_change_all_statuses_status',__('Change All Statuses Name','ideapush'),'If you leave this blank the default "All Statuses" status will be used.','text','','','','');  
+}
+
+function idea_push_change_duplicate_status_render() { 
+    idea_push_settings_code_generator('idea_push_change_duplicate_status',__('Change Duplicate Status Name','ideapush'),'If you leave this blank the default "Duplicate" status will be used. This is only used in the pro version of the plugin.','text','','','','');  
 }
 
 
 //design settings
-function idea_push_primary_link_colour_render() {                                     idea_push_settings_code_generator('idea_push_primary_link_colour','Primary Colour of Links','It is advised not to pick white as otherwise certain user interface elements will be hidden!','color','#dd3333','','','tooltipcolors');   
+function idea_push_primary_link_colour_render() {                                     
+    idea_push_settings_code_generator('idea_push_primary_link_colour',__('Primary Colour of Links','ideapush'),'It is advised not to pick white as otherwise certain user interface elements will be hidden!','color','#dd3333','','','tooltipcolors');   
 }
 
 
 function idea_push_custom_css_render() {     
     
-    $values = array(array('Remove hand from idea submit buttom','.submit-new-idea i {display: none !important;}'),array('Hide empty related images','.no-related-image {display: none !important;}'),array('Hide breadcrumbs on single idea page','.idea-item-breadcrumbs {display: none !important;}'),array('Prevent growing search bar','.ideapush-search-input {width: 125px !important;}'),array('Remove search bar','.ideapush-idea-search {display: none !important;}'),array('Remove description field','.ideapush-form-idea-description {display: none !important;}'));
+    $values = array(array('Remove arrow from idea submit buttom','.submit-new-idea i {display: none !important;}'),array('Hide empty related images','.no-related-image {display: none !important;}'),array('Hide breadcrumbs on single idea page','.idea-item-breadcrumbs {display: none !important;}'),array('Prevent growing search bar','.ideapush-search-input {width: 125px !important;}'),array('Remove search bar','.ideapush-idea-search {display: none !important;}'),array('Remove description field','.ideapush-form-idea-description {display: none !important;}'));
     
-    idea_push_settings_code_generator('idea_push_custom_css','Custom CSS','Click on shortcodes or enter your custom CSS to change the look of the plugin.','shortcode-advanced','',$values,'','');   
+    idea_push_settings_code_generator('idea_push_custom_css',__('Custom CSS','ideapush'),'Click on shortcodes or enter your custom CSS to change the look of the plugin.','shortcode-advanced','',$values,'','');   
     
 }
 
@@ -1822,39 +2074,39 @@ function idea_push_custom_css_render() {
 //idea form settings
 
 function idea_push_form_title_render() { 
-    idea_push_settings_code_generator('idea_push_form_title','Form Title','Change the text which appears at the top of the form. If left blank this will be "Push your idea".','text','','','','hidden-row');  
+    idea_push_settings_code_generator('idea_push_form_title',__('Form Title','ideapush'),'Change the text which appears at the top of the form. If left blank this will be "Push your idea".','text','','','','hidden-row');  
 }
 
 function idea_push_idea_title_render() { 
-    idea_push_settings_code_generator('idea_push_idea_title','Idea Title','Change the placeholder text of the idea title field. If left blank this will be "Idea title".','text','','','','hidden-row');  
+    idea_push_settings_code_generator('idea_push_idea_title',__('Idea Title','ideapush'),'Change the placeholder text of the idea title field. If left blank this will be "Idea title".','text','','','','hidden-row');  
 }
 
 function idea_push_idea_description_render() { 
-    idea_push_settings_code_generator('idea_push_idea_description','Idea Description','Change the placeholder text of the idea description field. If left blank this will be "Add additional details".','text','','','','hidden-row');  
+    idea_push_settings_code_generator('idea_push_idea_description',__('Idea Description','ideapush'),'Change the placeholder text of the idea description field. If left blank this will be "Add additional details".','text','','','','hidden-row');  
 }
 
 function idea_push_idea_tags_render() { 
-    idea_push_settings_code_generator('idea_push_idea_tags','Tags Text','Change the placeholder text of the tags field. If left blank this will be "Tags".','text','','','','hidden-row');  
+    idea_push_settings_code_generator('idea_push_idea_tags',__('Tags Text','ideapush'),'Change the placeholder text of the tags field. If left blank this will be "Tags".','text','','','','hidden-row');  
 }
 
 function idea_push_attachment_text_render() { 
-    idea_push_settings_code_generator('idea_push_attachment_text','Idea Attachment Text','If left blank this will be "Attach image".','text','','','','hidden-row');  
+    idea_push_settings_code_generator('idea_push_attachment_text',__('Idea Attachment Text','ideapush'),'If left blank this will be "Attach image".','text','','','','hidden-row');  
 }
 
 function idea_push_allowed_file_types_render() { 
-    idea_push_settings_code_generator('idea_push_allowed_file_types','Allowed File Types','Please enter file types separated by comma.','text','jpg,png','','','');  
+    idea_push_settings_code_generator('idea_push_allowed_file_types',__('Allowed File Types','ideapush'),'Please enter file types separated by comma.','text','jpg,png','','','');  
 }
 
 function idea_push_submit_button_render() { 
-    idea_push_settings_code_generator('idea_push_submit_button','Submit Button','If left blank this will be "Push".','text','','','','hidden-row');  
+    idea_push_settings_code_generator('idea_push_submit_button',__('Submit Button','ideapush'),'If left blank this will be "Push".','text','','','','hidden-row');  
 }
 
 function idea_push_submit_idea_button_render() { 
-    idea_push_settings_code_generator('idea_push_submit_idea_button','Submit Idea Button','This button appears on the mobile display and when clicked it displays the new idea form. If left blank this will be "Submit new idea".','text','','','','hidden-row');  
+    idea_push_settings_code_generator('idea_push_submit_idea_button',__('Submit Idea Button','ideapush'),'This button appears on the mobile display and when clicked it displays the new idea form. If left blank this will be "Submit new idea".','text','','','','hidden-row');  
 }
 
 function idea_push_recaptcha_site_key_render() { 
-    idea_push_settings_code_generator('idea_push_recaptcha_site_key','reCAPTCHA Site Key','If you would like to enable Google reCAPTCHA on the registration form please enter in your reCAPTCHA Site Key in this setting. You can get your reCAPTCHA V2 key from <a target="_blank" href="https://www.google.com/recaptcha/admin#list">here</a>. If left blank no reCAPTCHA will be used.','text','','','','');  
+    idea_push_settings_code_generator('idea_push_recaptcha_site_key',__('reCAPTCHA Site Key','ideapush'),'If you would like to enable Google reCAPTCHA on the registration form please enter in your reCAPTCHA Site Key in this setting. You can get your reCAPTCHA V2 key from <a target="_blank" href="https://www.google.com/recaptcha/admin#list">here</a>. If left blank no reCAPTCHA will be used.','text','','','','');  
 }
 
 function idea_push_form_settings_render() { 
@@ -2091,58 +2343,77 @@ function idea_push_form_settings_render() {
 
     echo $html;
 
-    idea_push_settings_code_generator('idea_push_form_settings','Form Settings','','text','','','','hidden-row');  
+    idea_push_settings_code_generator('idea_push_form_settings',__('Form Settings','ideapush'),'','text','','','','hidden-row');  
 }
 
 function idea_push_enable_bot_protection_render() { 
-    idea_push_settings_code_generator('idea_push_enable_bot_protection','Enable Bot Protection','By checking this option we will add a math problem and honeypot to the form to reduce spam.','checkbox','','','','');  
+    idea_push_settings_code_generator('idea_push_enable_bot_protection',__('Enable Bot Protection','ideapush'),'By checking this option we will add a math problem and honeypot to the form to reduce spam.','checkbox','','','','');  
 }
 
 function idea_push_disable_profile_edit_render() { 
-    idea_push_settings_code_generator('idea_push_disable_profile_edit','Disable Profile Editing','By checking this option users won\'t be able to edit their profile by clicking Edit under their name.','checkbox','','','','');  
+    idea_push_settings_code_generator('idea_push_disable_profile_edit',__('Disable Profile Editing','ideapush'),'By checking this option users won\'t be able to edit their profile by clicking Edit under their name.','checkbox','','','','');  
+}
+
+
+function idea_push_privacy_confirmation_render() { 
+    idea_push_settings_code_generator('idea_push_privacy_confirmation',__('Privacy Confirmation Message','ideapush'),'Please enter a privacy confirmation message. Please leave blank for no confirmation. The checkbox will be unchecked by default and the form will not submit unless the checkbox is checked.','textarea-advanced','','','','');  
+}
+
+function idea_push_max_file_size_render() { 
+    idea_push_settings_code_generator('idea_push_max_file_size',__('File Upload Max Size (MB)','ideapush'),'','number','5','','','');  
 }
 
 
 
 
+//tag page settings
+function idea_push_tag_pagination_number_render() {     
+    idea_push_settings_code_generator('idea_push_tag_pagination_number',__('Pagination number','ideapush'),'Choose how many ideas to show per a page. Please set to -1 or 0 if you want to show all ideas in an endless scroll.','number','','','','');   
+}
+
+function idea_push_tag_multiple_ips_render() {     
+
+    $values = array("No"=>"No", "Yes"=>"Yes");
 
 
+    idea_push_settings_code_generator('idea_push_tag_multiple_ips',__('Multiple IPs','ideapush'),'By default IdeaPush prevents people creating multiple user accounts with the same IP address to prevent vote rigging. However this may not work for you especially if you have a work network with a shared IP address where employees vote for example. So in this case please set this setting to yes.','select','',$values,'','');   
+}
 
 
 
 //board settings
 function idea_push_board_configuration_render(){         
-    idea_push_settings_code_generator('idea_push_board_configuration','Board Configuration','','text','','','','hidden-row'); 
+    idea_push_settings_code_generator('idea_push_board_configuration',__('Board Configuration','ideapush'),'','text','','','','hidden-row'); 
     
 }
 
 
 //hide admin notice
 function idea_push_hide_admin_notice_render() {     
-    idea_push_settings_code_generator('idea_push_hide_admin_notice','Hide admin notice','','checkbox','','','','hidden-row');   
+    idea_push_settings_code_generator('idea_push_hide_admin_notice',__('Hide admin notice','ideapush'),'','checkbox','','','','hidden-row');   
 }
 
 
 
 
 function idea_push_disable_approved_status_render() {                                     
-    idea_push_settings_code_generator('idea_push_disable_approved_status','Disable the approved status','','checkbox','','','','');   
+    idea_push_settings_code_generator('idea_push_disable_approved_status',__('Disable the approved status','ideapush'),'','checkbox','','','','');   
 }
 
 function idea_push_disable_declined_status_render() {                                     
-    idea_push_settings_code_generator('idea_push_disable_declined_status','Disable the declined status','','checkbox','','','','');   
+    idea_push_settings_code_generator('idea_push_disable_declined_status',__('Disable the declined status','ideapush'),'','checkbox','','','','');   
 }
 
 function idea_push_disable_in_progress_status_render() {                                     
-    idea_push_settings_code_generator('idea_push_disable_in_progress_status','Disable the in progress status','','checkbox','','','','');   
+    idea_push_settings_code_generator('idea_push_disable_in_progress_status',__('Disable the in progress status','ideapush'),'','checkbox','','','','');   
 }
 
 function idea_push_disable_completed_status_render() {                                     
-    idea_push_settings_code_generator('idea_push_disable_completed_status','Disable the completed status','','checkbox','','','','');   
+    idea_push_settings_code_generator('idea_push_disable_completed_status',__('Disable the completed status','ideapush'),'','checkbox','','','','');   
 }
 
 function idea_push_disable_all_statuses_status_render() {                                     
-    idea_push_settings_code_generator('idea_push_disable_all_statuses_status','Disable the all statuses status','','checkbox','','','','');   
+    idea_push_settings_code_generator('idea_push_disable_all_statuses_status',__('Disable the all statuses status','ideapush'),'','checkbox','','','','');   
 }
 
 
@@ -2204,25 +2475,34 @@ function idea_push_settings_code_generator($id,$label,$description,$type,$defaul
     if($type == 'shortcode') {
         echo '</br>';
         
-        foreach($parameter as $shortcodevalue){
-            echo '<a value="['.$shortcodevalue.']" class="ideapush_append_buttons">['.$shortcodevalue.']</a>';
-        }       
+        if(is_array($parameter)){
+            foreach($parameter as $shortcodevalue){
+                echo '<a value="['.$shortcodevalue.']" class="ideapush_append_buttons">['.$shortcodevalue.']</a>';
+            }    
+        }   
     }
     
     if($type == 'textarea-advanced') {
         echo '</br>';
         
-        foreach($parameter as $shortcodevalue){
-            echo '<a value="['.$shortcodevalue.']" data="'.$id.'" class="ideapush_append_buttons_advanced">['.$shortcodevalue.']</a>';
-        }       
+        //only loop through the values if paramter is an array 
+
+        if(is_array($parameter)){
+            foreach($parameter as $shortcodevalue){
+                echo '<a value="['.$shortcodevalue.']" data="'.$id.'" class="ideapush_append_buttons_advanced">['.$shortcodevalue.']</a>';
+            }  
+        }
+
+             
     }
     
     
     if($type == 'shortcode-advanced') {
         echo '</br>';
-        
-        foreach($parameter as $shortcodevalue){
-            echo '<a value="'.$shortcodevalue[1].'" class="ideapush_append_buttons">'.$shortcodevalue[0].'</a>';
+        if(is_array($parameter)){
+            foreach($parameter as $shortcodevalue){
+                echo '<a value="'.$shortcodevalue[1].'" class="ideapush_append_buttons">'.$shortcodevalue[0].'</a>';
+            } 
         }       
     }
     
@@ -2233,6 +2513,7 @@ function idea_push_settings_code_generator($id,$label,$description,$type,$defaul
     
     //text
     if($type == "text"){
+        $value = esc_html($value);
         echo '<input type="text" class="regular-text" name="idea_push_settings['.$id.']" id="'.$id.'" value="'.$value.'">';     
     }
     
@@ -2240,12 +2521,14 @@ function idea_push_settings_code_generator($id,$label,$description,$type,$defaul
     if($type == "select"){
         echo '<select name="idea_push_settings['.$id.']" id="'.$id.'">';
         
-        foreach($parameter as $x => $xvalue){
-            echo '<option value="'.$x.'" ';
-            if($x == $value) {
-                echo 'selected="selected"';    
+        if(is_array($parameter)){
+            foreach($parameter as $x => $xvalue){
+                echo '<option value="'.$x.'" ';
+                if($x == $value) {
+                    echo 'selected="selected"';    
+                }
+                echo '>'.$xvalue.'</option>';
             }
-            echo '>'.$xvalue.'</option>';
         }
         echo '</select>';
     }
@@ -2282,6 +2565,11 @@ function idea_push_settings_code_generator($id,$label,$description,$type,$defaul
     
     //textarea
     if($type == "textarea" || $type == "shortcode" || $type == "shortcode-advanced"){
+
+        if($type == "textarea"){
+            $value = esc_html($value);
+        }
+
         echo '<textarea cols="46" rows="3" name="idea_push_settings['.$id.']" id="'.$id.'">'.$value.'</textarea>';
     }
     

@@ -1,19 +1,17 @@
 <?php
 
-add_action( 'admin_menu', 'idea_push_remove_metaboxes');
-function idea_push_remove_metaboxes(){
-    remove_meta_box('statusdiv', 'idea', 'normal');
-    remove_meta_box('boardsdiv', 'idea', 'normal');
-}
-
-
+// add_action( 'admin_menu', 'idea_push_remove_metaboxes');
+// function idea_push_remove_metaboxes(){
+//     remove_meta_box('', 'idea', 'normal');
+//     remove_meta_box('boardsdiv', 'idea', 'normal');
+// }
 
 
 
  add_action( 'add_meta_boxes', 'idea_push_add_metaboxes');
  function idea_push_add_metaboxes() {
-     add_meta_box( 'status-div', 'Status','idea_push_status_metabox','idea' ,'side','core');
-     add_meta_box( 'boards-div', 'Board','idea_push_boards_metabox','idea' ,'side','core');
+    //  add_meta_box( 'status-div', 'Status','idea_push_status_metabox','idea' ,'side','core');
+    //  add_meta_box( 'boards-div', 'Board','idea_push_boards_metabox','idea' ,'side','core');
      add_meta_box( 'votes-div', 'Votes','idea_push_votes_metabox','idea' ,'side','core');
  }
 
@@ -58,108 +56,109 @@ add_action( 'save_post_idea', 'idea_push_save_votes_metabox', 10, 2 );
 
 
 
- 
-function idea_push_status_metabox( $post ) {
-    //Get taxonomy and terms
-    $taxonomy = 'status';
-    
-    //get options
-    $options = get_option('idea_push_settings'); 
-    
-    //Set up the taxonomy object and get terms
+
+
+function idea_push_taxonomy_radio_meta_box($post, $box) {
+    $defaults = array('taxonomy' => 'category');
+    if (!isset($box['args']) || !is_array($box['args']))
+        $args = array();
+    else
+        $args = $box['args'];
+    extract(wp_parse_args($args, $defaults), EXTR_SKIP);
     $tax = get_taxonomy($taxonomy);
-    $terms = get_terms($taxonomy,array('hide_empty' => 0));
- 
-    //Name of the form
-    $name = 'tax_input[' . $taxonomy . ']';
- 
-    //Get current and popular terms
-    $postterms = get_the_terms( $post->ID,$taxonomy );
-    $current = ($postterms ? array_pop($postterms) : false);
-    $current = ($current ? $current->term_id : 0);
+    $selected = wp_get_object_terms($post->ID, $taxonomy, array('fields' => 'ids'));
+    $hierarchical = $tax->hierarchical;
+
     ?>
- 
-    <div id="taxonomy-<?php echo $taxonomy; ?>" class="categorydiv">
- 
- 
-        <!-- Display taxonomy terms -->
-        <div id="<?php echo $taxonomy; ?>-all" class="tabs-panel">
-            <ul id="<?php echo $taxonomy; ?>checklist" class="list:<?php echo $taxonomy?> categorychecklist form-no-clear">
-                <?php   foreach($terms as $term){
-                    
-                    //remove disabled statuses
-                    
+    <div id="taxonomy-<?php echo $taxonomy; ?>" class="checkdiv">
+        <?php if (current_user_can($tax->cap->edit_terms)): ?>
+            <input type="hidden" name="tax_input[<?php echo $taxonomy ?>][]" value="0" />
+            <ul class="categorychecklist">
+                <?php foreach (get_terms($taxonomy, array('hide_empty' => false)) as $term):
+                    $value = $hierarchical ? $term->term_id : $term->slug;
+                    ?>
+                    <li>
+                        <label class="selectit">
+                            <input type="radio" name="<?php echo "tax_input[$taxonomy][]"; ?>"
+                                    value="<?php echo esc_attr($value); ?>" <?php checked(in_array($term->term_id, $selected)); ?> />
+                            <?php echo esc_html($term->name); ?>
+                        </label>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+    </div>
+    <?php
+}
+
+function idea_push_taxonomy_radio_meta_box_status($post, $box) {
+
+    $options = get_option('idea_push_settings'); 
+
+    $defaults = array('taxonomy' => 'category');
+    if (!isset($box['args']) || !is_array($box['args']))
+        $args = array();
+    else
+        $args = $box['args'];
+    extract(wp_parse_args($args, $defaults), EXTR_SKIP);
+    $tax = get_taxonomy($taxonomy);
+    $selected = wp_get_object_terms($post->ID, $taxonomy, array('fields' => 'ids'));
+    $hierarchical = $tax->hierarchical;
+
+    // print_r($selected);
+
+    if(empty($selected)){
+        $selected = array(2);   
+    }
+
+    ?>
+    <div id="taxonomy-<?php echo $taxonomy; ?>" class="checkdiv">
+        <?php if (current_user_can($tax->cap->edit_terms)): ?>
+            <input type="hidden" name="tax_input[<?php echo $taxonomy ?>][]" value="0" />
+            <ul class="categorychecklist">
+                <?php foreach (get_terms($taxonomy, array('hide_empty' => false)) as $term):
+
                     if(isset($options['idea_push_disable_approved_status']) && $term->slug == 'approved'){
                         continue;
                     }
-        
+
                     if(isset($options['idea_push_disable_declined_status']) && $term->slug == 'declined'){
                         continue;
                     }
-        
-                    if(isset($options['idea_push_disable_inprogress_status']) && $term->slug == 'in-progress'){
+
+                    if(isset($options['idea_push_disable_in_progress_status']) && $term->slug == 'in-progress'){
                         continue;
                     }
-        
+
                     if(isset($options['idea_push_disable_completed_status']) && $term->slug == 'completed'){
                         continue;
                     }
-        
 
-                    $id = $taxonomy.'-'.$term->term_id;
-                    echo "<li id='$id'><label class='selectit'>";
-                    echo "<input type='radio' id='in-$id' name='{$name}'".checked($current,$term->term_id,false)."value='$term->term_id' />$term->name<br />";
-                   echo "</label></li>";
-        
-        
-        
-                }?>
-           </ul>
-        </div>
- 
- 
+                    $value = $hierarchical ? $term->term_id : $term->slug;
+                    ?>
+                    <li>
+                        <label class="selectit">
+                            <input type="radio" name="<?php echo "tax_input[$taxonomy][]"; ?>"
+                                    value="<?php echo esc_attr($value); ?>" <?php checked(in_array($term->term_id, $selected)); ?> />
+                                    
+                            <?php echo esc_html(idea_push_translate_status($term->name)); ?>
+                        </label>
+                    </li>
+
+
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
     </div>
     <?php
 }
+	
 
 
 
-function idea_push_boards_metabox( $post ) {
-    //Get taxonomy and terms
-    $taxonomy = 'boards';
- 
-    //Set up the taxonomy object and get terms
-    $tax = get_taxonomy($taxonomy);
-    $terms = get_terms($taxonomy,array('hide_empty' => 0));
- 
-    //Name of the form
-    $name = 'tax_input[' . $taxonomy . ']';
- 
-    //Get current and popular terms
-    $postterms = get_the_terms( $post->ID,$taxonomy );
-    $current = ($postterms ? array_pop($postterms) : false);
-    $current = ($current ? $current->term_id : 0);
-    ?>
- 
-    <div id="taxonomy-<?php echo $taxonomy; ?>" class="categorydiv">
- 
- 
-        <!-- Display taxonomy terms -->
-        <div id="<?php echo $taxonomy; ?>-all" class="tabs-panel">
-            <ul id="<?php echo $taxonomy; ?>checklist" class="list:<?php echo $taxonomy?> categorychecklist form-no-clear">
-                <?php   foreach($terms as $term){
-                    $id = $taxonomy.'-'.$term->term_id;
-                    echo "<li id='$id'><label class='selectit'>";
-                    echo "<input type='radio' id='in-$id' name='{$name}'".checked($current,$term->term_id,false)."value='$term->term_id' />$term->name<br />";
-                   echo "</label></li>";
-                }?>
-           </ul>
-        </div>
- 
- 
-    </div>
-    <?php
-}
+
+
+
 
 
 

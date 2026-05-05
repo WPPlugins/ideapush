@@ -1,29 +1,44 @@
 <?php
 
-
-
-
-
-
-
 function idea_push_create_idea(){
     
     //get the options
     $options = get_option('idea_push_settings');
     
-    
     //get post variables
     $boardNumber = idea_push_sanitization_validation($_POST['boardNumber'],'id');
-    $title = idea_push_sanitization_validation($_POST['title'],'boardname');
-    $description = sanitize_textarea_field($_POST['description']);
+
+    $title = $_POST['title'];
+    $title = preg_replace('/<[^>]*>/', '', $title);
+    $title = str_replace('<','',$title);
+    $title = str_replace('>','',$title);
+    $title = sanitize_text_field($title);
+
+    //enable HTML to be entered if desired in settings
+    if( isset($options['idea_push_allow_html_input']) ){
+        $description = wp_kses( $_POST['description'], array( 
+            'a' => array(
+                'href' => array(),
+                'title' => array()
+            ),
+            'br' => array(),
+            'em' => array(),
+            'strong' => array(),
+        ));
+
+    } else {
+        $description = sanitize_textarea_field($_POST['description']);
+    }
+    
     $firstName = idea_push_sanitization_validation($_POST['firstName'],'name');
     $lastName = idea_push_sanitization_validation($_POST['lastName'],'name');
     $email = idea_push_sanitization_validation($_POST['email'],'email');
+    $password = idea_push_sanitization_validation($_POST['password'],'name');
     $tags = explode(',',sanitize_text_field($_POST['tags']));
     
     
     
-    if($boardNumber == false || $title == false || $firstName == false || $lastName == false || $email == false){
+    if($boardNumber == false || $title == false || $firstName == false || $lastName == false || $email == false || $password == false){
         wp_die();
     }
     
@@ -41,7 +56,7 @@ function idea_push_create_idea(){
 
     
     if($userId == false){
-        $userId = idea_push_create_user_common($firstName,$lastName,$email);    
+        $userId = idea_push_create_user_common($firstName,$lastName,$email,$password);    
 
         if($userId == false){
             //this means the person is trying to create an account but their email already exists so they switched computers in which case they need to logon
@@ -108,6 +123,88 @@ function idea_push_create_idea(){
         }
 
 
+        //what we want to do now is get any custom field images
+        //we will save this as the field name and the attachment id
+        $customImageFields = sanitize_text_field($_POST['customImageFields']);
+
+        if($customImageFields !== ''){
+
+            //lets split the pipes baby
+            $explodedCustomImageFields = explode('||||',$customImageFields);
+            //cycle through each field
+            foreach($explodedCustomImageFields as $customImageField){
+
+            
+                //lets get the attachment
+                $imageName = strtolower($customImageField);
+                $imageName = str_replace(' ','-', $imageName);
+
+
+
+                if(isset($_FILES[$imageName])){
+        
+                    $uploadedFile = $_FILES[$imageName]; 
+        
+                    if ( ! function_exists( 'wp_handle_upload' ) ) {
+                        require_once( ABSPATH . 'wp-admin/includes/file.php' );
+                    }
+        
+                    $upload_overrides = array( 'test_form' => false );
+                    $moveFile = wp_handle_upload( $uploadedFile, $upload_overrides );
+        
+        
+                    if ( $moveFile && ! isset( $moveFile['error'] ) ) {
+        
+                        $filePath = $moveFile['file'];
+                        $fileType = wp_check_filetype( basename( $filePath ), null );
+        
+                        $wp_upload_dir = wp_upload_dir();
+        
+                        $attachmentData = array(
+                            'guid'           => $wp_upload_dir['url'] . '/' . basename( $filePath ), 
+                            'post_mime_type' => $fileType['type'],
+                            'post_title'     => preg_replace( '/\.[^.]+$/', '', basename( $filePath ) ),
+                            'post_content'   => '',
+                            'post_status'    => 'inherit'
+                        );
+        
+                        $attach_id = wp_insert_attachment( $attachmentData, $filePath );
+        
+                        require_once( ABSPATH . 'wp-admin/includes/image.php' );
+        
+                        $attach_data = wp_generate_attachment_metadata($attach_id, $filePath);
+        
+                        wp_update_attachment_metadata($attach_id, $attach_data);
+        
+                        //here add to meta array
+                        $customFieldName = 'ideapush-custom-field-'.$customImageField;
+
+                        //now lets add to the meta array
+                        $metaArray[$customFieldName] = $attach_id;  
+    
+                    } else {
+
+                    }
+        
+        
+                }
+
+
+
+
+
+
+
+
+
+                
+
+            }
+
+        }
+
+
+
 
         //now lets actually create the post
         $ideaArray = array(
@@ -154,10 +251,6 @@ function idea_push_create_idea(){
 
         }
 
-        
-
-        
-
         $newIdeaId = wp_insert_post($ideaArray);
 
         //set status to open
@@ -171,8 +264,11 @@ function idea_push_create_idea(){
 
 
         //lets flush the rewrite rules aka permalinks so that our newly created tags are clickable
-        flush_rewrite_rules();
+        $flush_rewrite_rules = apply_filters('idea_push_flush_rewrite_rules_on_idea_creation',true);
 
+        if($flush_rewrite_rules){
+            flush_rewrite_rules();
+        }
 
 
         //do attachment
@@ -372,7 +468,7 @@ function idea_push_delete_idea(){
     $currentUser = idea_push_check_if_non_logged_in_user_is_guest($multiIp);
     
     if($currentUser !== false){
-        if(user_can( $currentUser, 'manage_options' )){
+        if(user_can( $currentUser, 'administrator' ) || user_can( $currentUser, 'idea_push_manager' )){
             wp_trash_post($ideaId);    
         }
         

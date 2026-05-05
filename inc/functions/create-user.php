@@ -1,25 +1,37 @@
 <?php
 
 // a common function to create a user
-function idea_push_create_user_common($firstName,$lastName,$email){
+function idea_push_create_user_common($firstName,$lastName,$email,$password){
     
     
     $ipAddress = idea_push_get_ip_address();
     
-    //for now we are going to force create the role
-    remove_role( 'idea_push_guest' );
-    add_role( 'idea_push_guest', 'IdeaPush Guest', array('read' => true, 'level_1' => true ));
-        
+    if ( ! get_role( 'idea_push_guest' ) ) {
+        add_role(
+            'idea_push_guest',
+            'IdeaPush Guest',
+            array(
+                'read'    => true,
+                'level_1' => true,
+            )
+        );
+    }
     
     //sanitise and validate input
     $firstName = idea_push_sanitization_validation($firstName,'name'); 
     $lastName = idea_push_sanitization_validation($lastName,'name');
     $email = idea_push_sanitization_validation($email,'email');
+    $password = idea_push_sanitization_validation($password,'name');
     
-    if($firstName == false || $lastName == false || $email == false){
+    if($firstName == false || $lastName == false || $email == false || $password == false){
         return 'The input is not valid';
     }
-    
+
+    //Check if registration is allowed
+    if ( ! get_option( 'users_can_register' ) ) {
+        return 'User registration is currently disabled.';
+    }
+        
     $getUserCounter = idea_push_user_counter('user');
     
     $userdata = array(
@@ -32,7 +44,7 @@ function idea_push_create_user_common($firstName,$lastName,$email){
 //        'role'  =>  'contributor',
         'description'  =>  'This user was created automatically by the IdeaPush plugin.',
         'user_email'  =>  $email,
-        'user_pass'   =>  NULL  // When creating an user, `user_pass` is expected.
+        'user_pass'   =>  $password  // When creating an user, `user_pass` is expected.
     );
 
     $user_id = wp_insert_user($userdata);
@@ -57,25 +69,31 @@ function idea_push_create_user_common($firstName,$lastName,$email){
 
 
 
+add_action( 'wp_ajax_create_user', 'idea_push_create_user' );
+add_action( 'wp_ajax_nopriv_create_user', 'idea_push_create_user' );
 
 function idea_push_create_user(){
+
+    if ( ! isset($_POST['nonce']) || ! wp_verify_nonce($_POST['nonce'], 'create_user_nonce') ) {
+        wp_die('Invalid nonce');
+    }
     
     $firstName = idea_push_sanitization_validation($_POST['firstName'],'name');
     $lastName = idea_push_sanitization_validation($_POST['lastName'],'name');
     $email = idea_push_sanitization_validation($_POST['email'],'email');
+    $password = idea_push_sanitization_validation($_POST['password'],'name');
     
-    if($firstName == false || $lastName == false || $email == false){
+    if($firstName == false || $lastName == false || $email == false  || $password == false){
         wp_die(); 
     }
     
     
-    echo idea_push_create_user_common($firstName,$lastName,$email);
+    echo idea_push_create_user_common($firstName,$lastName,$email,$password);
     
     wp_die();    
 }
 
-add_action( 'wp_ajax_create_user', 'idea_push_create_user' );
-add_action( 'wp_ajax_nopriv_create_user', 'idea_push_create_user' );
+
 
 
 

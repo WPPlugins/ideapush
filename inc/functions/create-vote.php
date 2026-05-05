@@ -71,20 +71,20 @@ function idea_push_submit_vote(){
         $returnVariable = '';
 
 
-        //what are the scenarios
+        //LETS WORK THROUGH SOME SCENARIOS
 
-        //1. person is voting for something they have already voted for
+        //1. PERSON UNVOTING - person is voting for something they have already voted for
         // in which case change the vote by +-1 and remove them from the +-voters
         //return +-1
-
-
-
-
+        //WE NEED TO DO SOMETHING HERE FOR VOTE BANK
         if($voteIntent == 'up'){
 
-
-
             if(idea_push_check_voter_history($upVotersArray,$userId) == true){
+
+                //add 1 to users vote bank aka add credit
+                idea_push_add_or_remove_from_user_vote_bank($userId,$boardId,'add');
+
+
                 //we now need to remove the person from the array    
                 idea_push_add_or_remove_from_array($userId,$ideaId,'remove','up-voters');
                 //we now need to change the vote
@@ -96,6 +96,10 @@ function idea_push_submit_vote(){
         } else {
             //they have downvoted
             if(idea_push_check_voter_history($downVotersArray,$userId) == true){
+
+                //add 1 to users vote bank aka add credit
+                idea_push_add_or_remove_from_user_vote_bank($userId,$boardId,'add');
+
                 //we now need to remove the person from the array 
                 idea_push_add_or_remove_from_array($userId,$ideaId,'remove','down-voters');
                 //we now need to change the vote
@@ -107,40 +111,65 @@ function idea_push_submit_vote(){
 
 
 
-        //2. person is voting for something they haven't voted for before and they haven't voted for the opposite thing before
+        //2. FIRST TIME VOTING - person is voting for something they haven't voted for before and they haven't voted for the opposite thing before
         // in which case change the vote by +-1 and add them to either the +-voters
         //return +-1
-
-
-
+        //WE NEED TO DO SOMETHING HERE FOR VOTE BANK
         if($voteIntent == 'up'){
 
             if(idea_push_check_voter_history($upVotersArray,$userId) == false && idea_push_check_voter_history($downVotersArray,$userId) == false) {
+
+                //take away 1 from users vote bank
+                //we need to check whether they have any votes left
+                $vote_bank = idea_push_add_or_remove_from_user_vote_bank($userId,$boardId,'remove');
+
+                if($vote_bank == 'FAILURE'){
+                    echo 'NO VOTES IN VOTE BANK';
+                    wp_die();
+                }
+
+
                 //add them to the array
                 idea_push_add_or_remove_from_array($userId,$ideaId,'add','up-voters');
                 //change the score
                 idea_push_increase_or_decrease_votes(1,$ideaId);
 
                 $returnVariable .= '1|3|';
+
+                
+
             }
 
 
         } else {
             //they downvoted
             if(idea_push_check_voter_history($upVotersArray,$userId) == false && idea_push_check_voter_history($downVotersArray,$userId) == false) {
+
+                //take away 1 from users vote bank
+                //we need to check whether they have any votes left
+                $vote_bank = idea_push_add_or_remove_from_user_vote_bank($userId,$boardId,'remove');
+
+                if($vote_bank == 'FAILURE'){
+                    echo 'NO VOTES IN VOTE BANK';
+                    wp_die();
+                }
+
                 //add them to the array
                 idea_push_add_or_remove_from_array($userId,$ideaId,'add','down-voters');
                 //change the score
                 idea_push_increase_or_decrease_votes(-1,$ideaId);
 
                 $returnVariable .= '-1|4|';
+
+                
+
             }
         }
 
 
 
 
-        //3. person is voting for something they haven't voted for before and they have voted for the opposite category
+        //3. DOING AN OPPOSITE VOTE - person is voting for something they haven't voted for before and they have voted for the opposite category
         // in which case change the vote by +-2 and remove them from the current +-voters and add them to the new +-voters
         //return +-2
         if($voteIntent == 'up'){
@@ -302,8 +331,7 @@ function idea_push_submit_vote(){
         //we dont actually use this action but lets make it available
         do_action('idea_push_vote_cast',$ideaId,$userId,$voteIntent,$ideaScoreNow,$voteThreshold);
         
-
-        echo $returnVariable;
+        echo apply_filters( 'idea_push_change_vote_render', $returnVariable );
         
         
     } else { 
@@ -340,6 +368,10 @@ add_action( 'wp_ajax_nopriv_submit_vote', 'idea_push_submit_vote' );
 
 //helper function to change the vote
 function idea_push_increase_or_decrease_votes($voteAmount,$ideaId){
+
+    //enable filtering of the vote
+    $voteAmount = apply_filters( 'idea_push_change_vote_amount', $voteAmount );
+
     //get idea score
     $ideaScore = get_post_meta($ideaId,'votes',true);
     $ideaScore = $ideaScore + $voteAmount;
@@ -368,18 +400,27 @@ function idea_push_add_or_remove_from_array($userId,$ideaId,$addRemove,$voterArr
         
         $counter = 0;
         
-        foreach($metaValue as $voter){
+        // foreach($metaValue as $voter){
             
+        //     if($voter[0]==$userId){
+        //         $positionInArray =  $counter;
+        //         break;
+        //     }
+            
+        //     $counter++;  
+        // }
+
+        foreach($metaValue as $arrayid => $voter){
             if($voter[0]==$userId){
-                $positionInArray =  $counter;
+                $positionInArray = $arrayid; //$counter;
                 break;
             }
-            
-            $counter++;  
         }
         
         if(isset($positionInArray)){
-            unset($metaValue,$positionInArray);    
+            // unset($metaValue,$positionInArray);    
+            unset($metaValue[$positionInArray]);
+
         }
         
         
@@ -423,7 +464,7 @@ function idea_push_check_voter_history($checkArray,$userId){
 function idea_push_action_permission($boardId,$userId,$action){
     
     //check if user is admin because if they are let them do whatever they want
-    if(user_can($userId, 'manage_options')){
+    if(user_can($userId, 'manage_options') || user_can($userId, 'idea_push_manager')){
         return true;    
     }
     
@@ -432,10 +473,26 @@ function idea_push_action_permission($boardId,$userId,$action){
 
     //check if we are getting the max votes or ideas per a day
     if($action == 'vote'){
-        $maxVotes = $individualBoardSetting[11];      
+        $maxVotes = $individualBoardSetting[11]; 
+        
+        if(array_key_exists(32,$individualBoardSetting)){
+            $maxVotesPeriod = intval($individualBoardSetting[32]);
+        } else {
+            $maxVotesPeriod = 1; 
+        }
+
     } else {
-        $maxVotes = $individualBoardSetting[12];     
+        $maxVotes = $individualBoardSetting[12];   
+        
+        if(array_key_exists(33,$individualBoardSetting)){
+            $maxVotesPeriod = intval($individualBoardSetting[33]);
+        } else {
+            $maxVotesPeriod = 1; 
+        }
     }
+
+    
+    
 
 
 
@@ -464,7 +521,7 @@ function idea_push_action_permission($boardId,$userId,$action){
         if($getTransient >= $maxVotes){
             return false;
         } else {
-            set_transient($transientName,$getTransient+1,DAY_IN_SECONDS);
+            set_transient($transientName,$getTransient+1,DAY_IN_SECONDS*$maxVotesPeriod);
             return true;
         }
     }
@@ -472,6 +529,57 @@ function idea_push_action_permission($boardId,$userId,$action){
 
 
 
+//this function adds or removes from the users vote bank
+//$action can be 'add' or 'remove'
+function idea_push_add_or_remove_from_user_vote_bank($userId,$boardId,$action){
+
+    //get is pro
+    global $ideapush_is_pro;
+
+    //first check whether the vote bank functionality is even enabled
+    $individualBoardSetting = idea_push_get_board_settings($boardId);
+    $options = get_option('idea_push_settings');
+
+    //check if we are getting the max votes or ideas per a day
+    $enableVoteBank = $individualBoardSetting[30]; 
+    $userVoteBankNumber = intval($options['idea_push_amount_of_user_votes_in_bank']);   
+    
+    if($enableVoteBank == 'Yes'  && $ideapush_is_pro == 'YES'){
+
+        //we need to first check if user has any votes left in their bank
+        //first if the user doesn't have a bank lets create one
+        if(!get_user_meta($userId, 'ideaPushVotesRemaining', false)){
+            //set the users vote meta to the score
+            update_user_meta($userId,'ideaPushVotesRemaining',$userVoteBankNumber);
+        }
+
+        $users_bank = get_user_meta($userId, 'ideaPushVotesRemaining', true);
+
+        if($users_bank <= 0 && $action == 'remove'){
+            return 'FAILURE';    
+        }
+
+        //ok the user has credit lets add or remove the credit
+        if($action == 'add'){
+            $users_bank++;
+        } else {
+            //we are removing
+            $users_bank--;
+        }
+
+        update_user_meta($userId,'ideaPushVotesRemaining',$users_bank);
+
+        return 'SUCCESS';
+
+    } else {
+        //we don't need to do anything the feature is disabled
+        return 'SUCCESS';
+    }
+
+
+    
+
+}
 
 
 

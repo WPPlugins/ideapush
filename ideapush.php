@@ -3,7 +3,7 @@
 *		Plugin Name: IdeaPush - Feature Request Manager
 *		Plugin URI: https://www.northernbeacheswebsites.com.au
 *		Description: IdeaPush is a feature request management system for WordPress 
-*		Version: 4.36
+*		Version: 8.77
 *		Author: Martin Gibson
 *		Text Domain: ideapush   
 *		Support: https://www.northernbeacheswebsites.com.au/contact
@@ -19,11 +19,9 @@ if(file_exists(dirname( __FILE__ ).'/inc/pro-ip')){
     $ideapush_is_pro = "NO";    
 }
 
-
-
 //the first YES/NO in the array is if the feature is pro, the second YES/NO in the array is if a save settings button is necessary
 global $ideapush_pro_features;
-$ideapush_pro_features = array('Boards' => array('NO','YES'),'Notifications' => array('NO','YES'), 'Statuses' => array('NO','YES'), 'Design' => array('NO','YES'), 'Idea Form' => array('NO','YES'), 'IdeaPush Support' => array('NO','NO'),'IdeaPush Pro' => array('YES','YES'),'Integrations' => array('YES','YES'));
+$ideapush_pro_features = array('Boards' => array('NO','YES'),'Notifications' => array('NO','YES'), 'Statuses' => array('NO','YES'), 'Design' => array('NO','YES'), 'Idea Form' => array('NO','YES'), 'Tag Page' => array('NO','YES'), 'IdeaPush Support' => array('NO','NO'),'IdeaPush Pro' => array('YES','YES'),'Integrations' => array('YES','YES'));
 
 //get plugin version number
 function idea_push_plugin_get_version() {
@@ -81,10 +79,12 @@ function idea_push_create_custom_post_type() {
         'menu_position'       => 5,
         'menu_icon'           => $menu_icon_svg,
         'can_export'          => true,
-        'has_archive'         => true,
+        'has_archive'         => false,
         'exclude_from_search' => false,
-        'publicly_queryable'  => true,
-        'capability_type'     => 'page',
+        'publicly_queryable'  => apply_filters( 'ideapush_display_single_ideas', true ),
+        'capability_type'     => array('ip_idea','ip_ideas'),
+        'map_meta_cap'        => true,
+        'show_in_rest' => true,
     );
      
     // Registering your Custom Post Type
@@ -109,22 +109,98 @@ function idea_push_flush_rewrites() {
 }
 
 
+
+
+
+
+
+
+
 //run on activating the plugin
 function idea_push_plugin_activate() {
 
-    remove_role( 'idea_push_guest' );
-
-    
+    // remove_role( 'idea_push_guest' );
     add_role( 'idea_push_guest', 'IdeaPush Guest', array('read' => true, 'level_1' => true ));
+    add_role( 'idea_push_manager', 'IdeaPush Manager', array('read' => true, 'level_1' => true,'manage_idea_push_settings' => true ));
 }
 register_activation_hook( __FILE__, 'idea_push_plugin_activate' );
+
+
+//adds new role to wordpress
+//this is poorly implemented but I don't know a nicer way to do it because adding the role upon updating was not working
+function idea_push_check_if_manager_role_exists(){
+    if(get_role("idea_push_manager") == null){
+        add_role( 'idea_push_manager', 'IdeaPush Manager', array('read' => true, 'level_1' => true,'manage_idea_push_settings' => true ));
+    }    
+}
+add_action( 'admin_init', 'idea_push_check_if_manager_role_exists' );
+
+
+
+
+//add role capabilities for custom post type
+add_action('admin_init','idea_push_role_capabilities',999);
+function idea_push_role_capabilities() {
+
+    // Add the roles you'd like to administer the custom post types
+    $roles = array('idea_push_manager','editor','administrator');
+    $capability_normal = 'ip_idea';
+    $capability_plural = 'ip_ideas';
+
+    // Loop through each role and assign capabilities
+    foreach($roles as $the_role) { 
+
+        $role = get_role($the_role);
+
+        if($role){
+            $role->add_cap( 'read' );
+            $role->add_cap( 'manage_tags' );
+            $role->add_cap( 'edit_tags' );
+            $role->add_cap( 'read_'.$capability_normal);
+            $role->add_cap( 'delete_'.$capability_normal );
+            $role->add_cap( 'read_private_'.$capability_plural );
+            $role->add_cap( 'edit_'.$capability_normal );
+            $role->add_cap( 'edit_'.$capability_plural );
+            $role->add_cap( 'edit_others_'.$capability_plural );
+            $role->add_cap( 'edit_published_'.$capability_plural );
+            $role->add_cap( 'edit_private_'.$capability_plural );
+            $role->add_cap( 'publish_'.$capability_plural );
+            $role->add_cap( 'delete_others_'.$capability_plural );
+            $role->add_cap( 'delete_private_'.$capability_plural );
+            $role->add_cap( 'delete_published_'.$capability_plural );
+            $role->add_cap( 'delete_'.$capability_plural );
+            $role->add_cap( 'manage_idea_push_settings');
+        }
+
+        
+    }
+}
+
+
+
+
 
 //run on deactivating the plugin
 function idea_push_plugin_deactivate(){
     remove_role( 'idea_push_guest' );
+    remove_role( 'idea_push_manager' );
 }
 register_deactivation_hook( __FILE__, 'idea_push_plugin_deactivate' );
 
+
+//enable idea push managers to save the settings
+function idea_push_manager_save_settings(){
+    return 'manage_idea_push_settings';
+}
+add_filter( 'option_page_capability_ip_notifications', 'idea_push_manager_save_settings');
+add_filter( 'option_page_capability_ip_statuses', 'idea_push_manager_save_settings');
+add_filter( 'option_page_capability_ip_design', 'idea_push_manager_save_settings');
+add_filter( 'option_page_capability_ip_idea_form', 'idea_push_manager_save_settings');
+add_filter( 'option_page_capability_ip_boards', 'idea_push_manager_save_settings');
+add_filter( 'option_page_capability_ip_licence', 'idea_push_manager_save_settings');
+add_filter( 'option_page_capability_ip_ideapush_support', 'idea_push_manager_save_settings');
+add_filter( 'option_page_capability_ip_ideapush_pro', 'idea_push_manager_save_settings');
+add_filter( 'option_page_capability_ip_integrations', 'idea_push_manager_save_settings');
 
 
 
@@ -180,6 +256,13 @@ function idea_push_create_taxonomy_boards() {
     'update_count_callback' => '_update_post_term_count',
     'query_var' => true,
     'rewrite' => array( 'slug' => 'ip-board' ),
+    'meta_box_cb' => 'idea_push_taxonomy_radio_meta_box',
+    'capabilities' => array (
+        'manage_terms' => 'read', //by default only admin
+        'edit_terms' => 'manage_tags',
+        'delete_terms' => 'manage_tags',
+        'assign_terms' => 'edit_tags' 
+        ),  
   ));
        
 }
@@ -222,12 +305,12 @@ function idea_push_create_taxonomy_tags() {
     'update_count_callback' => '_update_post_term_count',
     'query_var' => true,
     'rewrite' => array( 'slug' => 'ip-tag' ),
-//    'capabilities' => array (
-//                'manage_terms' => 'read', //by default only admin
-//                'edit_terms' => 'manage_tags',
-//                'delete_terms' => 'manage_tags',
-//                'assign_terms' => 'edit_tags' 
-//                ),  
+    'capabilities' => array (
+                'manage_terms' => 'read', //by default only admin
+                'edit_terms' => 'manage_tags',
+                'delete_terms' => 'manage_tags',
+                'assign_terms' => 'edit_tags' 
+                ),  
   ));
        
 }
@@ -265,16 +348,34 @@ function idea_push_create_taxonomy_status() {
     'hierarchical' => true,
     'labels' => $labels,
     'show_ui' => true,
-    'show_in_quick_edit' => false,  
-    'show_in_menu' => false,
+    'show_in_quick_edit' => true,  
+    'show_in_menu' => true,
     'show_in_nav_menus' => false,
     'show_admin_column' => true,
     'update_count_callback' => '_update_post_term_count',
     'query_var' => true,
     'rewrite' => array( 'slug' => 'ip-status' ),
+    'meta_box_cb' => 'idea_push_taxonomy_radio_meta_box_status',
+    'capabilities' => array (
+        'manage_terms' => 'read', //by default only admin
+        'edit_terms' => 'manage_tags',
+        'delete_terms' => 'manage_tags',
+        'assign_terms' => 'edit_tags' 
+        ),  
   ));
        
 }
+
+	
+	
+	
+
+
+
+
+
+
+
 
 
 
@@ -383,7 +484,7 @@ function idea_push_add_settings_page() {
     
     global $idea_push_wp_settings_page;
     
-    $idea_push_wp_settings_page = add_submenu_page('edit.php?post_type=idea', __('Settings','ideapush'), __('Settings','ideapush'), 'manage_options', 'idea_push_settings', 'idea_push_settings_page_content');    
+    $idea_push_wp_settings_page = add_submenu_page('edit.php?post_type=idea', __('Settings','ideapush'), __('Settings','ideapush'),'manage_idea_push_settings', 'idea_push_settings', 'idea_push_settings_page_content');    
     
 }
 
@@ -394,6 +495,9 @@ function idea_push_settings_page_content(){
 
 //Gets, sets and renders options
 require('inc/options/options-output.php');
+
+//Renders the board
+require('inc/options/options-board-render.php');
 
 //produces the shortcode
 require('inc/shortcode/ideaboard-shortcode.php');
@@ -431,8 +535,8 @@ require('inc/functions/single-idea.php');
 //function that adds our metabox
 require('inc/functions/create-metaboxes.php');
 
-//function that creates user profile image
-require('inc/functions/user-profile-image.php');
+//function that creates user profile image and votes remaining
+require('inc/functions/user-profile-meta.php');
 
 
 
@@ -468,6 +572,7 @@ function idea_push_register_admin_styles($hook)
         wp_enqueue_style( 'wp-color-picker' );
         wp_enqueue_style( 'custom-admin-style-ideapush', plugins_url( '/inc/css/adminstyle.css', __FILE__ ),array(),idea_push_plugin_get_version());
         wp_enqueue_style( 'font-awesome', plugins_url( '/inc/css/font-awesome.min.css', __FILE__ ));
+        wp_enqueue_style('tippy', plugins_url('/inc/css/tippy.css', __FILE__ ));    
 
         //js
         wp_enqueue_script( 'custom-admin-script-ideapush', plugins_url( '/inc/js/adminscript.js', __FILE__ ), array( 'jquery','wp-color-picker' ),idea_push_plugin_get_version());
@@ -479,7 +584,8 @@ function idea_push_register_admin_styles($hook)
         wp_enqueue_script('jquery-form');
 
         wp_enqueue_script('alertify', plugins_url('/inc/js/alertify.js', __FILE__ ), array( 'jquery'),null,true);  
-        wp_enqueue_script('clipboard', plugins_url('/inc/js/clipboard.min.js', __FILE__ ), array( 'jquery'));    
+        wp_enqueue_script('clipboard', plugins_url('/inc/js/clipboard.min.js', __FILE__ ), array( 'jquery'),'2.0.4');  
+        wp_enqueue_script('tippy', plugins_url('/inc/js/tippy.min.js', __FILE__ ), array( 'jquery'),'1.0');    
         
     }
     
@@ -530,17 +636,16 @@ function idea_push_register_frontend_styles()
     $options = get_option('idea_push_settings');
         
     //css
-    wp_enqueue_style( 'custom-frontend-style-ideapush', plugins_url( '/inc/css/frontendstyle.css', __FILE__ ),array(),idea_push_plugin_get_version());
-    wp_enqueue_style( 'font-awesome', plugins_url( '/inc/css/font-awesome.min.css', __FILE__ ));
+    wp_register_style( 'custom-frontend-style-ideapush', plugins_url( '/inc/css/frontendstyle.css', __FILE__ ),array(),idea_push_plugin_get_version());
+    wp_register_style( 'ideapush-font', plugins_url( '/inc/css/ideapush-font.css', __FILE__ ));
 
 
     //js
     wp_register_script( 'custom-frontend-script-ideapush', plugins_url( '/inc/js/frontendscript.js', __FILE__ ), array( 'jquery'), idea_push_plugin_get_version());
     
     wp_localize_script('custom-frontend-script-ideapush','get_new_ideas', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
-    // wp_localize_script('custom-frontend-script-ideapush','is_person_logged_in', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     wp_localize_script('custom-frontend-script-ideapush','submit_vote', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
-    wp_localize_script('custom-frontend-script-ideapush','create_user', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
+    wp_localize_script('custom-frontend-script-ideapush','create_user', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ), 'nonce'   => wp_create_nonce('create_user_nonce') ) );
     wp_localize_script('custom-frontend-script-ideapush','header_render', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     wp_localize_script('custom-frontend-script-ideapush','form_render', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     wp_localize_script('custom-frontend-script-ideapush','create_idea', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
@@ -552,11 +657,10 @@ function idea_push_register_frontend_styles()
     wp_localize_script('custom-frontend-script-ideapush','update_user_profile', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     
     
-    wp_enqueue_script('alertify', plugins_url('/inc/js/alertify.js', __FILE__ ), array( 'jquery'),null,true);  
-    wp_enqueue_script(array('custom-frontend-script-ideapush'));
-    wp_enqueue_script('scroll-reveal', plugins_url('/inc/js/scrollreveal.min.js', __FILE__ ), array( 'jquery'));
-    wp_enqueue_script('read-more', plugins_url('/inc/js/readmore.min.js', __FILE__ ), array( 'jquery'));
-    wp_enqueue_script('jquery-ui-dialog');
+    wp_register_script('alertify', plugins_url('/inc/js/alertify.js', __FILE__ ), array( 'jquery'),null,true);  
+    wp_register_script('scroll-reveal', plugins_url('/inc/js/scrollreveal.min.js', __FILE__ ), array( 'jquery'));
+    wp_register_script('read-more', plugins_url('/inc/js/readmore.min.js', __FILE__ ), array( 'jquery'));
+    // wp_register_script('jquery-ui-dialog');
 
   
     
@@ -573,61 +677,76 @@ add_action( 'wp_enqueue_scripts', 'idea_push_register_frontend_styles' );
 //this is used to create a taxonomy for the board when the user creates a board from the plugin settings
 function idea_push_add_taxonomy_item() {
     
-    //get options
-    $options = get_option('idea_push_settings');
-    
-    //get is pro
-    global $ideapush_is_pro;
-    
-    //get board name from ajax call
-    $boardName = idea_push_sanitization_validation($_POST['boardName'],'boardname');
-    
-    if($boardName == false){
-        wp_die();   
-    }
-    
-    
-    
-    
-    //lets first check if the board already exists
-    if(get_term_by('name', $boardName, 'boards') == false){
-        
-        //lets check if licenced
-        if(($ideapush_is_pro == 'YES' && strlen($options['idea_push_purchase_email'])>0 && strlen($options['idea_push_order_id'])>0) || wp_count_terms('boards',array( "hide_empty" => 0 )) == 0){
-        
-            $boardNameSlug = strtolower($boardName);
-            $boardNameSlug = preg_replace('/\s+/', '-', $boardNameSlug);
+    //add better protection of this function
+    //check if user is admin or manager
+    $nonce = $_POST['nonce'];
 
-            wp_insert_term(
-              $boardName, // the term 
-              'boards', // the taxonomy
-              array(
-                'description'=> '',  
-                'slug' => $boardNameSlug
-              )
-            );
+    if( wp_verify_nonce( $nonce, 'ideapush_create_board' ) ){
 
-            //lets return the item id
+        if(current_user_can('administrator') || current_user_can('idea_push_manager')){
 
-            $getTermId = get_term_by('name', $boardName, 'boards');
-            $termId = $getTermId->term_id;
 
-            echo $termId;
-        
-        
-        } else {
-            echo 'NOT-PRO'; 
-        }
-        
-        
-        
-        
-    } else {
-        
-        echo 'TERM-EXISTS';
+            //get options
+            $options = get_option('idea_push_settings');
+            
+            //get is pro
+            global $ideapush_is_pro;
+            
+            //get board name from ajax call
+            $boardName = idea_push_sanitization_validation($_POST['boardName'],'boardname');
+            
+            if($boardName == false){
+                wp_die();   
+            }
+            
+            
+            
+            
+            //lets first check if the board already exists
+            if(get_term_by('name', $boardName, 'boards') == false){
+                
+                //lets check if licenced
+                if(($ideapush_is_pro == 'YES' && strlen($options['idea_push_purchase_email'])>0 && strlen($options['idea_push_order_id'])>0) || wp_count_terms('boards',array( "hide_empty" => 0 )) == 0){
+                    
+                    idea_push_create_taxonomy_boards();
 
-    }
-    
+                    $boardNameSlug = strtolower($boardName);
+                    $boardNameSlug = preg_replace('/\s+/', '-', $boardNameSlug);
+
+                    wp_insert_term(
+                    $boardName, // the term 
+                    'boards', // the taxonomy
+                    array(
+                        'description'=> '',  
+                        'slug' => $boardNameSlug
+                    )
+                    );
+
+                    //lets return the item id
+
+                    $getTermId = get_term_by('name', $boardName, 'boards');
+                    $termId = $getTermId->term_id;
+
+                    //return board html
+                    echo idea_push_render_board('',$termId,$boardName);
+                
+                
+                } else {
+                    echo 'NOT-PRO'; 
+                }
+                
+                
+                
+                
+            } else {
+                
+                echo 'TERM-EXISTS';
+
+            }
+
+        } //end manager/admin check
+    } //end nonce check
+
     //die
     wp_die();
 
@@ -644,52 +763,58 @@ add_action( 'wp_ajax_add_taxonomy_item', 'idea_push_add_taxonomy_item' );
 
 
 //lets delete existing taxonomies and rename others where necessary
+add_action( 'wp_ajax_taxonomy_save_routine', 'idea_push_taxonomy_save_routine' );
 function idea_push_taxonomy_save_routine() {
     
+    
+    if(isset($_POST['nonce']) && wp_verify_nonce($_POST['nonce'], 'taxonomy_save_routine')){
+        if (current_user_can('administrator') || current_user_can('manage_idea_push_settings')) {
 
-    //get board name from ajax call
-    $comparisonData = $_POST['comparisonData'];
-    $explodeTheData = explode("^^^", $comparisonData);
-    
-    $boardIdArray = array();
-    
-    foreach($explodeTheData as $board){
-        
-        $anotherExplosion = explode("|", $board);
-        $boardId = $anotherExplosion[0];
-        $boardName = $anotherExplosion[1];
+            //get board name from ajax call
+            $comparisonData = $_POST['comparisonData'];
+            $explodeTheData = explode("^^^", $comparisonData);
+            
+            $boardIdArray = array();
+            
+            foreach($explodeTheData as $board){
                 
-        array_push($boardIdArray,$boardId);
-        
-        //now lets change the name of existing taxonomies
-        $termObject = get_term($boardId,'boards');
-        
-        //if the there's a match lets update the name if it has changed
-        if(!is_wp_error($termObject)){
-            
-            $termName = $termObject->name;
-            
-            if($boardName !== $termName){
-                //they don't match so lets update this term name with the new board name
-                wp_update_term($boardId,'boards',array('name' => $boardName)); 
-            }   
-        }
+                $anotherExplosion = explode("|", $board);
+                $boardId = $anotherExplosion[0];
+                $boardName = $anotherExplosion[1];
+                        
+                array_push($boardIdArray,$boardId);
+                
+                //now lets change the name of existing taxonomies
+                $termObject = get_term($boardId,'boards');
+                
+                //if the there's a match lets update the name if it has changed
+                if(!is_wp_error($termObject)){
+                    
+                    $termName = $termObject->name;
+                    
+                    if($boardName !== $termName){
+                        //they don't match so lets update this term name with the new board name
+                        wp_update_term($boardId,'boards',array('name' => $boardName)); 
+                    }   
+                }
 
-    }
-    
-    
-    //lets cycle through the existing terms in the taxonomy
-    $existingTerms = get_terms('boards',array( "hide_empty" => 0 ));
-    
-    foreach($existingTerms as $term){
+            }
+            
+            
+            //lets cycle through the existing terms in the taxonomy
+            $existingTerms = get_terms('boards',array( "hide_empty" => 0 ));
+            
+            foreach($existingTerms as $term){
+                
+                $termId = $term->term_id;
+                
+                if(!in_array($termId,$boardIdArray)){
+                    //if the term is not in our array delete it because it's not authorised to exist and it will cause confusion
+                    wp_delete_term($termId,'boards'); 
         
-        $termId = $term->term_id;
-        
-        if(!in_array($termId,$boardIdArray)){
-            //if the term is not in our array delete it because it's not authorised to exist and it will cause confusion
-            wp_delete_term($termId,'boards'); 
-  
-        }  
+                }  
+            }
+        }
     }
     
     
@@ -698,7 +823,7 @@ function idea_push_taxonomy_save_routine() {
 
  
 }
-add_action( 'wp_ajax_taxonomy_save_routine', 'idea_push_taxonomy_save_routine' );
+
 
 
 
@@ -897,26 +1022,33 @@ return $new;
 add_action( 'manage_idea_posts_custom_column' , 'idea_push_vote_column_content', 10, 2 );
 
 function idea_push_vote_column_content( $column, $post_id ) {
-  switch ( $column ) {
+    switch ( $column ) {
 
-    // display a thumbnail photo
-    case 'votes' :
-      echo get_post_meta( $post_id , 'votes' , true ); 
-      break;
-    case 'status' :
-      $getTerms = get_the_terms( $post_id, 'status' );  
-          
-    foreach($getTerms as $term) {
-        $status = $term->name;    
-    }      
-          
-    $className = strtolower($status);   
-    $className = str_replace(" ","-",$className);   
-          
-      echo '<a class="'.$className.'" href="'.get_admin_url().'edit.php?post_type=idea&status='.$className.'">'.$status.'</a>';
-      break;
+        // display a thumbnail photo
+        case 'votes' :
 
-  }
+            echo get_post_meta( $post_id , 'votes' , true ); 
+            break;
+
+        case 'status' :
+
+            $getTerms = get_the_terms( $post_id, 'status' );  
+            
+            if($getTerms !== false){
+                foreach($getTerms as $term) {
+                    $status = $term->name;    
+                }      
+                    
+                $className = strtolower($status);   
+                $className = str_replace(" ","-",$className);   
+                    
+                echo '<a class="'.$className.'" href="'.get_admin_url().'edit.php?post_type=idea&status='.$className.'">'.idea_push_translate_status($status).'</a>';
+                
+            }
+
+            break;
+
+    }
 }
 
 
@@ -979,54 +1111,58 @@ add_action('init', 'idea_push_languages');
 //hides boards from WordPress search
 add_action( 'pre_get_posts', function ( $query ) {
     
-    //get options
-    $options = get_option('idea_push_settings'); 
-    
-    //get board configuration
-    $boardConfiguration = $options['idea_push_board_configuration'];
-    
-    if(isset($boardConfiguration) && strlen($boardConfiguration)>0){
+    if(get_option('idea_push_settings') && array_key_exists('idea_push_board_configuration',get_option('idea_push_settings'))){
+
+        //get options
+        $options = get_option('idea_push_settings'); 
+        
+        //get board configuration
+        $boardConfiguration = $options['idea_push_board_configuration'];
+        
+        if(isset($boardConfiguration) && strlen($boardConfiguration)>0){
 
 
-        //split board configuration
-        $splitBoardConfiguration = explode('^^^',$boardConfiguration);
-        
-        $boardsToHide = array();
-        
-        //cycle through boards
-        foreach($splitBoardConfiguration as $boardConfig){
+            //split board configuration
+            $splitBoardConfiguration = explode('^^^',$boardConfiguration);
             
-            if( !empty($boardConfig) && strlen($boardConfig)>0){
+            $boardsToHide = array();
+            
+            //cycle through boards
+            foreach($splitBoardConfiguration as $boardConfig){
                 
-                $furtherSplitBoardConfiguration = explode('|',$boardConfig);   
-            
-                if(isset($furtherSplitBoardConfiguration[13]) && $furtherSplitBoardConfiguration[13] == 'Yes'){
+                if( !empty($boardConfig) && strlen($boardConfig)>0){
+                    
+                    $furtherSplitBoardConfiguration = explode('|',$boardConfig);   
+                
+                    if(isset($furtherSplitBoardConfiguration[13]) && $furtherSplitBoardConfiguration[13] == 'Yes'){
 
-                    $term = get_term($furtherSplitBoardConfiguration[0], 'boards' );
-                    $slug = $term->slug;
+                        $term = get_term($furtherSplitBoardConfiguration[0], 'boards' );
 
-                    array_push($boardsToHide,$slug);
-                }     
-            }
-    
-        }
+                        if( ! is_null($term) && ! is_wp_error($term) ){
+                            $slug = $term->slug;
+                            array_push($boardsToHide,$slug);
+                        } 
+                    }     
+                }
         
+            }
+            
 
-        global $wp_the_query;
-        if($query === $wp_the_query && $query->is_search() && !is_admin()) {
-            $tax_query = array(
-                array(
-                    'taxonomy' => 'boards',
-                    'field' => 'slug',
-                    'terms' => $boardsToHide,
-                    'operator' => 'NOT IN',
-                )
-            );
-            $query->set( 'tax_query', $tax_query );
+            global $wp_the_query;
+            if($query === $wp_the_query && $query->is_search() && !is_admin()) {
+                $tax_query = array(
+                    array(
+                        'taxonomy' => 'boards',
+                        'field' => 'slug',
+                        'terms' => $boardsToHide,
+                        'operator' => 'NOT IN',
+                    )
+                );
+                $query->set( 'tax_query', $tax_query );
+            }
+
         }
-
     }
-
  
 });
 
@@ -1050,9 +1186,8 @@ function idea_push_custom_css() {
     
     
     if(isset($options['idea_push_custom_css']) && strlen($options['idea_push_custom_css'])>0){  
-
-        wp_enqueue_style( 'custom-frontend-style', plugins_url( '/inc/css/frontendstyle.css', __FILE__ ) );    
-        wp_add_inline_style( 'custom-frontend-style', $options['idea_push_custom_css'] ); 
+        wp_register_style( 'custom-frontend-style-ideapush', plugins_url( '/inc/css/frontendstyle.css', __FILE__ ),array(),idea_push_plugin_get_version());  
+        wp_add_inline_style( 'custom-frontend-style-ideapush', $options['idea_push_custom_css'] ); 
 
     }
         
@@ -1080,7 +1215,9 @@ add_action( 'wp_enqueue_scripts', 'idea_push_custom_css', 999 );
 if($ideapush_is_pro == 'YES'){
 
     require 'inc/pro-ip/plugin-update-checker/plugin-update-checker.php';
-    $updateChecker = Puc_v4_Factory::buildUpdateChecker(
+
+    global $plugin_update_checker_ideapush;
+    $plugin_update_checker_ideapush = Puc_v4_Factory::buildUpdateChecker(
         'https://northernbeacheswebsites.com.au/?update_action=get_metadata&update_slug=ideapush', //Metadata URL.
         __FILE__, //Full path to the main plugin file.
         'ideapush' //Plugin slug. Usually it's the same as the name of the directory.
@@ -1088,7 +1225,7 @@ if($ideapush_is_pro == 'YES'){
 
 
     //add queries to the update call
-    $updateChecker->addQueryArgFilter('filter_update_checks_ideapush');
+    $plugin_update_checker_ideapush->addQueryArgFilter('filter_update_checks_ideapush');
     function filter_update_checks_ideapush($queryArgs) {
 
 
@@ -1099,6 +1236,8 @@ if($ideapush_is_pro == 'YES'){
             $purchaseEmailAddress = $pluginSettings['idea_push_purchase_email'];
             $orderId = $pluginSettings['idea_push_order_id'];
             $siteUrl = get_site_url();
+            $siteUrl = parse_url($siteUrl);
+            $siteUrl = $siteUrl['host'];
 
             if (!empty($purchaseEmailAddress) &&  !empty($orderId)) {
                 $queryArgs['purchaseEmailAddress'] = $purchaseEmailAddress;
@@ -1115,13 +1254,15 @@ if($ideapush_is_pro == 'YES'){
 
 
     // define the puc_request_info_result-<slug> callback 
+    $plugin_update_checker_ideapush->addFilter(
+        'request_info_result', 'filter_puc_request_info_result_slug_ideapush', 10, 2
+    );
     function filter_puc_request_info_result_slug_ideapush( $plugininfo, $result ) { 
         //get the message from the server and set as transient
         set_transient('ideapush-update',$plugininfo->{'message'},YEAR_IN_SECONDS * 1);
 
         return $plugininfo; 
     }; 
-    add_filter( "puc_request_info_result-ideapush", 'filter_puc_request_info_result_slug_ideapush', 10, 2 ); 
 
 
 
@@ -1138,12 +1279,12 @@ if($ideapush_is_pro == 'YES'){
 
         if (!empty($pluginSettings['idea_push_purchase_email']) &&  !empty($pluginSettings['idea_push_order_id'])) {
 
-
+            $order_id = $pluginSettings['idea_push_order_id'];
 
             //get transient
             $message = get_transient('ideapush-update');
 
-            if($message !== 'Yes'){
+            if($message !== 'Yes' && $message !== false){
 
                 $purchaseLink = 'https://northernbeacheswebsites.com.au/ideapush-pro/';
 
@@ -1152,7 +1293,7 @@ if($ideapush_is_pro == 'YES'){
                 } elseif ($message == 'Licence Expired'){
                     $displayMessage = 'Your licence has expired. Please <a href="'.$purchaseLink.'" target="_blank">purchase a new licence</a> to receive further updates for this plugin.';    
                 } elseif ($message == 'Website Mismatch') {
-                    $displayMessage = 'This plugin has already been registered on another website using your details. Under the licence terms this plugin can only be used on one website. Please <a href="'.$purchaseLink.'" target="_blank">click here</a> to purchase an additional licence.';    
+                    $displayMessage = 'This plugin has already been registered on another website using your details. Under the licence terms this plugin can only be used on one website. Please <a href="'.$purchaseLink.'" target="_blank">click here</a> to purchase an additional licence. To change the website assigned to your licence, please click <a href="https://northernbeacheswebsites.com.au/my-account/view-order/'.$order_id.'/" target="_blank">here</a>.';    
                 } else {
                     $displayMessage = '';    
                 }
@@ -1169,6 +1310,18 @@ if($ideapush_is_pro == 'YES'){
 
 
     }, 10, 3 );
+
+    /**
+    * 
+    *
+    *
+    * Force check for updates
+    */
+    function idea_push_force_check_for_updates(){
+        global $plugin_update_checker_ideapush;
+        
+        $plugin_update_checker_ideapush->checkForUpdates();
+    }
 
 
 }
@@ -1211,14 +1364,23 @@ function idea_push_save_tab_memory() {
  
 }
 add_action( 'wp_ajax_save_tab_memory', 'idea_push_save_tab_memory' );
+/**
+* 
+*
+*
+* Change archive title for tag archives which have board text
+*/
+add_filter( 'get_the_archive_title', 'idea_push_change_the_tag_title');
 
+function idea_push_change_the_tag_title( $title ) {
 
+    if (strpos($title, 'BoardTag') !== false) {
+        $title_exploded = explode('-',$title);
+        $title = $title_exploded[2];
+    }
 
+    return $title;
 
-
-
-
-
-
+}
 
 ?>

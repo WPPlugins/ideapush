@@ -10,7 +10,7 @@
 
         <table class="form-table">
             <tr>
-                <th><label for="address"><?php _e('Upload an Image', 'ideapush'); ?></label></th>
+                <th><label for="ideaPushImage"><?php _e('Upload an Image', 'ideapush'); ?></label></th>
                 <td>
                     <input type="text" name="ideaPushImage" id="ideaPushImage" value="<?php echo esc_attr( get_the_author_meta( 'ideaPushImage', $user->ID ) ); ?>" class="regular-text" /> <input type="button" name="upload-btn" id="upload-btn" class="button-secondary idea_push_custom_user_profile_image" value="Upload Image">
                     
@@ -22,6 +22,28 @@
                     <img id="ideaPushImagePreview" style="object-fit: cover; border-radius: 50% !important; box-shadow: 0px 0px 5px 0px rgba(0,0,0,.15);" alt="ideaPushImage" src="<?php echo esc_attr( get_the_author_meta( 'ideaPushImage', $user->ID ) ); ?>" class="avatar avatar-96 photo" height="96" width="96">        
                 </td>    
             </tr>
+
+
+            <?php
+                //lets only show the below field if the user is admin or ideapush manager
+                $currentUser = get_current_user_id();
+                global $ideapush_is_pro;
+
+                if($ideapush_is_pro == "YES"){
+                    if(user_can( $currentUser, 'administrator' ) || user_can( $currentUser, 'idea_push_manager' )){
+                        ?>
+                        <tr>
+                            <th><label for="ideaPushVotesRemaining"><?php _e('Votes Remaining', 'ideapush'); ?></label></th>
+                            <td>
+                                <input type="number" name="ideaPushVotesRemaining" id="ideaPushVotesRemaining" value="<?php echo esc_attr( get_the_author_meta( 'ideaPushVotesRemaining', $user->ID ) ); ?>" class="regular-text" /> 
+                            </td>
+                        </tr>
+                        <?php
+                    }  
+                } 
+
+            ?>
+
         </table>
         <?php 
     }
@@ -38,6 +60,11 @@
             return false; 
         }
         update_user_meta( $user_id, 'ideaPushImage', $_POST['ideaPushImage'] );
+
+        global $ideapush_is_pro;
+        if($ideapush_is_pro == "YES"){
+            update_user_meta( $user_id, 'ideaPushVotesRemaining', $_POST['ideaPushVotesRemaining'] );
+        }
     }
 
 

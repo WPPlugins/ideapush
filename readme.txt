@@ -1,11 +1,11 @@
 === IdeaPush ===
 * Contributors: northernbeacheswebsites
 * Donate link: https://northernbeacheswebsites.com.au/product/donate-to-northern-beaches-websites/
-* Tags: idea, push, feature request, idea board, idea collector, idea suggestion, suggestion system
+* Tags: idea, push, feature request, idea board, idea collector
 * Requires at least: 4.0
 * Requires PHP: 5.2.4
-* Tested up to: 5.0.3
-* Stable tag: 4.36
+* Tested up to: 6.9.4
+* Stable tag: 8.77
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,7 @@ Each idea has its own page for sharing and SEO purposes and for administrators t
 = Other things =
 * The plugin tightly integrates with existing WordPress functions
 * Translate certain things in the plugin settings and translate the rest using Poedit - German has already been done!
-* WPML compatible
+* Extension board and global options
 * Enable or disable comments for ideas
 * An array of action hooks for other developers to sink their teeth into
 * You can choose to make a board available only to a certain user role or hide a board from WordPress search
@@ -76,6 +76,7 @@ Upgrade to pro to unlock multiple boards and our powerful idea suggestion system
 * Merge duplicate ideas
 * Have multiple users on the same IP address
 * Show images inline on the all ideas page
+* Widgets! Including a widget to show the leaderboard, a widget to display tags and a widget to display the idea form for a particular board
 
 
 Pro customers will also enjoy priority support and theming assistance so IdeaPush looks just right.
@@ -119,6 +120,403 @@ Please check out the Support tab in the plugin settings for FAQ's
 
 
 == Changelog ==
+
+= 8.77 =
+* Security update
+
+= 8.76 =
+* Fix for my ideas
+
+= 8.75 =
+* Fix for filter being My by default
+
+= 8.74 =
+* Made custom fields in backend match up to the frontend in terms of input type
+
+= 8.73 =
+* Small security update
+
+= 8.72 =
+* Small security update
+
+= 8.71 =
+* Small security update
+
+= 8.70 =
+* New filter to change comment login link
+
+= 8.69 =
+* Small Security Fix
+
+= 8.68 =
+* Small PHP Fix
+
+= 8.67 =
+* Small PHP Fix
+
+= 8.66 =
+* Security update
+
+= 8.65 =
+* Improved mobile styling of boasrd filter area
+
+= 8.64 =
+* Minor bug fix
+
+= 8.63 =
+* Minor bug fix
+
+= 8.62 =
+* Minor bug fix
+
+= 8.61 =
+* enables custom fields to be put in notifications 
+* security update
+
+= 8.60 =
+* new filter which prevents flushing of rewrite rules
+
+= 8.59 =
+* Support for the WordPress API 
+
+= 8.58 =
+* Improved security when adding a board
+
+= 8.57 =
+* New filter to prevent certain user roles from creating ideas
+
+= 8.56 =
+* New filter to allow better translation of human time difference
+
+= 8.55 =
+* Allowing some HTML in privacy confirmation
+
+= 8.54 =
+* Update to comment approval
+
+= 8.53 =
+* Security update
+
+= 8.52 =
+* Extended show board to additional roles extend to single idea page
+
+= 8.51 =
+* Made admin report page fully translateable 
+
+= 8.50 =
+* Filter to extend permissions
+
+= 8.49 =
+* Fix for PDF on single idea page
+
+= 8.48 =
+* New widget to display top ideas
+
+= 8.47 =
+* New developer filter for the idea length
+
+= 8.46 =
+* Better PHP 8 Compatibility
+
+= 8.45 =
+* Ability to change status via the quick edit on the all ideas page on the backend
+
+= 8.44 =
+* Make ago translatable
+
+= 8.43 =
+* Fix for button labels on tag page
+
+= 8.42 =
+* Added the ability for PDF's to be uploaded via custom field
+
+= 8.41 =
+* Added more enhanced display of custom fields of pro version
+
+= 8.40 =
+* New filter to prevents tags being sent to JIRA
+
+= 8.39 =
+* New filter for allowing voting for alternative idea statuses
+
+= 8.38 =
+* Compatibility Update
+
+= 8.37 =
+* Improved suggested idea logic
+
+= 8.36 =
+* Fixed issue with search and rendering HTML and highlighting
+
+= 8.35 =
+* New filter to change the separator between custom fields
+
+= 8.34 =
+* Better compatibility with boards placed on posts as oppose to pages
+
+= 8.33 =
+* Small CSS change so that upload area doesn't appear above popups
+* Addition of filter for jira data
+
+= 8.32 =
+* PHP bug fix for the backend when creating an idea
+
+= 8.31 =
+* Standardisation of translation of post and comment dates
+
+= 8.30 =
+* Bug fixes for widget idea form
+
+= 8.29 =
+* Bug fixes and new pro option to not use inline comments
+
+= 8.28 =
+* Bug fixes
+
+= 8.27 =
+* Force plugin updates
+
+= 8.26 =
+* Minor javascript fix
+
+= 8.25 =
+* Additional filter for comments 
+
+= 8.24 =
+* Styling fixes for readmore functionality
+
+= 8.23 =
+* Better moderation of comments when doing an inline comment on the board page
+
+= 8.22 =
+* Small styling change for admin settings
+
+= 8.21 =
+* PHP fix for leaderboards
+
+= 8.20 =
+* Addition of 2 new board settings to elect how long the max ideas and max votes period lasts for
+
+= 8.19 =
+* We now have a new setting available which enables the entry of HTML into the idea description as well the option to display the HTML as HTML. Please see the new settings in the IdeaPush Pro settings
+
+= 8.18 =
+* Added filter to make single ideas publicly queriable or not
+
+= 8.17 =
+* Update to translation file
+
+= 8.16 =
+* PHP error fix
+
+= 8.15 =
+* Forcing of CSS for colour picker
+
+= 8.14 =
+* New javascript rendering events (ideasRendered,headerRendered,formRendered)
+
+= 8.13 =
+* Fixes javascript issue when adding custom field in the backend
+
+= 8.12 =
+* Adds the ability to send the idea link to a custom field in JIRA. Please see new JIRA setting for further details.
+
+= 8.11 =
+* Ability to add new custom field values to existing ideas
+* PHP bug fixes
+
+= 8.10 =
+* Ability to only send specific board id ideas to JIRA via a new setting
+* Translation of 2 more frontend fields
+
+= 8.9 =
+* PHP bug fixes
+
+= 8.8 =
+* PHP bug fixes
+
+= 8.7 =
+* PHP bug fix
+
+= 8.6 =
+* Translate custom statuses on the backend as well as the frontend
+
+= 8.5 =
+* Ability to translate time ago comments
+
+= 8.4 =
+* Added the capability to edit private ideas
+
+= 8.3 =
+* Fix to vote count message for those who have not voted
+
+= 8.2 =
+* Fix to user meta
+
+= 8.1 =
+* Bug fix around multiple votes
+
+= 8.0 =
+* You can now filter ideas by custom fields
+
+= 7.21 =
+* Added filter to change vote
+* Fixed admin settings saving issue on Chrome
+
+= 7.20 =
+* Bug fix showing amount of votes left on user profile page for free users 
+
+= 7.19 =
+* Fix for inline images display to make them better quality
+
+= 7.18 =
+* Addition of latest comments
+
+= 7.17 =
+* Prevents ideas being created twice with multiple button clicks
+
+= 7.16 =
+* Update to JIRA instructions
+
+= 7.15 =
+* Additional filters and FAQ update
+
+= 7.14 =
+* Removal of a couple of PHP errors
+
+= 7.13 =
+* New filter to change login link
+
+= 7.12 =
+* Additional filters for showing content before or after the idea title
+
+= 7.11 =
+* Support for more characters in tags
+
+= 7.10 =
+* minor bug fix for tag page
+
+= 7.9 =
+* new custom field for pro users - image field!
+* ability for new users to set password
+
+= 7.8 =
+* Ability to modify leaderboard code via theme template file
+
+= 7.7 =
+* Fixed bug with show board to setting - please review this setting after update
+
+= 7.6 =
+* Fixed bug with show board to setting not saving properly - please review this setting after update
+
+= 7.5 =
+* New Pro widget to display recent posts simply
+
+= 7.4 =
+* Bug fixes for mainly the free version of the plugin
+
+= 7.3 =
+* Bug fixes
+
+= 7.2 =
+* New pro feature - inline comments and post a comment from the main idea board!
+
+= 7.1 =
+* Support for Cyrillic tags
+
+= 7.0 =
+* Rebuilt board settings - same old look but far more efficiently coded and easier to update in the future
+* New pro feature to only allow voters X amount of votes and votes get refunded when an idea reaches the threshold score
+
+= 6.7 =
+* Now supports date and website custom field
+
+= 6.6 =
+* Changed text used in popup when casting a vote when not logged in
+
+= 6.5 =
+* Better compatibility with PHP 7.3
+
+= 6.4 =
+* Ability to bulk delete ideas
+
+= 6.3 =
+* Bug fix caused by 6.2 update
+
+= 6.2 =
+* Smarter loading of scripts and styles which should see page speed improvements on non-IdeaPush pages and less chances of conflict
+* Testing with WordPress 5.2.3
+
+= 6.1 =
+* Added new positive and negative voters metabox on the single idea edit page so you can see who has voted an idea up or down
+
+= 6.0 =
+* We have now implemented our own custom font called IdeaPush on the frontend instead of using Font Awesome 4.7. The benefit of this is that if you are using Font Awesome 5 or above you will no longer have a clash with IdeaPush as this issue was becoming more and more common. Also it provides us with more flexibility in the future to manipulate icons however we want to rather then being stuck with a standard font library. So icons will look a little bit different now, but hopefully you like the change! On paper this version 6 may seem little but it has required a lot of effort and because a lot of people have made customisations to icons I wanted to make this a major release just as a signal that you might need to tweak things after updating if you have made customisations.
+* Improved styling
+
+= 5.9 =
+* New setting on "Idea Form" tab to set the max upload size for images
+* Tested with WordPress 5.2.2
+
+= 5.8 =
+* You can now finally change the default status and showing filter for ideas! There are 2 new board settings so you can easily change the defaults for these board header filters woohoo!
+* More efficienct coding in the header section of the idea table
+
+= 5.7 =
+* Fixed login form on the single idea idea page where form placeholder text would not show
+
+= 5.6 =
+* Fixing of PHP error caused by privacy confirmation message in admin settings
+
+= 5.5 =
+* Important update for compatibility with WordPress 5.2
+
+= 5.4 =
+* Increased permissions for idea manager role
+* Minor bug fixes
+
+= 5.3 =
+* Fix for people who want to have an empty option at the start of custom fields from not displaying in the custom fields area
+
+= 5.2 =
+* Bug fixes caused in version 5.1
+
+= 5.1 =
+* Bug fixes caused in version 5
+* Some improved translation
+
+= 5.0 =
+* New widgets including a widget to show the leaderboard, a widget to display tags and a widget to display the idea form for a particular board! 
+
+= 4.46 =
+* New settings for tag page (please see new tab in plugin settings "Tag Page") to provide more flexibility as tags are not necessarily associated to boards and this work removes PHP errors that may show in logs
+
+= 4.45 =
+* Minor arrangement of code to minimise errors
+
+= 4.44 =
+* Update to new user role idea push manager, so they can now change the status and boards of ideas
+
+= 4.43 =
+* You can now add a privacy checkbox onto the idea form to comply with EU privacy laws. To add this please go to the settings tab "Idea Form" and enter a message in the new "Privacy Confirmation Message" setting.
+
+= 4.42 =
+* Another attempt to fix role issue which causes plugin break after update
+
+= 4.41 =
+* Fixed tag management issue on the backend
+
+= 4.40 =
+* Fix for update issue with new capability
+
+= 4.39 =
+* Updated status and boards metabox to solve functionality with WordPress 5.1 and to streamline code
+
+= 4.38 =
+* New role called IdeaPush Manager. When a user is assigned to this role they can view and create ideas from the backend and change plugin settings but they can't do anything else! To activate this new role please deactivate the plugin and then activate it again.
+
+= 4.37 =
+* Renaming of tabs to improve plugin compatibility with other plugins
 
 = 4.36 =
 * Removes IdeaPush user role on plugin deactivate
@@ -423,7 +821,406 @@ Please check out the Support tab in the plugin settings for FAQ's
 = 1.0 =
 * Initial launch of the plugin
 
+
+
 == Upgrade Notice ==
+
+= 8.77 =
+* Security update
+
+= 8.76 =
+* Fix for my ideas
+
+= 8.75 =
+* Fix for filter being My by default
+
+= 8.74 =
+* Made custom fields in backend match up to the frontend in terms of input type
+
+= 8.73 =
+* Small security update
+
+= 8.72 =
+* Small security update
+
+= 8.71 =
+* Small security update
+
+= 8.70 =
+* New filter to change comment login link
+
+= 8.69 =
+* Small Security Fix
+
+= 8.68 =
+* Small PHP Fix
+
+= 8.67 =
+* Small PHP Fix
+
+= 8.66 =
+* Security update
+
+= 8.65 =
+* Improved mobile styling of boasrd filter area
+
+= 8.64 =
+* Minor bug fix
+
+= 8.63 =
+* Minor bug fix
+
+= 8.62 =
+* Minor bug fix
+
+= 8.61 =
+* enables custom fields to be put in notifications 
+* security update
+
+= 8.60 =
+* new filter which prevents flushing of rewrite rules
+
+= 8.59 =
+* Support for the WordPress API 
+
+= 8.58 =
+* Improved security when adding a board
+
+= 8.57 =
+* New filter to prevent certain user roles from creating ideas
+
+= 8.56 =
+* New filter to allow better translation of human time difference
+
+= 8.55 =
+* Allowing some HTML in privacy confirmation
+
+= 8.54 =
+* Update to comment approval
+
+= 8.53 =
+* Security update
+
+= 8.52 =
+* Extended show board to additional roles extend to single idea page
+
+= 8.51 =
+* Made admin report page fully translateable 
+
+= 8.50 =
+* Filter to extend permissions
+
+= 8.49 =
+* Fix for PDF on single idea page
+
+= 8.48 =
+* New widget to display top ideas
+
+= 8.47 =
+* New developer filter for the idea length
+
+= 8.46 =
+* Better PHP 8 Compatibility
+
+= 8.45 =
+* Ability to change status via the quick edit on the all ideas page on the backend
+
+= 8.44 =
+* Make ago translatable
+
+= 8.43 =
+* Fix for button labels on tag page
+
+= 8.42 =
+* Added the ability for PDF's to be uploaded via custom field
+
+= 8.41 =
+* Added more enhanced display of custom fields of pro version
+
+= 8.40 =
+* New filter to prevents tags being sent to JIRA
+
+= 8.39 =
+* New filter for allowing voting for alternative idea statuses
+
+= 8.38 =
+* Compatibility Update
+
+= 8.37 =
+* Improved suggested idea logic
+
+= 8.36 =
+* Fixed issue with search and rendering HTML and highlighting
+
+= 8.35 =
+* New filter to change the separator between custom fields
+
+= 8.34 =
+* Better compatibility with boards placed on posts as oppose to pages
+
+= 8.33 =
+* Small CSS change so that upload area doesn't appear above popups
+* Addition of filter for jira data
+
+= 8.32 =
+* PHP bug fix for the backend when creating an idea
+
+= 8.31 =
+* Standardisation of translation of post and comment dates
+
+= 8.30 =
+* Bug fixes for widget idea form
+
+= 8.29 =
+* Bug fixes and new pro option to not use inline comments
+
+= 8.28 =
+* Bug fixes
+
+= 8.27 =
+* Force plugin updates
+
+= 8.26 =
+* Minor javascript fix
+
+= 8.25 =
+* Additional filter for comments 
+
+= 8.24 =
+* Styling fixes for readmore functionality
+
+= 8.23 =
+* Better moderation of comments when doing an inline comment on the board page
+
+= 8.22 =
+* Small styling change for admin settings
+
+= 8.21 =
+* PHP fix for leaderboards
+
+= 8.20 =
+* Addition of 2 new board settings to elect how long the max ideas and max votes period lasts for
+
+= 8.19 =
+* We now have a new setting available which enables the entry of HTML into the idea description as well the option to display the HTML as HTML. Please see the new settings in the IdeaPush Pro settings
+
+= 8.18 =
+* Added filter to make single ideas publicly queriable or not
+
+= 8.17 =
+* Update to translation file
+
+= 8.16 =
+* PHP error fix
+
+= 8.15 =
+* Forcing of CSS for colour picker
+
+= 8.14 =
+* New javascript rendering events (ideasRendered,headerRendered,formRendered)
+
+= 8.13 =
+* Fixes javascript issue when adding custom field in the backend
+
+= 8.12 =
+* Adds the ability to send the idea link to a custom field in JIRA. Please see new JIRA setting for further details.
+
+= 8.11 =
+* Ability to add new custom field values to existing ideas
+* PHP bug fixes
+
+= 8.10 =
+* Ability to only send specific board id ideas to JIRA via a new setting
+* Translation of 2 more frontend fields
+
+= 8.9 =
+* PHP bug fixes
+
+= 8.8 =
+* PHP bug fixes
+
+= 8.7 =
+* PHP bug fix
+
+= 8.6 =
+* Translate custom statuses on the backend as well as the frontend
+
+= 8.5 =
+* Ability to translate time ago comments
+
+= 8.4 =
+* Added the capability to edit private ideas
+
+= 8.3 =
+* Fix to vote count message for those who have not voted
+
+= 8.2 =
+* Fix to user meta
+
+= 8.1 =
+* Bug fix around multiple votes
+
+= 8.0 =
+* You can now filter ideas by custom fields
+
+= 7.21 =
+* Added filter to change vote
+* Fixed admin settings saving issue on Chrome
+
+= 7.20 =
+* Bug fix showing amount of votes left on user profile page for free users 
+
+= 7.19 =
+* Fix for inline images display to make them better quality
+
+= 7.18 =
+* Addition of latest comments
+
+= 7.17 =
+* Prevents ideas being created twice with multiple button clicks
+
+= 7.16 =
+* Update to JIRA instructions
+
+= 7.15 =
+* Additional filters and FAQ update
+
+= 7.14 =
+* Removal of a couple of PHP errors
+
+= 7.13 =
+* New filter to change login link
+
+= 7.12 =
+* Additional filters for showing content before or after the idea title
+
+= 7.11 =
+* Support for more characters in tags
+
+= 7.10 =
+* minor bug fix for tag page
+
+= 7.9 =
+* new custom field for pro users - image field!
+* ability for new users to set password
+
+= 7.8 =
+* Ability to modify leaderboard code via theme template file
+
+= 7.7 =
+* Fixed bug with show board to setting - please review this setting after update
+
+= 7.6 =
+* Fixed bug with show board to setting not saving properly - please review this setting after update
+
+= 7.5 =
+* New Pro widget to display recent posts simply
+
+= 7.4 =
+* Bug fixes for mainly the free version of the plugin
+
+= 7.3 =
+* Bug fixes
+
+= 7.2 =
+* New pro feature - inline comments and post a comment from the main idea board!
+
+= 7.1 =
+* Support for Cyrillic tags
+
+= 7.0 =
+* Rebuilt board settings - same old look but far more efficiently coded and easier to update in the future
+* New pro feature to only allow voters X amount of votes and votes get refunded when an idea reaches the threshold score
+
+= 6.7 =
+* Now supports date and website custom field
+
+= 6.6 =
+* Changed text used in popup when casting a vote when not logged in
+
+= 6.5 =
+* Better compatibility with PHP 7.3
+
+= 6.4 =
+* Ability to bulk delete ideas
+
+= 6.3 =
+* Bug fix caused by 6.2 update
+
+= 6.2 =
+* Smarter loading of scripts and styles which should see page speed improvements on non-IdeaPush pages and less chances of conflict
+* Testing with WordPress 5.2.3
+
+= 6.1 =
+* Added new positive and negative voters metabox on the single idea edit page so you can see who has voted an idea up or down
+
+= 6.0 =
+* We have now implemented our own custom font called IdeaPush on the frontend instead of using Font Awesome 4.7. The benefit of this is that if you are using Font Awesome 5 or above you will no longer have a clash with IdeaPush as this issue was becoming more and more common. Also it provides us with more flexibility in the future to manipulate icons however we want to rather then being stuck with a standard font library. So icons will look a little bit different now, but hopefully you like the change! On paper this version 6 may seem little but it has required a lot of effort and because a lot of people have made customisations to icons I wanted to make this a major release just as a signal that you might need to tweak things after updating if you have made customisations.
+* Improved styling
+
+= 5.9 =
+* New setting on "Idea Form" tab to set the max upload size for images
+* Tested with WordPress 5.2.2
+
+= 5.8 =
+* You can now finally change the default status and showing filter for ideas! There are 2 new board settings so you can easily change the defaults for these board header filters woohoo!
+* More efficienct coding in the header section of the idea table
+
+= 5.7 =
+* Fixed login form on the single idea idea page where form placeholder text would not show
+
+= 5.6 =
+* Fixing of PHP error caused by privacy confirmation message in admin settings
+
+= 5.5 =
+* Important update for compatibility with WordPress 5.2
+
+= 5.4 =
+* Increased permissions for idea manager role
+* Minor bug fixes
+
+= 5.3 =
+* Fix for people who want to have an empty option at the start of custom fields from not displaying in the custom fields area
+
+= 5.2 =
+* Bug fixes caused in version 5.1
+
+= 5.1 =
+* Bug fixes caused in version 5
+* Some improved translation
+
+= 5.0 =
+* New widgets including a widget to show the leaderboard, a widget to display tags and a widget to display the idea form for a particular board! 
+
+= 4.46 =
+* New settings for tag page (please see new tab in plugin settings "Tag Page") to provide more flexibility as tags are not necessarily associated to boards and this work removes PHP errors that may show in logs
+
+= 4.45 =
+* Minor arrangement of code to minimise errors
+
+= 4.44 =
+* Update to new user role idea push manager, so they can now change the status and boards of ideas
+
+= 4.43 =
+* You can now add a privacy checkbox onto the idea form to comply with EU privacy laws. To add this please go to the settings tab "Idea Form" and enter a message in the new "Privacy Confirmation Message" setting.
+
+= 4.42 =
+* Another attempt to fix role issue which causes plugin break after update
+
+= 4.41 =
+* Fixed tag management issue on the backend
+
+= 4.40 =
+* Fix for update issue with new capability
+
+= 4.39 =
+* Updated status and boards metabox to solve functionality with WordPress 5.1 and to streamline code
+
+= 4.38 =
+* New role called IdeaPush Manager. When a user is assigned to this role they can view and create ideas from the backend and change plugin settings but they can't do anything else! To activate this new role please deactivate the plugin and then activate it again.
+
+= 4.37 =
+* Renaming of tabs to improve plugin compatibility with other plugins
 
 = 4.36 =
 * Removes IdeaPush user role on plugin deactivate

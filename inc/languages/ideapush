@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: IdeaPush - Feature Request Manager\n"
-"POT-Creation-Date: 2018-09-07 17:42+1000\n"
-"PO-Revision-Date: 2018-09-07 17:41+1000\n"
+"POT-Creation-Date: 2019-04-16 11:51+1000\n"
+"PO-Revision-Date: 2019-04-16 11:51+1000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -38,7 +38,7 @@ msgstr ""
 msgid "Parent Idea"
 msgstr ""
 
-#: ideapush.php:49 ideapush.php:135
+#: ideapush.php:49 ideapush.php:203
 msgid "All Ideas"
 msgstr ""
 
@@ -54,8 +54,9 @@ msgstr ""
 msgid "Add New"
 msgstr ""
 
-#: ideapush.php:53 inc/functions/single-idea.php:57
-#: inc/shortcode/ideaboard-shortcode.php:365 inc/templates/ip-tag.php:226
+#: ideapush.php:53 inc/functions/single-idea.php:62
+#: inc/pro-ip/idea-push-pro.php:3423 inc/shortcode/ideaboard-shortcode.php:319
+#: inc/templates/ip-tag.php:239
 msgid "Edit Idea"
 msgstr ""
 
@@ -83,245 +84,261 @@ msgstr ""
 msgid "IdeaPush ideas"
 msgstr ""
 
-#: ideapush.php:134 ideapush.php:376
+#: ideapush.php:202 ideapush.php:480
 msgid "Settings"
 msgstr ""
 
-#: ideapush.php:155
+#: ideapush.php:223
 msgctxt "taxonomy general name"
 msgid "Boards"
 msgstr ""
 
-#: ideapush.php:156
+#: ideapush.php:224
 msgctxt "taxonomy singular name"
 msgid "Board"
 msgstr ""
 
-#: ideapush.php:157
+#: ideapush.php:225
 msgid "Search Boards"
 msgstr ""
 
-#: ideapush.php:158
+#: ideapush.php:226
 msgid "Popular Boards"
 msgstr ""
 
-#: ideapush.php:159
+#: ideapush.php:227
 msgid "All Boards"
 msgstr ""
 
-#: ideapush.php:162
+#: ideapush.php:230
 msgid "Edit Board"
 msgstr ""
 
-#: ideapush.php:163
+#: ideapush.php:231
 msgid "Update Board"
 msgstr ""
 
-#: ideapush.php:164
+#: ideapush.php:232
 msgid "Add New Board"
 msgstr ""
 
-#: ideapush.php:165
+#: ideapush.php:233
 msgid "New Board Name"
 msgstr ""
 
-#: ideapush.php:166
+#: ideapush.php:234
 msgid "Separate boards with commas"
 msgstr ""
 
-#: ideapush.php:167
+#: ideapush.php:235
 msgid "Add or remove boards"
 msgstr ""
 
-#: ideapush.php:168
+#: ideapush.php:236
 msgid "Choose from the most used boards"
 msgstr ""
 
-#: ideapush.php:169
+#: ideapush.php:237
 msgid "Boards"
 msgstr ""
 
-#: ideapush.php:197
+#: ideapush.php:272
 msgctxt "taxonomy general name"
 msgid "Tags"
 msgstr ""
 
-#: ideapush.php:198
+#: ideapush.php:273
 msgctxt "taxonomy singular name"
 msgid "Tag"
 msgstr ""
 
-#: ideapush.php:199
+#: ideapush.php:274
 msgid "Search tags"
 msgstr ""
 
-#: ideapush.php:200
+#: ideapush.php:275
 msgid "Popular Tags"
 msgstr ""
 
-#: ideapush.php:201
+#: ideapush.php:276
 msgid "All Tags"
 msgstr ""
 
-#: ideapush.php:204
+#: ideapush.php:279
 msgid "Edit Tag"
 msgstr ""
 
-#: ideapush.php:205
+#: ideapush.php:280
 msgid "Update Tag"
 msgstr ""
 
-#: ideapush.php:206
+#: ideapush.php:281
 msgid "Add New Tag"
 msgstr ""
 
-#: ideapush.php:207
+#: ideapush.php:282
 msgid "New Tag Name"
 msgstr ""
 
-#: ideapush.php:208
+#: ideapush.php:283
 msgid "Separate tags with commas"
 msgstr ""
 
-#: ideapush.php:209
+#: ideapush.php:284
 msgid "Add or remove tags"
 msgstr ""
 
-#: ideapush.php:210
+#: ideapush.php:285
 msgid "Choose from the most used tags"
 msgstr ""
 
-#: ideapush.php:211
+#: ideapush.php:286
 msgid "Tags"
 msgstr ""
 
-#: ideapush.php:246
+#: ideapush.php:321
 msgctxt "taxonomy general name"
 msgid "Status"
 msgstr ""
 
-#: ideapush.php:247
+#: ideapush.php:322
 msgctxt "taxonomy singular name"
 msgid "Status"
 msgstr ""
 
-#: ideapush.php:248
+#: ideapush.php:323
 msgid "Search Statuses"
 msgstr ""
 
-#: ideapush.php:249
+#: ideapush.php:324
 msgid "Popular Statuses"
 msgstr ""
 
-#: ideapush.php:250
+#: ideapush.php:325
 msgid "All Statuses"
 msgstr ""
 
-#: ideapush.php:253
+#: ideapush.php:328
 msgid "Edit Status"
 msgstr ""
 
-#: ideapush.php:254
+#: ideapush.php:329
 msgid "Update Status"
 msgstr ""
 
-#: ideapush.php:255
+#: ideapush.php:330
 msgid "Add New Status"
 msgstr ""
 
-#: ideapush.php:256
+#: ideapush.php:331
 msgid "New Status Name"
 msgstr ""
 
-#: ideapush.php:257
+#: ideapush.php:332
 msgid "Separate statuses with commas"
 msgstr ""
 
-#: ideapush.php:258
+#: ideapush.php:333
 msgid "Add or remove statuses"
 msgstr ""
 
-#: ideapush.php:259
+#: ideapush.php:334
 msgid "Choose from the most used statuses"
 msgstr ""
 
-#: ideapush.php:260
+#: ideapush.php:335
 msgid "Statuses"
 msgstr ""
 
-#: ideapush.php:835
+#: ideapush.php:944
 msgid "Ideas Pending Release"
 msgstr ""
 
-#: ideapush.php:842
+#: ideapush.php:951
 msgid "Ideas Needing Review"
 msgstr ""
 
-#: ideapush.php:867
+#: ideapush.php:976
 msgid "Votes"
 msgstr ""
 
-#: ideapush.php:869
+#: ideapush.php:978
 msgid "Status"
 msgstr ""
 
-#: ideapush.php:1164
+#: ideapush.php:1278
 msgid "Donate"
 msgstr ""
 
-#: ideapush.php:1165
+#: ideapush.php:1279
 msgid "Support Forum"
 msgstr ""
 
-#: inc/functions/single-idea.php:42 inc/shortcode/ideaboard-shortcode.php:341
+#: inc/functions/single-idea.php:47 inc/shortcode/create-idea-form.php:377
 msgid "Please enter your name and email to vote"
 msgstr ""
 
-#: inc/functions/single-idea.php:45 inc/shortcode/ideaboard-shortcode.php:344
+#: inc/functions/single-idea.php:50 inc/shortcode/create-idea-form.php:380
 msgid "Please ensure all fields are completed and a valid email is entered."
 msgstr ""
 
-#: inc/functions/single-idea.php:48 inc/shortcode/ideaboard-shortcode.php:359
-#: inc/templates/ip-tag.php:232
+#: inc/functions/single-idea.php:53 inc/shortcode/ideaboard-shortcode.php:313
+#: inc/templates/ip-tag.php:245
 msgid "Are you sure you want to delete this idea?"
 msgstr ""
 
-#: inc/functions/single-idea.php:51
+#: inc/functions/single-idea.php:56
 msgid "The idea has been added to the trash but not permanently deleted."
 msgstr ""
 
-#: inc/functions/single-idea.php:54 inc/shortcode/ideaboard-shortcode.php:347
+#: inc/functions/single-idea.php:59 inc/shortcode/ideaboard-shortcode.php:307
 msgid ""
 "You have reached your daily vote limit or voting has been disabled on this "
 "board."
 msgstr ""
 
-#: inc/functions/single-idea.php:60 inc/shortcode/ideaboard-shortcode.php:368
-#: inc/templates/ip-tag.php:229
+#: inc/functions/single-idea.php:65 inc/shortcode/ideaboard-shortcode.php:322
+#: inc/templates/ip-tag.php:242
 msgid "The idea has been updated."
 msgstr ""
 
-#: inc/functions/single-idea.php:76 inc/pro-ip/idea-push-pro.php:504
+#: inc/functions/single-idea.php:68 inc/shortcode/ideaboard-shortcode.php:325
+#: inc/templates/ip-tag.php:251
+msgid ""
+"Please search for and select the original idea. Once you click submit the "
+"duplicate idea will be given a duplicate status and no more votes will be "
+"allowed for this idea and votes given to this idea will be transferred to "
+"the original idea where appropriate. The author of this duplicate idea will "
+"be notified of this status change if notifications are enabled in the plugin "
+"settings."
+msgstr ""
+
+#: inc/functions/single-idea.php:71 inc/shortcode/ideaboard-shortcode.php:328
+#: inc/templates/ip-tag.php:254
+msgid "Idea successfully marked as duplicate"
+msgstr ""
+
+#: inc/functions/single-idea.php:105 inc/pro-ip/idea-push-pro.php:505
 msgid "Sorry you do not have permission to view this idea."
 msgstr ""
 
-#: inc/functions/single-idea.php:200
+#: inc/functions/single-idea.php:231
 msgid "Admin Functions"
 msgstr ""
 
-#: inc/functions/single-idea.php:202
+#: inc/functions/single-idea.php:233
 msgid "These quick admin functions are only available to admin users."
 msgstr ""
 
-#: inc/functions/single-idea.php:207
+#: inc/functions/single-idea.php:238
 msgid "Change status:"
 msgstr ""
 
-#: inc/functions/single-idea.php:212 inc/shortcode/create-idea-form.php:97
+#: inc/functions/single-idea.php:243 inc/shortcode/create-idea-form.php:141
 msgid "Edit"
 msgstr ""
 
-#: inc/functions/single-idea.php:216
+#: inc/functions/single-idea.php:247
 msgid "Delete"
 msgstr ""
 
@@ -333,51 +350,67 @@ msgstr ""
 msgid "Upload an Image"
 msgstr ""
 
-#: inc/options/options-output.php:657
+#: inc/options/options-output.php:727
 msgid ""
 "These settings update the status names - this only changes the status names "
 "in the front end of idea board and not in the admin area. You can also "
 "remove some of the default statuses."
 msgstr ""
 
-#: inc/options/options-output.php:676
+#: inc/options/options-output.php:749
 msgid "Frequently Asked Questions"
 msgstr ""
 
-#: inc/options/options-output.php:682
+#: inc/options/options-output.php:755
 msgid "Why do you recommend putting the shortcode onto a page and not a post?"
 msgstr ""
 
-#: inc/options/options-output.php:684
+#: inc/options/options-output.php:757
 msgid ""
 "You can definitely put the board shortcode onto a post without any issues, "
 "however if you put it onto a page, on the single post we will show a back "
 "button/breadcrumb so people can go back to the main board page."
 msgstr ""
 
-#: inc/options/options-output.php:688
+#: inc/options/options-output.php:760
+msgid "Can I put more then 1 board on a post or page?"
+msgstr ""
+
+#: inc/options/options-output.php:762
+msgid ""
+"No, the plugin has only been designed for a single board on a page because "
+"of the complicated javascript going on and to maintain performance."
+msgstr ""
+
+#: inc/options/options-output.php:766
 msgid ""
 "I am a developer, can I hook into some of the events created by the plugin?"
 msgstr ""
 
-#: inc/options/options-output.php:690
+#: inc/options/options-output.php:768
 msgid ""
 "Yes we have developed a variety of action hooks so you can hook into some of "
 "the events created by IdeaPush. Please use the below table to see the action "
 "details:"
 msgstr ""
 
-#: inc/options/options-output.php:859
+#: inc/options/options-output.php:940
+msgid ""
+"Below is an example of how to send an email when someone casts a vote using "
+"the above specification:"
+msgstr ""
+
+#: inc/options/options-output.php:966
 msgid ""
 "This specification is still being worked on so please expect changes to "
 "occur. Your feedback on this specification is welcome."
 msgstr ""
 
-#: inc/options/options-output.php:866
-msgid "I am a developer, do you provide an filters?"
+#: inc/options/options-output.php:973
+msgid "I am a developer, do you provide any filters?"
 msgstr ""
 
-#: inc/options/options-output.php:868
+#: inc/options/options-output.php:975
 msgid ""
 "Yes, we currently provide 3 filters:\n"
 "\n"
@@ -428,11 +461,11 @@ msgid ""
 "                        "
 msgstr ""
 
-#: inc/options/options-output.php:905
+#: inc/options/options-output.php:1012
 msgid "How do idea statuses work?"
 msgstr ""
 
-#: inc/options/options-output.php:907
+#: inc/options/options-output.php:1014
 msgid ""
 "When an idea is first created by a user on the frontend the idea is given an "
 "“Open” status. In the <a class=\"open-tab\" href=\"#boards\">boards tab</a> "
@@ -442,11 +475,11 @@ msgid ""
 "“Open” status to the “Reviewed” status. On your <a href=\""
 msgstr ""
 
-#: inc/options/options-output.php:913
+#: inc/options/options-output.php:1020
 msgid "Things don't look great, how I can change that?"
 msgstr ""
 
-#: inc/options/options-output.php:915
+#: inc/options/options-output.php:1022
 msgid ""
 "Because the plugin has quite a lot of frontend design your existing theme or "
 "other plugins may change the style of IdeaPush. The plugin tries to strike a "
@@ -464,11 +497,11 @@ msgid ""
 "minutes of my time to implement custom styles to make things look just right."
 msgstr ""
 
-#: inc/options/options-output.php:918
+#: inc/options/options-output.php:1025
 msgid "Can I have a board show in a fixed height container?"
 msgstr ""
 
-#: inc/options/options-output.php:920
+#: inc/options/options-output.php:1027
 msgid ""
 "Whilst it is recommended to have a dedicated page for the board page it is "
 "possible to put the board in the middle of other content on your page. To "
@@ -478,11 +511,11 @@ msgid ""
 "with whatever height you want."
 msgstr ""
 
-#: inc/options/options-output.php:923
+#: inc/options/options-output.php:1030
 msgid "How can I change the status or filter shown on the board by default?"
 msgstr ""
 
-#: inc/options/options-output.php:925
+#: inc/options/options-output.php:1032
 msgid ""
 "It is possible to change this by adding a query string to your URL. For "
 "example: <strong>https://yourwebsites.com/yourpage/?"
@@ -496,21 +529,21 @@ msgid ""
 "copy and paste this value into your menu or page slug."
 msgstr ""
 
-#: inc/options/options-output.php:928
+#: inc/options/options-output.php:1035
 msgid "Links appear to be broken for some reason, how can I fix this?"
 msgstr ""
 
-#: inc/options/options-output.php:930
+#: inc/options/options-output.php:1037
 msgid ""
 "This could happen for a couple of reasons. The first thing you should do is "
 "resave the <a href=\""
 msgstr ""
 
-#: inc/options/options-output.php:934
+#: inc/options/options-output.php:1041
 msgid "How does guest voting work?"
 msgstr ""
 
-#: inc/options/options-output.php:936
+#: inc/options/options-output.php:1043
 msgid ""
 "When someone creates an idea and isn't logged in, IdeaPush creates a user "
 "account in WordPress for them that is tied to their IP address. It is "
@@ -541,11 +574,11 @@ msgid ""
 "impeded by their IP address. "
 msgstr ""
 
-#: inc/options/options-output.php:945
+#: inc/options/options-output.php:1052
 msgid "How do I have the idea form and the idea listing on separate pages?"
 msgstr ""
 
-#: inc/options/options-output.php:947
+#: inc/options/options-output.php:1054
 msgid ""
 "At this point in time we don't provide a coded solution to achieve this "
 "because currently there's crossover functionality between the form and the "
@@ -578,11 +611,11 @@ msgid ""
 "                            "
 msgstr ""
 
-#: inc/options/options-output.php:960
+#: inc/options/options-output.php:1067
 msgid "I don't need the reviewed status how do I get rid of it?"
 msgstr ""
 
-#: inc/options/options-output.php:962
+#: inc/options/options-output.php:1069
 msgid ""
 "It's not possible to remove the reviewed status completely from the plugin "
 "unlike some of the other statuses because the reviewed status is where "
@@ -594,18 +627,113 @@ msgid ""
 "code> "
 msgstr ""
 
-#: inc/options/options-output.php:974
+#: inc/options/options-output.php:1072
+msgid "When I put the shortcode on the page nothing shows!"
+msgstr ""
+
+#: inc/options/options-output.php:1074
+msgid ""
+"This is likely due to a plugin conflict. Please disable all plugins and see "
+"if IdeaPush works, then activate the plugins one by one and see which one is "
+"causing the issue. For example there is a known plugin conflict with the "
+"plugin called \"Open Graph Protocol\". This conflict is not due to any fault "
+"of IdeaPush and I am extremely doubtful that any plugin conflict would be "
+"caused by IdeaPush because the shortcode is fairly straight forward and does "
+"not rely on anything external to work. You should also try using a stock "
+"standard theme like Twenty Sixteen and see if this resolves the issue. "
+"Another issue could be a javascript error caused by your theme or another "
+"plugin. IdeaPush needs javascript to carry out a lot of the interactivity of "
+"the plugin. If there is a javascript error some of this functionality may "
+"not work and some things may not even render/show correctly. Please open "
+"your browser console and see if there are any errors."
+msgstr ""
+
+#: inc/options/options-output.php:1077
+msgid "How does idea duplicate merging work?"
+msgstr ""
+
+#: inc/options/options-output.php:1079
+msgid ""
+"When you click the mark as duplicate icon next to an idea you will be "
+"prompted to select the original idea you want to merge with. Once you click "
+"submit, the duplicate idea will be given the status \"Duplicate\", a "
+"notification will be sent to the duplicate idea author (if enabled in the "
+"plugin settings), and the votes from the duplicate idea will be transferred "
+"over to the original idea. How this transfer works is that a check is done "
+"to ensure that if someone voted on both the original and duplicate idea this "
+"vote will not transfer as this person has already declared their position "
+"for the idea. Only votes where the person did not vote for the original idea "
+"will be transferred across."
+msgstr ""
+
+#: inc/options/options-output.php:1082
+msgid "How do I hide the description field?"
+msgstr ""
+
+#: inc/options/options-output.php:1084
+msgid ""
+"Use the CSS code: <code>.ideapush-form-idea-description {display: none;}</"
+"code>"
+msgstr ""
+
+#: inc/options/options-output.php:1087
+msgid "What roles are available/made by the plugin?"
+msgstr ""
+
+#: inc/options/options-output.php:1089
+msgid ""
+"The plugin creates 2 roles: \"IdeaPush Guest\" and \"IdeaPush Manager\". "
+"When users vote or create an idea they are given a role of \"IdeaPush Guest"
+"\" which is basically a role of no importance or capability. This role is "
+"created as WordPress requires posts to be assigned to an author, so when "
+"idea \"posts\" are created we need to create a WordPress user for them so we "
+"can assign the post to the user. Also by creating a WordPress user it means "
+"the user can log in and and out of your site to maintain their IdeaPush "
+"history. The other role we provide \"IdeaPush Manager\" is a role which you "
+"can manually assign to a user which enables them to create/edit/delete ideas "
+"from the backend and also change the IdeaPush settings but it gives them no "
+"other permissions. Note: IdeaPush Manager's don't have the ability to access "
+"IdeaPush Reports."
+msgstr ""
+
+#: inc/options/options-output.php:1092
+msgid "How can I transate the plugin?"
+msgstr ""
+
+#: inc/options/options-output.php:1094
+msgid ""
+"A lot of the plugins text can be translated into your language. To do this "
+"you need to get the <a target=\"_blank\" href=\"https://poedit.net/"
+"\">Poedit</a> program which is free and you can load the plugins files into "
+"Poedit and it enables you to translate all the strings. You can then export "
+"the .mo and .po files and place that into the plugins language folder and if "
+"you send it to me I can put it into the core of the plugin."
+msgstr ""
+
+#: inc/options/options-output.php:1096
+msgid ""
+"I purchased the pro version and entered my purchase email and order ID in "
+"the plugin settings but on the plugin page I get a red error: \"The Order ID "
+"and Purchase ID you entered is not correct\"?"
+msgstr ""
+
+#: inc/options/options-output.php:1098
+msgid ""
+"WordPress caches plugin updates every several hours. So please <a href=\""
+msgstr ""
+
+#: inc/options/options-output.php:1112
 msgid "Support"
 msgstr ""
 
-#: inc/options/options-output.php:976
+#: inc/options/options-output.php:1114
 msgid ""
 "Before making a support request please read the above frequently asked "
 "questions. When submitting a request on the WordPress forum please include "
-"the following information otherwise I may not respond:"
+"the following information otherwise I probably won't respond:"
 msgstr ""
 
-#: inc/options/options-output.php:988
+#: inc/options/options-output.php:1127
 msgid ""
 "URL's and Screenshots of issues can also be extremely helpful in diagnosing "
 "things so please include this where possible. We typically reply to support "
@@ -618,94 +746,94 @@ msgid ""
 "aria-hidden=\"true\"></i></a>."
 msgstr ""
 
-#: inc/options/options-output.php:1110
+#: inc/options/options-output.php:1260
 msgid "Board Setting Information"
 msgstr ""
 
-#: inc/options/options-output.php:1112
+#: inc/options/options-output.php:1262
 msgid "Board Name"
 msgstr ""
 
-#: inc/options/options-output.php:1112
+#: inc/options/options-output.php:1262
 msgid ""
 " - is simply the name of your board and also acts as the title shown at the "
 "top of the idea board."
 msgstr ""
 
-#: inc/options/options-output.php:1114
+#: inc/options/options-output.php:1264
 msgid "Vote threshold"
 msgstr ""
 
-#: inc/options/options-output.php:1114
+#: inc/options/options-output.php:1264
 msgid ""
 " - is the amount of votes required for an idea to go from open to 'Reviewed' "
 "status."
 msgstr ""
 
-#: inc/options/options-output.php:1116
+#: inc/options/options-output.php:1266
 msgid "Hold Ideas"
 msgstr ""
 
-#: inc/options/options-output.php:1116
+#: inc/options/options-output.php:1266
 msgid ""
 " - by default when people create new ideas it creates a new idea with a "
 "'Pending Review' status. This enables you to check over the idea before it "
 "is published. If you turn this to 'No' ideas will be published immidiately."
 msgstr ""
 
-#: inc/options/options-output.php:1118
+#: inc/options/options-output.php:1268
 msgid "Show Comments"
 msgstr ""
 
-#: inc/options/options-output.php:1118
+#: inc/options/options-output.php:1268
 msgid ""
 " - whether people will be able to comment on ideas and show comments on the "
 "idea board listing."
 msgstr ""
 
-#: inc/options/options-output.php:1120
+#: inc/options/options-output.php:1270
 msgid "Show Tags"
 msgstr ""
 
-#: inc/options/options-output.php:1120
+#: inc/options/options-output.php:1270
 msgid ""
 " - whether people will be able to add tags to an idea and whether tags will "
 "be visible on the idea board listing."
 msgstr ""
 
-#: inc/options/options-output.php:1122
+#: inc/options/options-output.php:1272
 msgid "Show Attachments"
 msgstr ""
 
-#: inc/options/options-output.php:1122
+#: inc/options/options-output.php:1272
 msgid ""
 " - whether to enable people to attach an image when creating a new idea from "
 "the idea form."
 msgstr ""
 
-#: inc/options/options-output.php:1124
+#: inc/options/options-output.php:1274
 msgid "Show Board Title"
 msgstr ""
 
-#: inc/options/options-output.php:1124
+#: inc/options/options-output.php:1274
 msgid " - whether to show the board title above the idea board listing."
 msgstr ""
 
-#: inc/options/options-output.php:1126
+#: inc/options/options-output.php:1276
 msgid "Show Vote Target"
 msgstr ""
 
-#: inc/options/options-output.php:1126
+#: inc/options/options-output.php:1276
 msgid ""
 " - whether to show the target vote score for the board which is displayed "
 "just below the board title."
 msgstr ""
 
-#: inc/options/options-output.php:1128
+#: inc/options/options-output.php:1278
 msgid "Guest Votes/Ideas"
 msgstr ""
 
-#: inc/options/options-output.php:1128
+#: inc/options/options-output.php:1278
 msgid ""
 " - whether to enable guests to be able to vote and also publish new ideas. "
 "For a guest to vote or create a new idea they must enter in a name and email "
@@ -717,19 +845,19 @@ msgid ""
 "easy process for most and it is a drawback to any guest system."
 msgstr ""
 
-#: inc/options/options-output.php:1130
+#: inc/options/options-output.php:1280
 msgid "Enable Down Voting"
 msgstr ""
 
-#: inc/options/options-output.php:1130
+#: inc/options/options-output.php:1280
 msgid " - enables someone to vote positively or negatively for an idea."
 msgstr ""
 
-#: inc/options/options-output.php:1132
+#: inc/options/options-output.php:1282
 msgid "Max Votes/Ideas Per Day"
 msgstr ""
 
-#: inc/options/options-output.php:1132
+#: inc/options/options-output.php:1282
 msgid ""
 " - these settings set the limit of the maximum amount of times a user can "
 "create an idea or cast a vote. Admin users are excluded from this limit and "
@@ -742,41 +870,41 @@ msgid ""
 "votes."
 msgstr ""
 
-#: inc/options/options-output.php:1134
+#: inc/options/options-output.php:1284
 msgid "Hide From Search"
 msgstr ""
 
-#: inc/options/options-output.php:1134
+#: inc/options/options-output.php:1284
 msgid ""
 " - whether to hide ideas associated with this board from WordPress's search."
 msgstr ""
 
-#: inc/options/options-output.php:1136
+#: inc/options/options-output.php:1286
 msgid "Show Board To"
 msgstr ""
 
-#: inc/options/options-output.php:1136
+#: inc/options/options-output.php:1286
 msgid ""
 " - elect to show the board to only a certain WordPress user role. Please "
 "leave on the default \"Everyone\" option to show to everyone (logged in and "
 "logged out visitors)."
 msgstr ""
 
-#: inc/options/options-output.php:1138
+#: inc/options/options-output.php:1288
 msgid "Pagination Number"
 msgstr ""
 
-#: inc/options/options-output.php:1138
+#: inc/options/options-output.php:1288
 msgid ""
 " - Choose how many ideas to show per a page. Please set to -1 or 0 if you "
 "want to show all ideas in an endless scroll."
 msgstr ""
 
-#: inc/options/options-output.php:1142
+#: inc/options/options-output.php:1292
 msgid "Enable Challenge"
 msgstr ""
 
-#: inc/options/options-output.php:1142
+#: inc/options/options-output.php:1292
 msgid ""
 " - By enabling challenges you can set a time and date which will be the end "
 "time/date of your challenge and at this time users won't be able to create "
@@ -785,11 +913,11 @@ msgid ""
 "creation and to work within project deadlines."
 msgstr ""
 
-#: inc/options/options-output.php:1144
+#: inc/options/options-output.php:1294
 msgid "Challenge Victory"
 msgstr ""
 
-#: inc/options/options-output.php:1144
+#: inc/options/options-output.php:1294
 msgid ""
 " - \"Most Votes\" is the person who created ideas that received the most "
 "votes (it's not the person who voted the most), \"Most Ideas\" is the person "
@@ -798,27 +926,27 @@ msgid ""
 "is the person who created the idea with the most votes."
 msgstr ""
 
-#: inc/options/options-output.php:1146
+#: inc/options/options-output.php:1296
 msgid "Challenge Date"
 msgstr ""
 
-#: inc/options/options-output.php:1146
+#: inc/options/options-output.php:1296
 msgid " - The date the challenge expires."
 msgstr ""
 
-#: inc/options/options-output.php:1148
+#: inc/options/options-output.php:1298
 msgid "Challenge Time"
 msgstr ""
 
-#: inc/options/options-output.php:1148
+#: inc/options/options-output.php:1298
 msgid " - The time of the day on the chosen date the challenge will expire."
 msgstr ""
 
-#: inc/options/options-output.php:1150
+#: inc/options/options-output.php:1300
 msgid "Challenge Message"
 msgstr ""
 
-#: inc/options/options-output.php:1150
+#: inc/options/options-output.php:1300
 msgid ""
 " - A message that shows above the board describing the challenge. Use the "
 "shortcodes [expiry] and [expiry-countdown] to display the date and/or a "
@@ -826,11 +954,11 @@ msgid ""
 "challenge has expired."
 msgstr ""
 
-#: inc/options/options-output.php:1152
+#: inc/options/options-output.php:1302
 msgid "Challenge Vic. Message"
 msgstr ""
 
-#: inc/options/options-output.php:1152
+#: inc/options/options-output.php:1302
 msgid ""
 " - (Challenge Victory Message) A message that shows once the challenge has "
 "expired above the board. Use the shortcodes [winner-name] and [win-number] "
@@ -839,11 +967,11 @@ msgid ""
 "of votes for the winning idea)."
 msgstr ""
 
-#: inc/options/options-output.php:1157
+#: inc/options/options-output.php:1307
 msgid "Tag Scope"
 msgstr ""
 
-#: inc/options/options-output.php:1157
+#: inc/options/options-output.php:1307
 msgid ""
 " - If the tag scope is set to \"Global\" all tags created will be added to "
 "the global pool of tags and all suggested tags will come from this global "
@@ -857,22 +985,22 @@ msgid ""
 "in the archive page of the tag."
 msgstr ""
 
-#: inc/options/options-output.php:1161
+#: inc/options/options-output.php:1311
 msgid "Field Setting"
 msgstr ""
 
-#: inc/options/options-output.php:1161
+#: inc/options/options-output.php:1311
 msgid ""
 " - In the <a class=\"open-tab\" href=\"#idea_form\">Idea Form</a> tab you "
 "can create multiple forms which are used to create new ideas. You can select "
 "what form to use for your board."
 msgstr ""
 
-#: inc/options/options-output.php:1163
+#: inc/options/options-output.php:1313
 msgid "Idea Scope"
 msgstr ""
 
-#: inc/options/options-output.php:1163
+#: inc/options/options-output.php:1313
 msgid ""
 " - If you have enabled idea suggestions in the <a class=\"open-tab\" href="
 "\"#ideapush_pro\">IdeaPush Pro</a> tab then this setting enables you to "
@@ -880,11 +1008,11 @@ msgid ""
 "(Board), or whether they are retrieved from all boards (Global)."
 msgstr ""
 
-#: inc/options/options-output.php:1165
+#: inc/options/options-output.php:1315
 msgid "User Idea Edit/Delete"
 msgstr ""
 
-#: inc/options/options-output.php:1165
+#: inc/options/options-output.php:1315
 msgid ""
 " - By setting this to Yes, new icons will be added beside each idea which "
 "will enable users to edit and delete their ideas. Of course this will only "
@@ -892,90 +1020,102 @@ msgid ""
 "for other peoples ideas!"
 msgstr ""
 
-#: inc/options/options-output.php:1167
+#: inc/options/options-output.php:1317
 msgid "Hide Leaderboard"
 msgstr ""
 
-#: inc/options/options-output.php:1167
+#: inc/options/options-output.php:1317
 msgid ""
 " - Hides the leaderboard which displays statistics for the board like the "
 "most votes aggregated, top ideas and most ideas. This is displayed beneath "
 "the create idea form."
 msgstr ""
 
-#: inc/options/options-output.php:1202
+#: inc/options/options-output.php:1319
+msgid "Enable Multi IP's"
+msgstr ""
+
+#: inc/options/options-output.php:1319
+msgid ""
+" - By default IdeaPush prevents people creating multiple user accounts with "
+"the same IP address to prevent vote rigging. However this may not work for "
+"you especially if you have a work network with a shared IP address where "
+"employees vote for example. So in this case please set this setting to yes."
+msgstr ""
+
+#: inc/options/options-output.php:1354
 msgid "Admin Notifications"
 msgstr ""
 
-#: inc/options/options-output.php:1287
+#: inc/options/options-output.php:1439
 msgid "Author Notifications"
 msgstr ""
 
-#: inc/options/options-output.php:1507
+#: inc/options/options-output.php:1710
 msgid "Positive Voter Notifications"
 msgstr ""
 
-#: inc/options/options-output.php:1811
+#: inc/options/options-output.php:2012
 msgid "Form Title"
 msgstr ""
 
-#: inc/options/options-output.php:1813
+#: inc/options/options-output.php:2014
 msgid ""
 "Change the text which appears at the top of the form. If left blank this "
 "will be \"Push your idea\"."
 msgstr ""
 
-#: inc/options/options-output.php:1824 inc/pro-ip/idea-push-pro.php:969
+#: inc/options/options-output.php:2025 inc/pro-ip/idea-push-pro.php:995
 msgid "Idea Title"
 msgstr ""
 
-#: inc/options/options-output.php:1826
+#: inc/options/options-output.php:2027
 msgid ""
 "Change the placeholder text of the idea title field. If left blank this will "
 "be \"Idea title\"."
 msgstr ""
 
-#: inc/options/options-output.php:1838
+#: inc/options/options-output.php:2039
 msgid "Idea Description"
 msgstr ""
 
-#: inc/options/options-output.php:1840
+#: inc/options/options-output.php:2041
 msgid ""
 "Change the placeholder text of the idea description field. If left blank "
 "this will be \"Add additional details\"."
 msgstr ""
 
-#: inc/options/options-output.php:1850
+#: inc/options/options-output.php:2051
 msgid "Tags Text"
 msgstr ""
 
-#: inc/options/options-output.php:1852
+#: inc/options/options-output.php:2053
 msgid ""
 "Change the placeholder text of the tags field. If left blank this will be "
 "\"Tags\"."
 msgstr ""
 
-#: inc/options/options-output.php:1862
+#: inc/options/options-output.php:2063
 msgid "Idea Attachment Text"
 msgstr ""
 
-#: inc/options/options-output.php:1864
+#: inc/options/options-output.php:2065
 msgid "If left blank this will be \"Attach image\"."
 msgstr ""
 
-#: inc/options/options-output.php:1874
+#: inc/options/options-output.php:2075
 msgid "Submit Button"
 msgstr ""
 
-#: inc/options/options-output.php:1876
+#: inc/options/options-output.php:2077
 msgid "If left blank this will be \"Push\"."
 msgstr ""
 
-#: inc/options/options-output.php:1886
+#: inc/options/options-output.php:2087
 msgid "Submit Idea Button"
 msgstr ""
 
-#: inc/options/options-output.php:1888
+#: inc/options/options-output.php:2089
 msgid ""
 "This button appears on the mobile display and when clicked it displays the "
 "new idea form. If left blank this will be \"Submit new idea\"."
@@ -1007,7 +1147,9 @@ msgid ""
 "\"><i class=\"fa fa-star\" aria-hidden=\"true\"></i><i class=\"fa fa-star\" "
 "aria-hidden=\"true\"></i><i class=\"fa fa-star\" aria-hidden=\"true\"></i><i "
 "class=\"fa fa-star\" aria-hidden=\"true\"></i><i class=\"fa fa-star\" aria-"
-"hidden=\"true\"></i></a></p> \n"
+"hidden=\"true\"></i></a> Please don't give us a negative review unless you "
+"have created a support topic first at least that way we have the opportunity "
+"to fix your issue and improve the plugin!</p> \n"
 "            "
 msgstr ""
 
@@ -1017,14 +1159,13 @@ msgstr ""
 
 #: inc/options/options-page-wrapper.php:42
 msgid ""
-"<p>Upgrade to pro today for an introductory special of just $40! With the "
-"pro version of the plugin you can make as many boards as your heart desires. "
-"With IdeaPush Pro when users type in a new idea they will get live "
-"suggestions of ideas already submitted that relate to their new idea to "
-"minimise duplication - the same goes for tags. On the single idea page it "
-"also shows related ideas.</p><p>Easily see all the history of an idea as "
-"well as add internal notes and send emails to voters and the idea author!</"
-"p> \n"
+"<p>Upgrade to pro today for a special of just $50! With the pro version of "
+"the plugin you can make as many boards as your heart desires. With IdeaPush "
+"Pro when users type in a new idea they will get live suggestions of ideas "
+"already submitted that relate to their new idea to minimise duplication - "
+"the same goes for tags. On the single idea page it also shows related ideas."
+"</p><p>Easily see all the history of an idea as well as add internal notes "
+"and send emails to voters and the idea author!</p> \n"
 "\n"
 "            <p>We have also just launched custom fields with multipe form "
 "settings so you can create multiple form settings and assign them to each "
@@ -1042,204 +1183,291 @@ msgstr ""
 msgid "Save All Settings"
 msgstr ""
 
-#: inc/options/options-page-wrapper.php:184
+#: inc/options/options-page-wrapper.php:196
 msgid "Are you sure you want to delete this board?"
 msgstr ""
 
-#: inc/options/options-page-wrapper.php:186
+#: inc/options/options-page-wrapper.php:198
 msgid "Are you sure you want to delete this form setting?"
 msgstr ""
 
-#: inc/options/options-page-wrapper.php:188
+#: inc/options/options-page-wrapper.php:200
 msgid ""
 "There are form settings with the same name. Please change the form settings "
 "names so they are all unique."
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:169 inc/pro-ip/idea-push-pro.php:3050
-msgid "Has your idea already been submitted?"
+#: inc/pro-ip/custom-widgets.php:29
+msgid "IdeaPush Leaderboard"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:420
+#: inc/pro-ip/custom-widgets.php:32
+msgid "Leaderboard for IdeaPush board."
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:64 inc/pro-ip/custom-widgets.php:239
+#: inc/pro-ip/custom-widgets.php:403
+msgid "New title"
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:71 inc/pro-ip/custom-widgets.php:253
+#: inc/pro-ip/custom-widgets.php:410
+msgid "Title:"
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:76 inc/pro-ip/custom-widgets.php:415
+msgid "Board:"
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:138
+msgid "IdeaPush Tags"
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:141
+msgid "Show tags"
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:258
+msgid "Get tags from a specific board only:"
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:262 inc/pro-ip/custom-widgets.php:264
+msgid "Show all tags"
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:292
+msgid "Show count:"
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:303
+msgid "Show empty tags:"
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:314
+msgid "Number of tags to show:"
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:361
+msgid "IdeaPush Form"
+msgstr ""
+
+#: inc/pro-ip/custom-widgets.php:364
+msgid "Form for IdeaPush board."
+msgstr ""
+
+#: inc/pro-ip/idea-push-pro.php:421
 msgid "Related Ideas"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:459 inc/shortcode/idea-list-items.php:492
+#: inc/pro-ip/idea-push-pro.php:460 inc/shortcode/idea-list-items.php:568
 msgid "ago"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:478 inc/shortcode/idea-list-items.php:274
-#: inc/shortcode/idea-list-items.php:282 inc/templates/ip-tag.php:146
-#: inc/templates/ip-tag.php:154
+#: inc/pro-ip/idea-push-pro.php:479 inc/shortcode/idea-list-items.php:342
+#: inc/shortcode/idea-list-items.php:350 inc/templates/ip-tag.php:159
+#: inc/templates/ip-tag.php:167
 msgid "Read more"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:819
+#: inc/pro-ip/idea-push-pro.php:839
 msgid "Custom Field Name"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:820
+#: inc/pro-ip/idea-push-pro.php:840
 msgid "Custom Field Value"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:854
+#: inc/pro-ip/idea-push-pro.php:841
+msgid "Update Field Value"
+msgstr ""
+
+#: inc/pro-ip/idea-push-pro.php:862 inc/shortcode/create-idea-form.php:179
+msgid "Update"
+msgstr ""
+
+#: inc/pro-ip/idea-push-pro.php:880
 msgid "To: "
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:856
+#: inc/pro-ip/idea-push-pro.php:882
 msgid "Positive Voters"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:857
+#: inc/pro-ip/idea-push-pro.php:883
 msgid "Idea Author"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:885
+#: inc/pro-ip/idea-push-pro.php:911
 msgid "Email subject"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:887
+#: inc/pro-ip/idea-push-pro.php:913
 msgid "Email message"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:889 inc/pro-ip/idea-push-pro.php:899
+#: inc/pro-ip/idea-push-pro.php:915 inc/pro-ip/idea-push-pro.php:925
+#: inc/shortcode/ideaboard-shortcode.php:334
 msgid "Submit"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:898
+#: inc/pro-ip/idea-push-pro.php:924
 msgid "Add an internal note to the idea history timeline"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:968
+#: inc/pro-ip/idea-push-pro.php:994
 msgid "Idea Created"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:977
+#: inc/pro-ip/idea-push-pro.php:1003
 msgid "Email Sent to"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:982 inc/pro-ip/idea-push-pro.php:998
+#: inc/pro-ip/idea-push-pro.php:1008 inc/pro-ip/idea-push-pro.php:1024
 msgid "Email Subject"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:984 inc/pro-ip/idea-push-pro.php:1000
+#: inc/pro-ip/idea-push-pro.php:1010 inc/pro-ip/idea-push-pro.php:1026
 msgid "Email Content"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:993
+#: inc/pro-ip/idea-push-pro.php:1019
 msgid "Automated Email Sent to"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1009
+#: inc/pro-ip/idea-push-pro.php:1035
 msgid "Internal Note"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1017
+#: inc/pro-ip/idea-push-pro.php:1043
 msgid "Vote Threshold Achieved"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1018
+#: inc/pro-ip/idea-push-pro.php:1044
 msgid "Vote threshold reached with"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1018
+#: inc/pro-ip/idea-push-pro.php:1044
 msgid "votes reached. Idea has changed status from open to reviewed."
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1046
+#: inc/pro-ip/idea-push-pro.php:1072
 msgid "Status Changed"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1047
+#: inc/pro-ip/idea-push-pro.php:1073
 msgid "Status changed from"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1047
+#: inc/pro-ip/idea-push-pro.php:1073
 msgid "to"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1056
+#: inc/pro-ip/idea-push-pro.php:1082
 msgid "Idea Sent to Zendesk"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1057
+#: inc/pro-ip/idea-push-pro.php:1083
 msgid "Ticket ID:"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1318
+#: inc/pro-ip/idea-push-pro.php:1092
+msgid "Idea Sent to Jira"
+msgstr ""
+
+#: inc/pro-ip/idea-push-pro.php:1093
+msgid "Issue ID:"
+msgstr ""
+
+#: inc/pro-ip/idea-push-pro.php:1356
 msgid "Reports"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1335
+#: inc/pro-ip/idea-push-pro.php:1373
 msgid "| Reports"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1339
+#: inc/pro-ip/idea-push-pro.php:1377
 msgid "Start Date: "
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1342
+#: inc/pro-ip/idea-push-pro.php:1380
 msgid "End Date: "
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1344
+#: inc/pro-ip/idea-push-pro.php:1382
 msgid "Get Reports"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1349
+#: inc/pro-ip/idea-push-pro.php:1387
 msgid "Activity Report"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:1353
+#: inc/pro-ip/idea-push-pro.php:1391
 msgid "User Report"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2680
+#: inc/pro-ip/idea-push-pro.php:3027
 msgid "Field Type"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2684
+#: inc/pro-ip/idea-push-pro.php:3031
 msgid "Text"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2684
+#: inc/pro-ip/idea-push-pro.php:3031
 msgid "Text Area"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2684
+#: inc/pro-ip/idea-push-pro.php:3031
 msgid "Select"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2684
+#: inc/pro-ip/idea-push-pro.php:3031
 msgid "Radio"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2684
+#: inc/pro-ip/idea-push-pro.php:3031
 msgid "Checkbox"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2703
+#: inc/pro-ip/idea-push-pro.php:3031
+msgid "Video"
+msgstr ""
+
+#: inc/pro-ip/idea-push-pro.php:3050
 msgid "Field Label"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2709
+#: inc/pro-ip/idea-push-pro.php:3056
 msgid "Field Options"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2710
+#: inc/pro-ip/idea-push-pro.php:3057
 msgid "e.g. Red,Blue,Green"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2715
+#: inc/pro-ip/idea-push-pro.php:3062
 msgid "Required"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2720
+#: inc/pro-ip/idea-push-pro.php:3067 inc/shortcode/ideaboard-shortcode.php:334
 msgid "No"
 msgstr ""
 
-#: inc/pro-ip/idea-push-pro.php:2720
+#: inc/pro-ip/idea-push-pro.php:3067 inc/shortcode/ideaboard-shortcode.php:334
 msgid "Yes"
+msgstr ""
+
+#: inc/pro-ip/idea-push-pro.php:3408
+msgid "Has your idea already been submitted?"
+msgstr ""
+
+#: inc/pro-ip/idea-push-pro.php:3426
+msgid "Delete Idea"
+msgstr ""
+
+#: inc/pro-ip/idea-push-pro.php:3438
+msgid "Mark idea as duplicate"
 msgstr ""
 
 #: inc/pro-ip/leader-board.php:12
@@ -1298,178 +1526,204 @@ msgstr ""
 msgid "There is no changelog available."
 msgstr ""
 
-#: inc/shortcode/create-idea-form.php:121
-msgid "Update"
+#: inc/shortcode/create-idea-form.php:153
+msgid "Logout"
 msgstr ""
 
-#: inc/shortcode/create-idea-form.php:152
-msgid "Login"
-msgstr ""
-
-#: inc/shortcode/create-idea-form.php:155
+#: inc/shortcode/create-idea-form.php:165
+#: inc/shortcode/create-idea-form.php:213
+#: inc/shortcode/ideaboard-shortcode.php:331
 msgid "First name"
 msgstr ""
 
-#: inc/shortcode/create-idea-form.php:158
+#: inc/shortcode/create-idea-form.php:168
+#: inc/shortcode/create-idea-form.php:216
+#: inc/shortcode/ideaboard-shortcode.php:331
 msgid "Last name"
 msgstr ""
 
-#: inc/shortcode/create-idea-form.php:161
+#: inc/shortcode/create-idea-form.php:171
+#: inc/shortcode/create-idea-form.php:219
+#: inc/shortcode/ideaboard-shortcode.php:331
 msgid "Email"
 msgstr ""
 
 #: inc/shortcode/create-idea-form.php:210
+msgid "Login"
+msgstr ""
+
+#: inc/shortcode/create-idea-form.php:268
 msgid "You can't enter custom tags"
 msgstr ""
 
-#: inc/shortcode/create-idea-form.php:210
+#: inc/shortcode/create-idea-form.php:268
 msgid "Enter a unique value"
 msgstr ""
 
-#: inc/shortcode/create-idea-form.php:309
+#: inc/shortcode/create-idea-form.php:344
 msgid "Hold on"
 msgstr ""
 
-#: inc/shortcode/idea-list-items.php:185
-msgid "No ideas found matching this criteria"
+#: inc/shortcode/create-idea-form.php:353
+msgid "Idea submitted successfully"
 msgstr ""
 
-#: inc/shortcode/idea-list-items.php:284 inc/templates/ip-tag.php:156
-msgid "Read less"
-msgstr ""
-
-#: inc/shortcode/idea-list-items.php:385
-msgid "Attachment"
-msgstr ""
-
-#: inc/shortcode/idea-list-items.php:400
-msgid "File"
-msgstr ""
-
-#: inc/shortcode/idea-table-header.php:64
-msgid "Showing"
-msgstr ""
-
-#: inc/shortcode/idea-table-header.php:77
-msgid "Popular"
-msgstr ""
-
-#: inc/shortcode/idea-table-header.php:78
-msgid "Recent"
-msgstr ""
-
-#: inc/shortcode/idea-table-header.php:79
-msgid "Trending"
-msgstr ""
-
-#: inc/shortcode/idea-table-header.php:83
-msgid "My"
-msgstr ""
-
-#: inc/shortcode/idea-table-header.php:85
-msgid "My Voted"
-msgstr ""
-
-#: inc/shortcode/idea-table-header.php:105
-msgid "ideas that are"
-msgstr ""
-
-#: inc/shortcode/idea-table-header.php:189
-msgid "with tags"
-msgstr ""
-
-#: inc/shortcode/ideaboard-shortcode.php:207
-msgid "Get your idea to"
-msgstr ""
-
-#: inc/shortcode/ideaboard-shortcode.php:207
-msgid "to be reviewed"
-msgstr ""
-
-#: inc/shortcode/ideaboard-shortcode.php:287
-msgid "Submit new idea"
-msgstr ""
-
-#: inc/shortcode/ideaboard-shortcode.php:320
-msgid "Idea submitted successfully, now showing your ideas"
-msgstr ""
-
-#: inc/shortcode/ideaboard-shortcode.php:323
+#: inc/shortcode/create-idea-form.php:356
 msgid "Your idea has been submitted and will be reviewed soon"
 msgstr ""
 
-#: inc/shortcode/ideaboard-shortcode.php:326
+#: inc/shortcode/create-idea-form.php:359
 msgid ""
 "Please make sure the reCAPTCHA is validated and all fields are completed"
 msgstr ""
 
-#: inc/shortcode/ideaboard-shortcode.php:329
+#: inc/shortcode/create-idea-form.php:362
 msgid "You did not enter in a correct math value"
 msgstr ""
 
-#: inc/shortcode/ideaboard-shortcode.php:332
+#: inc/shortcode/create-idea-form.php:365
 msgid ""
 "It looks like you could be a robot, or alternatively please turn off any "
 "form autofill you have setup"
 msgstr ""
 
-#: inc/shortcode/ideaboard-shortcode.php:335
-#: inc/shortcode/ideaboard-shortcode.php:338
+#: inc/shortcode/create-idea-form.php:368
+msgid "Please accept our privacy statement"
+msgstr ""
+
+#: inc/shortcode/create-idea-form.php:371
+#: inc/shortcode/create-idea-form.php:374
 msgid "Please make sure all fields are completed"
 msgstr ""
 
-#: inc/shortcode/ideaboard-shortcode.php:350
-msgid ""
-"You have reached your daily idea creation limit or idea creation has been "
-"disabled on this board."
-msgstr ""
-
-#: inc/shortcode/ideaboard-shortcode.php:353
+#: inc/shortcode/create-idea-form.php:383
 msgid ""
 "An account already exists with this email, please login to associate the "
 "idea with your existing account."
 msgstr ""
 
-#: inc/shortcode/ideaboard-shortcode.php:356
+#: inc/shortcode/create-idea-form.php:386
 msgid ""
 "Please ensure a first and last is completed and your email is a valid email."
 msgstr ""
 
-#: inc/shortcode/ideaboard-shortcode.php:362 inc/templates/ip-tag.php:235
+#: inc/shortcode/idea-list-items.php:194
+msgid "No ideas found matching this criteria"
+msgstr ""
+
+#: inc/shortcode/idea-list-items.php:352 inc/templates/ip-tag.php:169
+msgid "Read less"
+msgstr ""
+
+#: inc/shortcode/idea-list-items.php:459
+msgid "Attachment"
+msgstr ""
+
+#: inc/shortcode/idea-list-items.php:474
+msgid "File"
+msgstr ""
+
+#: inc/shortcode/idea-table-header.php:68
+msgid "Showing"
+msgstr ""
+
+#: inc/shortcode/idea-table-header.php:73
+msgid "Popular"
+msgstr ""
+
+#: inc/shortcode/idea-table-header.php:74
+msgid "Recent"
+msgstr ""
+
+#: inc/shortcode/idea-table-header.php:75
+msgid "Trending"
+msgstr ""
+
+#: inc/shortcode/idea-table-header.php:79
+msgid "My"
+msgstr ""
+
+#: inc/shortcode/idea-table-header.php:81
+msgid "My Voted"
+msgstr ""
+
+#: inc/shortcode/idea-table-header.php:101
+msgid "ideas that are"
+msgstr ""
+
+#: inc/shortcode/idea-table-header.php:156
+msgid "with tags"
+msgstr ""
+
+#: inc/shortcode/idea-table-header.php:161
+msgid "All"
+msgstr ""
+
+#: inc/shortcode/idea-table-header.php:212
+msgid "Search"
+msgstr ""
+
+#: inc/shortcode/ideaboard-shortcode.php:180
+msgid "Get your idea to"
+msgstr ""
+
+#: inc/shortcode/ideaboard-shortcode.php:180
+msgid "to be reviewed"
+msgstr ""
+
+#: inc/shortcode/ideaboard-shortcode.php:264
+msgid "Submit new idea"
+msgstr ""
+
+#: inc/shortcode/ideaboard-shortcode.php:310
+msgid ""
+"You have reached your daily idea creation limit or idea creation has been "
+"disabled on this board."
+msgstr ""
+
+#: inc/shortcode/ideaboard-shortcode.php:316 inc/templates/ip-tag.php:248
 msgid "The idea has been deleted."
 msgstr ""
 
-#: inc/shortcode/ideaboard-shortcode.php:376
+#: inc/shortcode/ideaboard-shortcode.php:331
+msgid "Confirm email"
+msgstr ""
+
+#: inc/shortcode/ideaboard-shortcode.php:334
+msgid "Cancel"
+msgstr ""
+
+#: inc/shortcode/ideaboard-shortcode.php:342
 msgid "Sorry you do not have permission to view this board."
 msgstr ""
 
-#: inc/shortcode/ideaboard-shortcode.php:382
+#: inc/shortcode/ideaboard-shortcode.php:348
 msgid "The board number does not exist. Please create a board by going to: "
 msgstr ""
 
-#: inc/shortcode/ideaboard-shortcode.php:382
+#: inc/shortcode/ideaboard-shortcode.php:348
 msgid "IdeaPush > Settings > Boards"
 msgstr ""
 
-#: inc/shortcode/ideaboard-shortcode.php:388
+#: inc/shortcode/ideaboard-shortcode.php:354
 msgid ""
 "Please ensure your shortcode parameter has a board number like: "
 "<code>[ideapush board=\"1\"]</code>"
 msgstr ""
 
-#: inc/templates/ip-tag.php:240
+#: inc/templates/ip-tag.php:276
 msgid "Previous page"
 msgstr ""
 
-#: inc/templates/ip-tag.php:241
+#: inc/templates/ip-tag.php:277
 msgid "Next page"
 msgstr ""
 
-#: inc/templates/ip-tag.php:242
+#: inc/templates/ip-tag.php:278
 msgid "Page"
 msgstr ""
 
-#: inc/templates/ip-tag.php:247
+#: inc/templates/ip-tag.php:283
 msgid "There are no ideas found for this tag."
 msgstr ""
 

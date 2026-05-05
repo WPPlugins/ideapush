@@ -1,5 +1,14 @@
 jQuery(document).ready(function ($) {
-    
+
+    function isValidURL(str) {
+        var pattern = new RegExp('^(https?:\\/\\/)?'+ // protocol
+          '((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)+[a-z]{2,}|'+ // domain name
+          '((\\d{1,3}\\.){3}\\d{1,3}))'+ // OR ip (v4) address
+          '(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*'+ // port and path
+          '(\\?[;&a-z\\d%_.~+=-]*)?'+ // query string
+          '(\\#[-a-z\\d_]*)?$','i'); // fragment locator
+        return !!pattern.test(str);
+    }
     
     //button to reveal form
     $('body').on('click', '.create-idea-form-reveal',function(event){
@@ -11,22 +20,33 @@ jQuery(document).ready(function ($) {
     //button to reveal user edit form
     $('body').on('click', '.user-profile-edit',function(event){
        event.preventDefault();
-       $('.user-profile-edit-form').slideToggle(); 
+
+       var link = $(this).attr('href');
+
+       if(link == '#'){
+        $('.user-profile-edit-form').slideToggle(); 
+       } else {
+        window.location.href = link;
+       }
+       
     });
     
     
     //update-user-profile
     $('body').on('click', '.update-user-profile',function(event){
+
+
         event.preventDefault();
         
 //        console.log('I was clicked');
         
 //        $('.user-profile-loading').slideDown();
-        
+        var nonce = $(this).attr('data-nonce');
         
         var firstName = $('.ideapush-form-first-name-edit').val();
         var lastName = $('.ideapush-form-last-name-edit').val();
         var email = $('.ideapush-form-email-edit').val();
+        // var password = $('.ideapush-form-password-edit').val();
         var boardNumber = $('.ideapush-container').attr('data');
         
         
@@ -34,13 +54,14 @@ jQuery(document).ready(function ($) {
                     
 
             //do query
-            var data = {
-                'action': 'update_user_profile',
-                'firstName': firstName,
-                'lastName': lastName,
-                'email': email,
-                'boardNumber': boardNumber,
-            }; 
+            // var data = {
+            //     'action': 'update_user_profile',
+            //     'firstName': firstName,
+            //     'lastName': lastName,
+            //     'email': email,
+            //     'password': password,
+            //     'boardNumber': boardNumber,
+            // }; 
             
   
             //get attachment
@@ -54,6 +75,8 @@ jQuery(document).ready(function ($) {
             form_data.append("firstName", firstName);
             form_data.append("lastName", lastName);
             form_data.append("email", email);
+            form_data.append("nonce", nonce);
+            // form_data.append("password", password);
             form_data.append("boardNumber", boardNumber);
             //only send the attachment if it exists
             if($('.ideapush-user-profile-attachment').length){
@@ -121,7 +144,7 @@ jQuery(document).ready(function ($) {
             heightMargin: 30, // (in pixels, avoids collapsing blocks that are only slightly larger than maxHeight)
             collapsedHeight: 90
 
-        });    
+        });  
         
     }
     readMoreFunctionality();
@@ -147,13 +170,13 @@ jQuery(document).ready(function ($) {
     
     
     //indicate that the attachment has a file
-    $('body').on('change', '.ideapush-form-idea-attachment',function(e){
+    $('body').on('change', '.ideapush-form-idea-attachment, .ideapush-form-idea-image',function(e){
         
         var fileName = e.target.value.split( '\\' ).pop();
         
 //        console.log(fileName);
         
-        $('.ideapush-form-idea-attachment-label').html('<i class="fa fa-picture-o" aria-hidden="true"></i> '+fileName);
+        $(this).next().html('<i class="ideapush-icon-Image"></i> '+fileName);
         
 //        console.log($(this).val());
     });
@@ -166,7 +189,7 @@ jQuery(document).ready(function ($) {
         
 //        console.log(fileName);
         
-        $('.ideapush-user-profile-attachment-label').html('<i class="fa fa-picture-o" aria-hidden="true"></i> '+fileName);
+        $('.ideapush-user-profile-attachment-label').html('<i class="ideapush-icon-Image"></i> '+fileName);
         
 //        console.log($(this).val());
     });
@@ -177,26 +200,26 @@ jQuery(document).ready(function ($) {
 
 
   
-    
+    //we are going to depcreate this function as we no longer want to autosize things..
     function resizeHeaderSelectItems(thisObj){
 
-        var $this = thisObj;
+        // var $this = thisObj;
     
-        // create test element
-        var text = $this.find("option:selected").text();
-        var $test = $("<span>").html(text).css({
-            "font-size": $this.css("font-size"), // ensures same size text
-            "visibility": "hidden"               // prevents FOUC
-        });
+        // // create test element
+        // var text = $this.find("option:selected").text();
+        // var $test = $("<span>").html(text).css({
+        //     "font-size": $this.css("font-size"), // ensures same size text
+        //     "visibility": "hidden"               // prevents FOUC
+        // });
 
 
-        // add to parent, get width, and get out
-        $test.appendTo($this.parent());
-        var width = $test.width();
-        $test.remove();
+        // // add to parent, get width, and get out
+        // $test.appendTo($this.parent());
+        // var width = $test.width();
+        // $test.remove();
 
-        // set select width
-        $this.width(width + 30); 
+        // // set select width
+        // $this.width(width + 30); 
 
     }  
     
@@ -220,13 +243,15 @@ jQuery(document).ready(function ($) {
     //search functionality
     $('body').on('keyup change', '.ideapush-search-input',function(){
     
-//        sr.sync();
         //show all ideas
         $(".idea-item").removeClass('hidden-idea'); 
-//        sr.sync();
         
         //get value of search input and make it uppercase
         var searchInput = $(this).val().toUpperCase();
+
+        //render html
+        var renderHtmlActive = $('.ideapush-container').attr('data-render-html');
+
         
         //only do filter if the search input isn't blank
         if(searchInput !== '' && searchInput.length > 0){
@@ -271,14 +296,20 @@ jQuery(document).ready(function ($) {
                     //do title replacement
                     var titleHighlighting = new RegExp(searchInput, 'gi');
                     var replacedTitle = ideaTitle.replace(titleHighlighting, function(str) {return '<span class="search-match-found">'+str+'</span>'});
+
+                    replacedTitle = replacedTitle.replace(/<script[^>]*>([\S\s]*?)<\/script>/gmi, '');
+                    replacedTitle = replacedTitle.replace(/<\/?[^>]+(>|$)/g, '');
+
                     $(this).find('.idea-title').html(replacedTitle);
                     
                     
                     //do content replacement
-                    var contentHighlighting = new RegExp(searchInput, 'gi');
-                    var replacedContent = ideaContent.replace(contentHighlighting, function(str) {return '<span class="search-match-found">'+str+'</span>'});
-                    $(this).find('.idea-item-content').html(replacedContent);
-                    
+                    //dont do this if HTML is being rendered otherwise it will stuff thigns up
+                    if(renderHtmlActive == 'false'){
+                        var contentHighlighting = new RegExp(searchInput, 'gi');
+                        var replacedContent = ideaContent.replace(contentHighlighting, function(str) {return '<span class="search-match-found">'+str+'</span>'});
+                        $(this).find('.idea-item-content').html(replacedContent);
+                    }
                     
                     //do author replacement
                     var authorHighlighting = new RegExp(searchInput, 'gi');
@@ -344,8 +375,6 @@ jQuery(document).ready(function ($) {
 
             searchMatchesFound.contents().unwrap();
 
-//            sr.sync();
-
         }
         
         
@@ -357,9 +386,8 @@ jQuery(document).ready(function ($) {
     
     //when any of the sorting selects change re-render the ideas
     
-    $('body').on('change', '.ideapush-sort, .ideapush-status-filter, .ideapush-tags-filter',function(){
+    $('body').on('change', '.ideapush-sort, .ideapush-status-filter, .ideapush-tags-filter, .ideapush-custom-field-filter',function(){
         
-//        console.log('I am being triggered');
         commonReOrderAndReRenderingOfIdeas('');
         resizeAllHeaderSelect();
     
@@ -377,10 +405,10 @@ jQuery(document).ready(function ($) {
         //console.log(showing);
         
         //sort values
-        if(showing.length > 0){
-            var sortFilter = showing;   
-        } else {
+        if(showing == null || showing.length < 1){
             var sortFilter = $('.ideapush-sort').val();
+        } else {
+            var sortFilter = showing;    
         }
         
                 
@@ -396,11 +424,29 @@ jQuery(document).ready(function ($) {
             var tagFilter = 'all';
             var tagFilterName = 'All';     
         }
+
+        //we need to loop through custom field values also
+
+        //create initial variable which will hold all custom field data
+        var customFieldFilter = [];
+
+        if($('.ideapush-custom-field-filter').length){
+            //loop through custom fields
+            $( '.ideapush-custom-field-filter' ).each(function( index ) {
+                var selectedOption = $(this).val();
+                var filterName = $(this).attr('data');
+                //add item to array
+                customFieldFilter.push(filterName+'|'+selectedOption);
+
+            });
+        }
         
+        //turn into string list
+        customFieldFilter = customFieldFilter.join('||');
         
         
         //lets change the url query string parameters to make it easier for people to share certain filters
-        var newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?showing='+sortFilter+'&status='+statusFilter+'&tag='+tagFilterName;
+        var newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?showing='+sortFilter+'&status='+statusFilter+'&tag='+tagFilterName+'&custom='+customFieldFilter;
         
         window.history.pushState({path:newurl},'',newurl);
         
@@ -411,6 +457,7 @@ jQuery(document).ready(function ($) {
 //        console.log(statusFilter);
 //        console.log(tagFilter);
 //        console.log(boardNumber);
+    //    console.log(customFieldFilter);
         
  
         var data = {
@@ -419,6 +466,7 @@ jQuery(document).ready(function ($) {
             'sortFilter': sortFilter,
             'statusFilter': statusFilter,
             'tagFilter': tagFilter, 
+            'customFieldFilter': customFieldFilter, 
         }; 
 
         jQuery.ajax({
@@ -462,17 +510,13 @@ jQuery(document).ready(function ($) {
                 
                 
             } 
-            
-            
-            
-            
-            
+
             //call read more
             readMoreFunctionality();
 
-            
-            
- 
+            //do event
+            $('body').trigger('ideasRendered');
+
         })
         .fail(function(jqXHR, textStatus, errorThrown) {
         })
@@ -481,11 +525,13 @@ jQuery(document).ready(function ($) {
             
             
         if(!$('.idea-pagination').length){
-            sr.sync();    
+            // sr.sync();    
         }
             
             
         });
+
+        
         
     }
     
@@ -510,9 +556,11 @@ jQuery(document).ready(function ($) {
         
         var valueOfDescription = $(this).val();
         var lengthOfDescription = valueOfDescription.length;
+
+        var maxLength = parseInt($('.ideapush-form-idea-description').attr('maxlength'));
         
         //only show warning if we are getting close to the limit
-        if(lengthOfDescription>1000){
+        if(lengthOfDescription > (maxLength-1000)){
             
             $('.ideapush-form-idea-description-counter').css( "display", "block" );
             
@@ -521,7 +569,7 @@ jQuery(document).ready(function ($) {
 
             $('.counter-number').append(lengthOfDescription);
 
-            if(lengthOfDescription==2000){
+            if(lengthOfDescription == maxLength){
                 $('.ideapush-form-idea-description-counter').addClass('too-many-characters-warning');   
             } else {
                 $('.ideapush-form-idea-description-counter').removeClass('too-many-characters-warning');        
@@ -547,115 +595,131 @@ jQuery(document).ready(function ($) {
     });
     
     
-    //detect comma or enter function
-    $('.ideapush-container').on("keyup", '.ideapush-form-idea-tags-input', function (e) {
-        if (e.keyCode == 188 || e.keyCode == 13) {
-//            console.log('comma or enter clicked');
-            
-            var data = {
-                'action': 'is_person_able_to_add_tag',
-            };
 
-            jQuery.ajax({
-            url: is_person_able_to_add_tag.ajaxurl,
-            type: "POST",
-            data: data,
-            context: this,    
-            })
-            .done(function(data, textStatus, jqXHR) {
+
+    function enterNewTag(){
+        var data = {
+            'action': 'is_person_able_to_add_tag',
+        };
+
+        jQuery.ajax({
+        url: is_person_able_to_add_tag.ajaxurl,
+        type: "POST",
+        data: data,
+        context: this,    
+        })
+        .done(function(data, textStatus, jqXHR) {
 //                console.log(data);   
+            
+            if(data!=1){
+                                    
+                //get input value
+                var input = $('.ideapush-form-idea-tags-input');
+
+                //we are going to comment out the below line to crylic characters are respected
+                // var inputValue = input.val().replace(/[^a-z A-Z0-9\u0400-\u04FF]/g,'');
+                var inputValue = input.val();
                 
-                if(data!=1){
+                console.log(inputValue);
+                
+                //check for duplicate tags
+                
+                var duplicates = false;
+                
+                $( ".successful-tag" ).each(function( index ) {
                     
-//                    console.log('lets do something!'); 
+                    var existingTag = $(this).text().toUpperCase();
                     
-                    //get input value
-                    var input = $('.ideapush-form-idea-tags-input');
-                    
-                    var inputValue = input.val().replace(/[^a-zA-Z0-9 ]/g, '');
-                    
-                    
-                    //check for duplicate tags
-                    
-                    var duplicates = false;
-                    
-                    $( ".successful-tag" ).each(function( index ) {
-                        
-                        var existingTag = $(this).text().toUpperCase();
-                        
-                        if(inputValue.toUpperCase() == existingTag){
-                            duplicates = true;    
-                        }
-                        
-                    });
-
-                    
-                    
-                    if(inputValue !== '' && duplicates == false){
-                        
-                        input.before( '<span class="successful-tag">'+inputValue+'<i class="fa fa-times-circle delete-idea-tag" aria-hidden="true"></i></span>' );
-                    
-                        //clear input
-                        $('.ideapush-form-idea-tags-input').val('');   
-                        
-                        //clear suggestions
-                        if($(".suggested-tags").length){
-                            $( ".suggested-tags" ).empty();    
-                        }
-                        
-                        
+                    if(inputValue.toUpperCase() == existingTag){
+                        duplicates = true;    
                     }
                     
-                    if(duplicates == true){
-                        //display message
-                        
-                        //remove previous message
-                        $('.tag-error-message').remove();
-                        
-                        var errorMessageDuplicate = $('.ideapush-form-idea-tags').attr('dataDuplicateError');
-                        
-                        $( '.ideapush-form-idea-tags' ).before( '<p class="tag-error-message">'+errorMessageDuplicate+'</p>' );
+                });
 
-
-                        setTimeout(function() {
-                            $('.tag-error-message').slideUp();
-                        }, 3000);    
-                        
-                    }
+                
+                
+                if(inputValue !== '' && duplicates == false){
                     
-                    
-                    
-                    
-                    
-                } else {
-                    
-                    //remove previous message
-                    $('.tag-error-message').remove();
-                    
+                    input.before( '<span class="successful-tag">'+inputValue+'<i class="ideapush-icon-Delete delete-idea-tag"></i></span>' );
+                
                     //clear input
-                    $('.ideapush-form-idea-tags-input').val('');
+                    $('.ideapush-form-idea-tags-input').val('');   
                     
-                    var errorMessage = $('.ideapush-form-idea-tags').attr('dataError');
-                    
-                    //display message
-                    $( '.ideapush-form-idea-tags' ).before( '<p class="tag-error-message">'+errorMessage+'</p>' );
-                    
-                    
-                    setTimeout(function() {
-                        $('.tag-error-message').slideUp();
-                    }, 3000);
+                    //clear suggestions
+                    if($(".suggested-tags").length){
+                        $( ".suggested-tags" ).empty();    
+                    }
                     
                     
                 }
                 
-                
-            });
+                if(duplicates == true){
+                    //display message
+                    
+                    //remove previous message
+                    $('.tag-error-message').remove();
+                    
+                    var errorMessageDuplicate = $('.ideapush-form-idea-tags').attr('dataDuplicateError');
+                    
+                    $( '.ideapush-form-idea-tags' ).before( '<p class="tag-error-message">'+errorMessageDuplicate+'</p>' );
 
+
+                    setTimeout(function() {
+                        $('.tag-error-message').slideUp();
+                    }, 3000);    
+                    
+                }
+                
+                
+                
+                
+                
+            } else {
+                
+                //remove previous message
+                $('.tag-error-message').remove();
+                
+                //clear input
+                $('.ideapush-form-idea-tags-input').val('');
+                
+                var errorMessage = $('.ideapush-form-idea-tags').attr('dataError');
+                
+                //display message
+                $( '.ideapush-form-idea-tags' ).before( '<p class="tag-error-message">'+errorMessage+'</p>' );
+                
+                
+                setTimeout(function() {
+                    $('.tag-error-message').slideUp();
+                }, 3000);
+                
+                
+            }
             
             
+        }); //end done
+    }
+
+
+
+    //detect comma or enter function for tag creation
+    $('.ideapush-container').on("keyup", '.ideapush-form-idea-tags-input', function (e) {
+        if (e.keyCode == 188 || e.keyCode == 13) {
             
-        }
+            enterNewTag();        
+
+        } //end key code check
     });
+
+
+
+    //when someone leaves the tag field
+    $('.ideapush-container').on('blur', '.ideapush-form-idea-tags-input', function (event) {
+
+        enterNewTag();
+
+    });
+
+
     
    
     //remove tag
@@ -701,17 +765,23 @@ jQuery(document).ready(function ($) {
         })
         .done(function(data, textStatus, jqXHR) {
             
-            // console.log(data);
+            console.log(data);
 
             if(data == 'NOT LOGGED IN'){
 
                 //the user is not logged in
                 //prompt them to log in first before voting
 
+                var translatedFirstName = $('#create-user-form').attr('data-first');
+                var translatedLastName = $('#create-user-form').attr('data-last');
+                var translatedEmail = $('#create-user-form').attr('data-email');
+                var translatedEmailConfirm = $('#create-user-form').attr('data-email-confirm');
+                var translatedPassword = $('#create-user-form').attr('data-password');
+
                 alertify
-                .okBtn("Submit")
-                .cancelBtn("Cancel")
-                .confirm($('#dialog-login-to-vote').attr('data')+'<input style="display:none;" type="text" class="ideapush-form-middle-name-popup" placeholder="Middle name" maxlength="100" required><input style="margin-top:20px;" type="text" class="ideapush-form-first-name-popup" placeholder="First name" maxlength="100" required><input type="text" class="ideapush-form-last-name-popup" placeholder="Last name" maxlength="100" required><input type="email" class="ideapush-form-email-popup" placeholder="Email" maxlength="150" required><input type="email" class="ideapush-form-email-confirm-popup" placeholder="Confirm email" maxlength="150" required>', function (ev) {
+                .okBtn($('#ok-cancel-buttons').attr('data-submit'))
+                .cancelBtn($('#ok-cancel-buttons').attr('data-cancel'))
+                .confirm($('#dialog-login-to-vote').attr('data')+'<input style="display:none;" type="text" class="ideapush-form-middle-name-popup" placeholder="Middle name" maxlength="100" required><input style="margin-top:20px;" type="text" class="ideapush-form-first-name-popup" placeholder="'+translatedFirstName+'" maxlength="100" required><input type="text" class="ideapush-form-last-name-popup" placeholder="'+translatedLastName+'" maxlength="100" required><input type="email" class="ideapush-form-email-popup" placeholder="'+translatedEmail+'" maxlength="150" required><input type="email" class="ideapush-form-email-confirm-popup" placeholder="'+translatedEmailConfirm+'" maxlength="150" required><input type="password" class="ideapush-form-password-popup" placeholder="'+translatedPassword+'" required>', function (ev) {
 
                     //remove previous error messages
                     $('.popup-entry-error').remove();
@@ -722,9 +792,10 @@ jQuery(document).ready(function ($) {
                     var lastName = $('.alertify .ideapush-form-last-name-popup').val();
                     var email = $('.alertify .ideapush-form-email-popup').val();
                     var emailConfirm = $('.alertify .ideapush-form-email-confirm-popup').val();
+                    var password = $('.alertify .ideapush-form-password-popup').val();
                     
                     
-                    if(firstName.length > 0 && lastName.length > 0 && email.length > 0 && email == emailConfirm && email.indexOf('@') > -1 && honey.length < 1){
+                    if(password.length > 0 && firstName.length > 0 && lastName.length > 0 && email.length > 0 && email == emailConfirm && email.indexOf('@') > -1 && honey.length < 1){
                         
                         //do query
                         var data = {
@@ -732,6 +803,8 @@ jQuery(document).ready(function ($) {
                             'firstName': firstName,
                             'lastName': lastName,
                             'email': email,
+                            'password': password,
+                            'nonce': create_user.nonce
                         }; 
                         
 
@@ -769,6 +842,10 @@ jQuery(document).ready(function ($) {
 
                 alertify.alert($('#dialog-no-vote').attr('data'));
 
+            } else if(data == 'NO VOTES IN VOTE BANK'){
+
+                alertify.error($('#no-votes-in-bank').attr('data'));
+
             } else {
 
                 //example return 1|3|1|false|
@@ -785,35 +862,25 @@ jQuery(document).ready(function ($) {
                 var ideaId = $(this).parent().find('.idea-vote-number').text(scoreNow);
 
                 //lets change the icons
-
-//                    var parentVoteContainer = $(this).parent();
-
-                //fas is filled in
-                //far is line
-                //fa-thumbs-o-up
                 if(scenarioUtilised == 1 || scenarioUtilised == 2){
         
-                    $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-up').addClass('fa-thumbs-o-up');
-                    
-                    
-                    $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-down').addClass('fa-thumbs-o-down');
+                    $(this).parent().find('.vote-up-unvoted').removeClass('ideapush-icon-Up-Vote-Solid').addClass('ideapush-icon-Up-Vote');
+                    $(this).parent().find('.vote-down-unvoted').removeClass('ideapush-icon-Down-Vote-Solid').addClass('ideapush-icon-Down-Vote');
 
                 }
 
 
                 if(scenarioUtilised == 3 || scenarioUtilised == 5){
                     
-                    $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-o-up').addClass('fa-thumbs-up');
-                                                
-                    $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-down').addClass('fa-thumbs-o-down');
+                    $(this).parent().find('.vote-up-unvoted').removeClass('ideapush-icon-Up-Vote').addClass('ideapush-icon-Up-Vote-Solid');                           
+                    $(this).parent().find('.vote-down-unvoted').removeClass('ideapush-icon-Down-Vote-Solid').addClass('ideapush-icon-Down-Vote');
                 }
 
 
                 if(scenarioUtilised == 4 || scenarioUtilised == 6){
                     
-                    $(this).parent().find('.vote-up-unvoted').removeClass('fa-thumbs-up').addClass('fa-thumbs-o-up');
-                                                
-                    $(this).parent().find('.vote-down-unvoted').removeClass('fa-thumbs-o-down').addClass('fa-thumbs-down');
+                    $(this).parent().find('.vote-up-unvoted').removeClass('ideapush-icon-Up-Vote-Solid').addClass('ideapush-icon-Up-Vote');                         
+                    $(this).parent().find('.vote-down-unvoted').removeClass('ideapush-icon-Down-Vote').addClass('ideapush-icon-Down-Vote-Solid');
                 }
 
                 
@@ -926,18 +993,18 @@ jQuery(document).ready(function ($) {
     //make the search input wider
     $('body').on('focus', '.ideapush-search-input',function(){
         $(this).animate({ width: '+=30' }, 'medium');
-        $(this).next().removeClass('fa-search').addClass('fa-times');
+        $(this).next().removeClass('ideapush-icon-Search').addClass('ideapush-icon-Delete');
     })
         
     
     
     
-    $('body').on('mousedown', '.ideapush-idea-search .fa-times',function(){
+    $('body').on('mousedown', '.ideapush-idea-search .ideapush-icon-Delete',function(){
         
 //        console.log('I was clicked!!!!!!!');
         
         $(this).prev().val('');
-        $(this).removeClass('fa-times').addClass('fa-search');
+        $(this).removeClass('ideapush-icon-Delete').addClass('ideapush-icon-Search');
         
         
                 
@@ -965,7 +1032,7 @@ jQuery(document).ready(function ($) {
 //        console.log(event.target);
         
         $(this).animate({ width: '-=30' }, 'medium');
-        $(this).next().removeClass('fa-times').addClass('fa-search'); 
+        $(this).next().removeClass('ideapush-icon-Delete').addClass('ideapush-icon-Search'); 
     });
     
     
@@ -975,9 +1042,9 @@ jQuery(document).ready(function ($) {
         var inputValue = $(this).val();
         
         if(inputValue == ""){
-            $(this).next().removeClass('fa-times').addClass('fa-search');  
+            $(this).next().removeClass('ideapush-icon-Delete').addClass('ideapush-icon-Search');  
         } else {
-            $(this).next().removeClass('fa-search').addClass('fa-times');       
+            $(this).next().removeClass('ideapush-icon-Search').addClass('ideapush-icon-Delete');       
         }
 
     });
@@ -1012,6 +1079,8 @@ jQuery(document).ready(function ($) {
 
             //this seems to be stuffing things up so I need to look at this later
             resizeAllHeaderSelect();
+
+            $('body').trigger('headerRendered');
             
         })
         .fail(function(jqXHR, textStatus, errorThrown) {
@@ -1020,6 +1089,8 @@ jQuery(document).ready(function ($) {
 
             
         });
+
+        
  
     }
     
@@ -1048,6 +1119,7 @@ jQuery(document).ready(function ($) {
             $('.ideapush-container-form').empty();
             $('.ideapush-container-form').append(data);
             
+            $('body').trigger('formRendered');
      
         })
         .fail(function(jqXHR, textStatus, errorThrown) {
@@ -1063,407 +1135,484 @@ jQuery(document).ready(function ($) {
     
     //submit new idea functionality
     $('body').on('click', '.submit-new-idea',function(event){
+
         event.preventDefault();
-        
-        
-        $('.idea-publish-loading').slideDown();
-        
-        
-        
-        function standardFieldCheck(){
-            
-            var errors = 0;
-            
-            var title = $('.ideapush-form-idea-title').val();
-            // var description = $('.ideapush-form-idea-description').val();
-            
-            if(title.length < 1){
-            // if(title.length < 1 || description.length < 1){
-                errors++; 
-            }
-            
-            
-            
-            if($('.ideapush-form-first-name').length){
-                
-                var firstName = $('.ideapush-form-first-name').val();
-                var lastName = $('.ideapush-form-last-name').val();
-                var email = $('.ideapush-form-email').val();
-                
-                
-                if(firstName.length < 1 || lastName.length < 1 || email.length < 1){ 
-                    errors++;
-                }  
-            }
-            
-            return errors;
-            
-        }
-        
-        
-        
-        
-        
-        
-        function attachmentCheck(){
-            
-            var errors = 0;
-                     
-            if($('.ideapush-form-idea-attachment').length && $('.ideapush-form-idea-attachment').get(0).files.length !== 0){
-            
-                var attachment = $('.ideapush-form-idea-attachment').prop("files")[0];
 
-                var acceptedFiles = ['image/png', 'image/jpg', 'image/jpeg', 'image/gif','image/x-icon','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.ms-powerpoint','application/vnd.openxmlformats-officedocument.presentationml.presentation','	application/vnd.openxmlformats-officedocument.presentationml.slideshow','application/vnd.oasis.opendocument.text','application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','image/vnd.adobe.photoshop','audio/mpeg3','audio/wav','video/mp4','video/quicktime','video/x-ms-wmv','video/x-msvideo','video/3gpp'];
+        if($('.idea-publish-loading').css('display') == 'none'){
+
+            $('.idea-publish-loading').slideDown();
+
+            function standardFieldCheck(){
                 
-                var attachmentFileType = attachment['type'];
+                var errors = 0;
                 
-//                console.log(attachmentFileType);
+                var title = $('.ideapush-form-idea-title').val();
+                // var description = $('.ideapush-form-idea-description').val();
                 
-                var attachmentSize = attachment['size'];
-                
-                if(attachmentSize <= 5000000 && acceptedFiles.indexOf(attachmentFileType) > -1){
- 
-                } else { 
-                    errors++;    
+                if(title.length < 1){
+                // if(title.length < 1 || description.length < 1){
+                    errors++; 
                 }
-                 
-            }   
-                  
-            return errors;    
-
-        }
-        
-        
-      
-        function showErrorPopup(message){
-            alertify.error(message);
-        }
-        
-      
-        
-        
-        var allClearOfErrors = true;
-        
-        //do math and honeypot
-        if($('.ideapush-form-math-problem').length){
-            
-            
-            //get submitted value
-            var submittedMathValue = parseInt($('.ideapush-form-math-problem').val());
-            
-            //get first number
-            var firstNumber = $('.ideapush-form-math-problem').attr('data-number-one');
-            
-            //get second number
-            var secondNumber = $('.ideapush-form-math-problem').attr('data-number-two');
-            
-            //get sign
-            var sign = $('.ideapush-form-math-problem').attr('data-sign');
-            
-            //if the sign is an x make it a multiply symbol for calculation
-            if(sign == 'x'){
-                sign = '*';    
-            }
-            
-            var calculation = eval(firstNumber+sign+secondNumber); 
-            
-//            console.log(calculation);
-//            console.log(submittedMathValue);
-            
-            
-            if(submittedMathValue !== calculation){
-                allClearOfErrors = false;
-                $('.idea-publish-loading').slideUp();
-                showErrorPopup($('#dialog-math-fail').attr('data'));
                 
-            } 
+                
+                
+                if($('.ideapush-form-first-name').length){
+                    
+                    var firstName = $('.ideapush-form-first-name').val();
+                    var lastName = $('.ideapush-form-last-name').val();
+                    var email = $('.ideapush-form-email').val();
+                    var password = $('.ideapush-form-password').val();
+                    
+                    
+                    if(firstName.length < 1 || lastName.length < 1 || email.length < 1 || password.length < 1){ 
+                        errors++;
+                    }  
+                }
+                
+                return errors;
+                
+            }
             
             
-            var honeyPot = $('.ideapush-form-extended-description').val();
             
-            // console.log(honeyPot.length);
+            
+            
+            
+            function attachmentCheck(){
+                
+                var errors = 0;
+                        
+                if($('.ideapush-form-idea-attachment').length && $('.ideapush-form-idea-attachment').get(0).files.length !== 0){
+                
+                    var attachment = $('.ideapush-form-idea-attachment').prop("files")[0];
 
-            if(honeyPot.length > 0){
-                allClearOfErrors = false;
-                $('.idea-publish-loading').slideUp();
-                showErrorPopup($('#dialog-honey-fail').attr('data'));        
+                    var acceptedFiles = ['image/png', 'image/jpg', 'image/jpeg', 'image/gif','image/x-icon','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.ms-powerpoint','application/vnd.openxmlformats-officedocument.presentationml.presentation','	application/vnd.openxmlformats-officedocument.presentationml.slideshow','application/vnd.oasis.opendocument.text','application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','image/vnd.adobe.photoshop','audio/mpeg3','audio/wav','video/mp4','video/quicktime','video/x-ms-wmv','video/x-msvideo','video/3gpp'];
+                    
+                    var attachmentFileType = attachment['type'];
+                    
+    //                console.log(attachmentFileType);
+                    
+                    var attachmentSize = attachment['size'];
+                    
+                    var maxSize = parseInt($('#max-file-size').attr('data'));
+                    maxSize = maxSize * 1000000;
+
+                    if(attachmentSize <= maxSize && acceptedFiles.indexOf(attachmentFileType) > -1){
+    
+                    } else { 
+                        errors++;    
+                    }
+                    
+                }   
+                    
+                return errors;    
+
             }
 
-        }
+
+            function privacyCheck(){
+                
+                var errors = 0;
+                    
+                if($('.ideapush-form-privacy-confirmation').length){
+                    if (!$('.ideapush-form-privacy-confirmation').is(':checked')) {
+                        //the checkbox is not checked
+                        errors++;  
+                    }
+                }
+                    
+                return errors;    
+            }
+            
+            
         
-        function customFieldCheck(){
-            var errors = 0;
+            function showErrorPopup(message){
+                alertify.error(message);
+            }
+            
+        
+            
+            
+            var allClearOfErrors = true;
+            
+            //do math and honeypot
+            if($('.ideapush-form-math-problem').length){
+                
+                
+                //get submitted value
+                var submittedMathValue = parseInt($('.ideapush-form-math-problem').val());
+                
+                //get first number
+                var firstNumber = $('.ideapush-form-math-problem').attr('data-number-one');
+                
+                //get second number
+                var secondNumber = $('.ideapush-form-math-problem').attr('data-number-two');
+                
+                //get sign
+                var sign = $('.ideapush-form-math-problem').attr('data-sign');
+                
+                //if the sign is an x make it a multiply symbol for calculation
+                if(sign == 'x'){
+                    sign = '*';    
+                }
+                
+                var calculation = eval(firstNumber+sign+secondNumber); 
+                
+    //            console.log(calculation);
+    //            console.log(submittedMathValue);
+                
+                
+                if(submittedMathValue !== calculation){
+                    allClearOfErrors = false;
+                    $('.idea-publish-loading').slideUp();
+                    showErrorPopup($('#dialog-math-fail').attr('data'));
+                    
+                } 
+                
+                
+                var honeyPot = $('.ideapush-form-extended-description').val();
+                
+                // console.log(honeyPot.length);
 
-            //cycle through each custom field
-            $(".ideapush-form-custom-field").each(function() {
-
-                //only raise an error if the field is required
-                var requiredCustomField = $(this).attr('data-required');
-                var typeCustomField = $(this).attr('data-type');
-
-                if(requiredCustomField == 'yes' && typeCustomField != 'select'){
-
-                    //do input check
-                    if(typeCustomField == 'text'){
-                        if($(this).find('input').val().length < 1){
-                            errors++; 
-                        }  
-                    }    
-
-                    //do textarea check
-                    if(typeCustomField == 'textarea'){
-                        if($(this).find('textarea').val().length < 1){
-                            errors++; 
-                        }      
-                    } 
-
-                    //do radio check
-                    if(typeCustomField == 'radio' || typeCustomField == 'checkbox'){
-                        var secondaryCount = 0;
-
-                        $(this).find('input').each(function() {
-                            if($(this).is(':checked')){
-                                secondaryCount++;   
-                            }
-                        });   
-                        
-                        if(secondaryCount == 0){
-                            errors++;     
-                        }
-                    } 
-
+                if(honeyPot.length > 0){
+                    allClearOfErrors = false;
+                    $('.idea-publish-loading').slideUp();
+                    showErrorPopup($('#dialog-honey-fail').attr('data'));        
                 }
 
-            });    
-
-            return errors;
-        }
-
-
-
-        //do custom field check
-        //only do field check if there are custom fields
-        if($('.ideapush-form-custom-field').length){
-            if(customFieldCheck()>0){
-                allClearOfErrors = false;
-                $('.idea-publish-loading').slideUp();
-                showErrorPopup($('#dialog-file-fail').attr('data'));     
             }
-        }
             
-
-        //do file check
-        if(standardFieldCheck()>0){
-            allClearOfErrors = false;
-            $('.idea-publish-loading').slideUp();
-            showErrorPopup($('#dialog-file-fail').attr('data'));     
-        }
-        
-        //do attachment check
-        if(attachmentCheck()>0){
-            allClearOfErrors = false;
-            $('.idea-publish-loading').slideUp();
-            showErrorPopup($('#dialog-attachment-fail').attr('data'));     
-        }
-        
-        
-        
-
-        
-        if(allClearOfErrors == true){
-
-            //get inputs
-            var title = $('.ideapush-form-idea-title').val();
-            var description = $('.ideapush-form-idea-description').val();
-            
-            //get logged out fields
-            if($('.ideapush-form-first-name').length){
-                var firstName = $('.ideapush-form-first-name').val();
-                var lastName = $('.ideapush-form-last-name').val();
-                var email = $('.ideapush-form-email').val();    
-            } else {
-                var firstName = 'LOGGED-IN';
-                var lastName = 'LOGGED-IN';
-                var email = 'LOGGED-IN';  
-            }
-                        
-            //get tags
-            
-            var tags = '';
-            
-            $( ".successful-tag" ).each(function( index ) {
-                
-                tags += $(this).text()+',';
-                
-            });
-            
-            
-
-            //get board number
-            var boardNumber = $('.ideapush-container').attr('data');
-            
-            //get attachment
-            if($('.ideapush-form-idea-attachment').length){
-                var attachment = $('.ideapush-form-idea-attachment').prop("files")[0];    
-            }
-
-            
-            
-            var form_data = new FormData();
-            form_data.append("action", 'create_idea');
-            form_data.append("boardNumber", boardNumber); 
-            form_data.append("title", title);
-            form_data.append("description", description);
-            form_data.append("firstName", firstName);
-            form_data.append("lastName", lastName);
-            form_data.append("email", email);
-            form_data.append("tags", tags);
-            //only send the attachment if it exists
-            if($('.ideapush-form-idea-attachment').length){
-                form_data.append("attachment", attachment);
-            }
-
-            //add custom fields to formdata
-            //only do if custom fields exist
-            if($('.ideapush-form-custom-field').length){
-                //append custom fields
-                var customFieldData = '';
+            function customFieldCheck(){
+                var errors = 0;
 
                 //cycle through each custom field
                 $(".ideapush-form-custom-field").each(function() {
 
-                    //we only want to add the field if there is a value
-                    //this means for text, textarea, checkbox and radio we may not be sending anything
+                    //only raise an error if the field is required
+                    var requiredCustomField = $(this).attr('data-required');
+                    var typeCustomField = $(this).attr('data-type');
 
-                    //do input
-                    if($(this).attr('data-type') == 'text' || $(this).attr('data-type') == 'video'){
-                        if($(this).find('input').val().length>0){
-                            customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+$(this).find('input').val();   
+                    if(requiredCustomField == 'yes' && typeCustomField != 'select'){
 
-                        }
-                    }
+                        //do input check
+                        if(
+                            typeCustomField == 'text' || 
+                            typeCustomField == 'video' || 
+                            typeCustomField == 'website' ||
+                            typeCustomField == 'date' ||
+                            typeCustomField == 'image'
+                        ){
+                            if($(this).find('input').val().length < 1){
+                                errors++; 
+                            }  
+                        }    
 
-                    //do textarea
-                    if($(this).attr('data-type') == 'textarea'){
-                        if($(this).find('textarea').val().length>0){
-                            customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+$(this).find('textarea').val();   
-                        }
-                    }
+                        //do textarea check
+                        if(typeCustomField == 'textarea'){
+                            if($(this).find('textarea').val().length < 1){
+                                errors++; 
+                            }      
+                        } 
 
-                    //do select
-                    if($(this).attr('data-type') == 'select'){
-                        customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+$(this).find('select option:selected').text();   
-                    }
+                        //do radio check
+                        if(typeCustomField == 'radio' || typeCustomField == 'checkbox'){
+                            var secondaryCount = 0;
 
-                    //do radio
-                    //do checkbox
-                    if($(this).attr('data-type') == 'radio' || $(this).attr('data-type') == 'checkbox'){
-
-                        var valueBuilder = '';
-
-                        $(this).find('input').each(function() {
-                            if($(this).is(':checked')){
-                                valueBuilder += $(this).val()+', ';
+                            $(this).find('input').each(function() {
+                                if($(this).is(':checked')){
+                                    secondaryCount++;   
+                                }
+                            });   
+                            
+                            if(secondaryCount == 0){
+                                errors++;     
                             }
-                        });   
-
-                        //remove any final commas from value builder
-                        valueBuilder = valueBuilder.replace(/,\s*$/, "");
-
-                        customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+valueBuilder;
+                        } 
 
                     }
+
+                    //also do check for urls
+                    if(typeCustomField == 'website'){
+                        if(!isValidURL($(this).find('input').val()) && $(this).find('input').val().length > 0){
+                            errors++;
+                        }
+                    }
+
 
                 });    
+
+                return errors;
+            }
+
+
+
+            //do custom field check
+            //only do field check if there are custom fields
+            if($('.ideapush-form-custom-field').length){
+                if(customFieldCheck()>0){
+                    allClearOfErrors = false;
+                    $('.idea-publish-loading').slideUp();
+                    showErrorPopup($('#dialog-file-fail').attr('data'));     
+                }
+            }
                 
-                //what we need is the name of the custom field and the value(s)
-                form_data.append("customFields", customFieldData);
 
-            } else {
-                form_data.append("customFields", '');    
-            }    
-        
-            // console.log(customFieldData);
-
-            //do query
-            jQuery.ajax({
-            url: create_idea.ajaxurl,
-            type: "POST",
-            data: form_data,     
-            context: this,
-            processData: false,
-            contentType: false,
-            cache: false,
-            })
-            .done(function(data, textStatus, jqXHR) {
-
-                // console.log(data);
-                
-                //hide loading
+            //do file check
+            if(standardFieldCheck()>0){
+                allClearOfErrors = false;
                 $('.idea-publish-loading').slideUp();
+                showErrorPopup($('#dialog-file-fail').attr('data'));     
+            }
+            
+            //do attachment check
+            if(attachmentCheck()>0){
+                allClearOfErrors = false;
+                $('.idea-publish-loading').slideUp();
+                showErrorPopup($('#dialog-attachment-fail').attr('data'));     
+            }
+
+            //privacy check
+            if(privacyCheck()>0){
+                allClearOfErrors = false;
+                $('.idea-publish-loading').slideUp();
+                showErrorPopup($('#dialog-privacy-fail').attr('data'));     
+            }
+            
+            
+            
+
+            
+            if(allClearOfErrors == true){
+
+                //get inputs
+                var title = $('.ideapush-form-idea-title').val();
+                var description = $('.ideapush-form-idea-description').val();
                 
-                if(data == 'FAILURE'){
-                        
-                    //the person is not allowed to create an idea or idea creation has been disabled so show a popup
-
-                    alertify.error($('#dialog-no-idea').attr('data'));
-
-                } else if(data == 'DUPLICATE'){
-
-                    //the person already has an account
-                    alertify.error($('#dialog-existing-account').attr('data'));
-
+                //get logged out fields
+                if($('.ideapush-form-first-name').length){
+                    var firstName = $('.ideapush-form-first-name').val();
+                    var lastName = $('.ideapush-form-last-name').val();
+                    var email = $('.ideapush-form-email').val();   
+                    var password = $('.ideapush-form-password').val();    
                 } else {
+                    var firstName = 'LOGGED-IN';
+                    var lastName = 'LOGGED-IN';
+                    var email = 'LOGGED-IN';  
+                    var password = 'LOGGED-IN';  
+                }
+                            
+                //get tags
+                
+                var tags = '';
+                
+                $( ".successful-tag" ).each(function( index ) {
                     
-                    var returnedData = data.split('|');
-                    var holdIdeas = returnedData[0];
-                    var userID = returnedData[1];
-    //                console.log(data);
+                    tags += $(this).text()+',';
+                    
+                });
+                
+                
 
-                    //first re-render the header that way it doesn't interfere with the change that will happen
-
-                    if(holdIdeas !== 'Yes'){
-                        //we are going to show the my ideas after an idea has been published so the person can see it
-                        //console.log(userID);
-                        
-                        commonReOrderAndReRenderingOfIdeas(userID);
-                        reRenderHeader(userID);
-
-                    }
-
-                    reRenderForm();
-
-
-                    if(holdIdeas == 'Yes'){
-                        var message = $('#dialog-idea-reviewed').attr('data');    
-                    } else {
-                        var message = $('#dialog-idea-published').attr('data');
-                    }
-
-
-                    $(document).one("ajaxStop", function() {
-                        alertify.alert(message);
-                    });
-     
+                //get board number
+                var boardNumber = $('.ideapush-container').attr('data');
+                
+                //get attachment
+                if($('.ideapush-form-idea-attachment').length){
+                    var attachment = $('.ideapush-form-idea-attachment').prop("files")[0];    
                 }
 
-            })
-            .fail(function(jqXHR, textStatus, errorThrown) {
-            })
-            .always(function() {
-            });
+                
+                
+                var form_data = new FormData();
+                form_data.append("action", 'create_idea');
+                form_data.append("boardNumber", boardNumber); 
+                form_data.append("title", title);
+                form_data.append("description", description);
+                form_data.append("firstName", firstName);
+                form_data.append("lastName", lastName);
+                form_data.append("email", email);
+                form_data.append("password", password);
+                form_data.append("tags", tags);
+                //only send the attachment if it exists
+                if($('.ideapush-form-idea-attachment').length){
+                    form_data.append("attachment", attachment);
+                }
+
+                //add custom fields to formdata
+                //only do if custom fields exist
+                if($('.ideapush-form-custom-field').length){
+                    //append custom fields
+                    var customFieldData = '';
+                    var customImageData = '';
+
+                    //cycle through each custom field
+                    $(".ideapush-form-custom-field").each(function() {
+
+                        //we only want to add the field if there is a value
+                        //this means for text, textarea, checkbox and radio we may not be sending anything
+
+                        //do input
+                        if(
+                        $(this).attr('data-type') == 'text' || 
+                        $(this).attr('data-type') == 'video' || 
+                        $(this).attr('data-type') == 'website' ||
+                        $(this).attr('data-type') == 'date'
+                        ){
+                            if($(this).find('input').val().length>0){
+                                customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+$(this).find('input').val();   
+
+                            }
+                        }
+
+                        //do textarea
+                        if($(this).attr('data-type') == 'textarea'){
+                            if($(this).find('textarea').val().length>0){
+                                customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+$(this).find('textarea').val();   
+                            }
+                        }
+
+                        //do select
+                        if($(this).attr('data-type') == 'select'){
+                            customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+$(this).find('select option:selected').text();   
+                        }
+
+                        //do radio
+                        //do checkbox
+                        if($(this).attr('data-type') == 'radio' || $(this).attr('data-type') == 'checkbox'){
+
+                            var valueBuilder = '';
+
+                            $(this).find('input').each(function() {
+                                if($(this).is(':checked')){
+                                    valueBuilder += $(this).val()+', ';
+                                }
+                            });   
+
+                            //remove any final commas from value builder
+                            valueBuilder = valueBuilder.replace(/,\s*$/, "");
+
+                            customFieldData += '||||'+$(this).attr('data-field-name')+'|||'+valueBuilder;
+
+                        }
+
+                        //do image
+                        if($(this).attr('data-type') == 'image'){
+                            if($(this).find('input').val().length>0){
+                                var imageData = $(this).find('input').prop("files")[0];
+                                
+                                //we need to make the field name more standard
+                                var imageName = $(this).attr('data-field-name').replace(/\s+/g, '-').toLowerCase();
+
+                                
+                                // form_data.append($(this).attr('data-field-name'), imageData);
+                                form_data.append(imageName, imageData);
+                                customImageData += '||||'+$(this).attr('data-field-name');
+                            }
+                        }
+
+
+
+                    });    
+                    
+                    //what we need is the name of the custom field and the value(s)
+                    form_data.append("customFields", customFieldData);
+                    form_data.append("customImageFields", customImageData);
+
+                } else {
+                    form_data.append("customFields", '');    
+                }    
             
-            
-            
-            
-            
-            
-            
-  
-        } //end of error check
+                // console.log(customFieldData);
+
+                //do query
+                jQuery.ajax({
+                url: create_idea.ajaxurl,
+                type: "POST",
+                data: form_data,     
+                context: this,
+                processData: false,
+                contentType: false,
+                cache: false,
+                })
+                .done(function(data, textStatus, jqXHR) {
+
+                    // console.log(data);
+                    
+                    //hide loading
+                    $('.idea-publish-loading').slideUp();
+                    
+                    if(data == 'FAILURE'){
+                            
+                        //the person is not allowed to create an idea or idea creation has been disabled so show a popup
+
+                        alertify.error($('#dialog-no-idea').attr('data'));
+
+                    } else if(data == 'DUPLICATE'){
+
+                        //the person already has an account
+                        alertify.error($('#dialog-existing-account').attr('data'));
+
+                    } else {
+                        
+                        var returnedData = data.split('|');
+                        var holdIdeas = returnedData[0];
+                        var userID = returnedData[1];
+        //                console.log(data);
+
+                        //first re-render the header that way it doesn't interfere with the change that will happen
+
+                        if(holdIdeas !== 'Yes'){
+                            //we are going to show the my ideas after an idea has been published so the person can see it
+                            //console.log(userID);
+                            
+                            commonReOrderAndReRenderingOfIdeas(userID);
+                            reRenderHeader(userID);
+
+                        }
+
+                        reRenderForm();
+
+
+                        if(holdIdeas == 'Yes'){
+                            var message = $('#dialog-idea-reviewed').attr('data');    
+                        } else {
+                            var message = $('#dialog-idea-published').attr('data');
+                        }
+
+
+                        $(document).one("ajaxStop", function() {
+                            alertify.alert(message);
+                        });
+        
+                    }
+
+                    
+
+                })
+                .fail(function(jqXHR, textStatus, errorThrown) {
+                })
+                .always(function() {
+                });
+                
+                
+                
+                
+                
+                
+                
+    
+            } //end of error check
+        }
 
     }); //end create idea function
     
+    
+
+
+
+
+
+
     
     
     $('.ideapush-container').on("click", ".idea-item-delete", function (event) {
@@ -1474,8 +1623,8 @@ jQuery(document).ready(function ($) {
         var ideaId = $('.idea-item-delete').attr('data');  
     
         alertify
-        .okBtn("Yes")
-        .cancelBtn("No")
+        .okBtn($('#ok-cancel-buttons').attr('data-yes'))
+        .cancelBtn($('#ok-cancel-buttons').attr('data-no'))
         .confirm($('#dialog-idea-delete').attr('data'), function (ev) {
 
             //do query
@@ -1768,9 +1917,7 @@ jQuery(document).ready(function ($) {
         
         
     }
-    
-
 
     
-    
+
 });

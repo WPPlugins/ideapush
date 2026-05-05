@@ -35,8 +35,6 @@ function idea_push_shortcode_replacement($ideaId,$setting,$voterId){
     $postContent = htmlentities(strip_tags(get_post_field('post_content',$ideaId,'raw'))); 
     
     
-    
-    
     // 1. replace the title
     $setting = str_replace('[Idea Title]',get_the_title($ideaId),$setting); 
     
@@ -75,6 +73,38 @@ function idea_push_shortcode_replacement($ideaId,$setting,$voterId){
     // 9. replace the edit link
     $setting = str_replace('[Idea Edit Link]',get_admin_url().'post.php?post='.$ideaId.'&action=edit',$setting);
     
+    //do custom fields
+    //do custom field replacement
+    $find = '[ideapush-custom-field-';
+    $last_position = 0;
+    $matches = array();
+
+
+    while (($last_position = strpos($setting, $find, $last_position))!== false) {
+        $matches[] = $last_position;
+        $last_position = $last_position + strlen($find);
+    }
+
+    $replacement_array = array();
+
+    foreach ($matches as $match) {
+        
+        $next_end_bracket = strpos( $setting , ']', $match);
+            
+        $meta_name = substr ( $setting ,$match + strlen($find), $next_end_bracket - ($match + strlen($find)) );
+        
+        $meta_name = 'ideapush-custom-field-'.$meta_name;
+
+        $meta_value = get_post_meta($ideaId, $meta_name, true);
+
+        $replacement_array['['.$meta_name.']'] = $meta_value;
+        
+    }
+    
+    //loop through array
+    foreach($replacement_array as $key => $value){
+        $setting = str_replace($key,$value,$setting);    
+    }
 
     return $setting;
     
@@ -112,6 +142,8 @@ function idea_push_sanitization_validation($data,$type){
         $data = sanitize_text_field($data);  
     } elseif($type == 'boardname'){
         $data = sanitize_text_field($data);    
+    } elseif($type == 'textarea'){
+        $data = sanitize_textarea_field($data); 
     } else { 
     }
     
@@ -367,41 +399,23 @@ function idea_push_get_user_avatar($userId){
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
 //gets board id from post id
 function idea_push_get_board_id_from_post_id($postId){
     
     
     $getTerms = get_the_terms($postId,'boards');
-    
-    foreach($getTerms as $term) {
-        $boardId = $term->term_id;    
+
+    if($getTerms == false){
+        return false;
+    } else {
+        foreach($getTerms as $term) {
+            $boardId = $term->term_id;    
+        }
+        
+        return $boardId;
     }
-    
-    return $boardId;
-    
+
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -415,9 +429,27 @@ function idea_push_header_render(){
     if($boardNumber == false){
         wp_die();      
     }
-    
-    
-    echo idea_push_header_render_output($boardNumber,$showing); 
+
+    $individualBoardSetting = idea_push_get_board_settings($boardNumber);
+    $defaultStatusSetting = $individualBoardSetting[29];
+
+
+    //get status and tag from query string
+    if(isset($_GET['status'])){
+        $defaultStatus = sanitize_text_field($_GET['status']);
+    } elseif(isset($defaultStatusSetting) && strlen($defaultStatusSetting)>0){
+
+        $defaultStatusSetting = strtolower($defaultStatusSetting);
+        $defaultStatusSetting = str_replace(" ", "-", $defaultStatusSetting);
+        $defaultStatus = $defaultStatusSetting; 
+
+    } else {
+        $defaultStatus = 'open';    
+    }
+
+    $defaultTag = 'all';    
+   
+    echo idea_push_header_render_output($boardNumber,$showing,$defaultStatus,$defaultTag,''); //we are going to pass in an empty string for custom fields parameter
     wp_die();
 }
 
@@ -444,10 +476,15 @@ function idea_push_form_render(){
     if($ideapush_is_pro == 'YES'){
 
         $individualBoardSetting = idea_push_get_board_settings($boardNumber);
-        $hideLeaderboard = $individualBoardSetting[26];  
+        $hideLeaderboard = $individualBoardSetting[26];
+        $hideCommentsWidget = $individualBoardSetting[31];  
 
         if($hideLeaderboard !== 'Yes'){
             $returnData .= idea_push_leader_board_render_output($boardNumber); 
+        }
+
+        if($hideCommentsWidget !== 'Yes'){
+            $returnData .= idea_push_comments_widget_render_output($boardNumber); 
         }
 
     }
@@ -503,14 +540,21 @@ function idea_push_is_user_admin($userId){
     
     $user = get_user_by('id', $userId);
     
-    $userRoles = $user->roles;   
+    if($user){
+        $userRoles = $user->roles;   
     
-    if(in_array('administrator',$userRoles)){     
-        return true;
+        if(is_array($userRoles)){
+            if(in_array('administrator',$userRoles)){     
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
     } else {
         return false;
     }
-
 }
 
 
@@ -562,10 +606,14 @@ function idea_push_get_user_name($userId){
     } else {
         $userObject = get_user_by('id',$userId); 
         
-        $returnName = $userObject->first_name;
+        if($userObject){
+            $returnName = $userObject->first_name;
 
-        if(strlen($returnName)<1){
-            $returnName = $userObject->display_name;
+            if(strlen($returnName)<1){
+                $returnName = $userObject->display_name;
+            }
+        } else {
+            $returnName = ''; 
         }
 
         return $returnName; 
@@ -588,6 +636,11 @@ function idea_push_get_user_author_page($userId){
 }
 
 function idea_push_check_default_showing($optionValue,$defaultShowing){
+
+    if(is_int($optionValue)){
+        $optionValue = 'my';
+    }
+    
     if($optionValue == $defaultShowing){
         return 'selected="selected"';
     } else {
@@ -663,6 +716,122 @@ function idea_push_delete_plugin_updates_transient() {
 
 }
 add_action( 'wp_ajax_idea_push_delete_plugin_updates_transient', 'idea_push_delete_plugin_updates_transient' );
+
+function idea_push_get_tags($boardId){
+
+    $args = array(
+        'post_type' => 'idea',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'tax_query' => array(
+            array(
+                'taxonomy' => 'boards',
+                'field'    => 'term_id',
+                'terms'    => array($boardId)
+            ),
+        )
+    );
+
+    $ideaPosts = get_posts($args);
+
+    $ideaPostsIds = wp_list_pluck($ideaPosts,'ID');
+
+    $ideaPostsFilter = wp_get_object_terms($ideaPostsIds, 'tags');
+
+    return $ideaPostsFilter;
+}
+
+
+
+function idea_push_output_styles(){
+
+    //get options
+    $options = get_option('idea_push_settings');
+
+    $html = '';
+
+    $primaryColor = esc_html($options['idea_push_primary_link_colour']);
+
+    //lets output some css
+    $html .= '<style>
+
+    .ideapush-container i, .ideapush-container a, .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover, .ideapush-dialog .close-button, .ideapush-dialog-image .close-button, .idea-page-number.active,.idea-page-number:hover
+    {color: '.$primaryColor.';}
+
+
+    .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover, .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus, .ideapush-dialog .close-button, .ideapush-dialog-image .close-button, .idea-page-number.active,.idea-page-number:hover, .ideapush-container .challenge-message-box, .ideapush-container .vote-bank-message-box
+    {border-color: '.$primaryColor.';}
+
+    .submit-new-idea,.submit-new-idea:hover,.submit-new-idea:focus, .update-user-profile,.update-user-profile:hover,.update-user-profile:focus, .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus, .admin-star-outer,.admin-star-outer-large, .create-idea-form-reveal,.create-idea-form-reveal:hover,.create-idea-form-reveal:focus, .ideapush-container .challenge-message-box,
+    .ideapush-container .vote-bank-message-box, .submit-new-comment,.submit-new-comment:hover,.submit-new-comment:focus
+    {background-color: '.$primaryColor.';}
+
+    .alertify .cancel
+    {color: '.$primaryColor.' !important;}
+
+    .alertify .ok, .alertify .cancel
+    {border-color: '.$primaryColor.' !important;}
+
+    .alertify .ok
+    {background-color: '.$primaryColor.' !important;}
+
+
+    </style>';
+
+
+    return $html;
+
+}
+
+function randonNumberBetweenOneAndTen(){
+    return rand(1,10);     
+}
+
+function randomSigngenerator(){
+    
+    $randomNumber = rand(1,3);   
+    
+    if($randomNumber==1){
+        return "+"; 
+    }
+    
+    if($randomNumber==2){
+        return "-"; 
+    }
+    
+    if($randomNumber==3){
+        return "x"; 
+    }
+    
+}
+
+
+
+//function to help translate status names
+function idea_push_translate_status($status){
+
+    $options = get_option('idea_push_settings');
+
+    $option_status = strtolower($status);
+    $option_status = str_replace('-','_',$option_status);
+    $option_status = str_replace(' ','_',$option_status);
+
+    $option = 'idea_push_change_'.$option_status.'_status';
+
+    if(is_array($options)){
+        if(array_key_exists($option,$options)){
+
+            $translated_option = $options[$option];
+
+            if(strlen($translated_option)>0){
+                $status = $translated_option;
+            }
+        }
+    }
+
+    return $status;
+  
+}
 
 
 ?>

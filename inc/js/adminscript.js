@@ -1,6 +1,18 @@
 jQuery(document).ready(function ($) {
     
+    function activateTooltips(){
+        //enable tooltips on settings
+        tippy('#board-settings label',{
+            interactive: true,
+            arrow: true,
+            arrowType: 'sharp',
+        });
+    }
+    activateTooltips();
     
+
+    //make board sortable
+    $( "#board-settings" ).sortable();
     
     //make cloning remember select values
     (function (original) {
@@ -258,11 +270,14 @@ jQuery(document).ready(function ($) {
         
         var boardName = $('#idea_push_create_board').val();
         
+        var nonce = $(this).attr('data-nonce');
+        
         if(boardName.length>0){
         
             var data = {
                 'action': 'add_taxonomy_item',
                 'boardName': boardName,
+                'nonce': nonce,
             };
 
             jQuery.post(ajaxurl, data, function (response) {
@@ -281,9 +296,7 @@ jQuery(document).ready(function ($) {
                     
                     $('<div class="notice notice-warning"><p>Please upgrade to <a href="https://northernbeacheswebsites.com.au/ideapush" target="_blank">Pro</a> to create multiple boards. If you have already purchased the pro version, please activate the plugin by entering your details in the <a class="open-tab" href="#ideapush_pro">Licence Activation</a> tab.</p></div>').insertAfter('#idea_push_create_board_button');
                     
-                    
-                    
-                    
+
                     setTimeout(function() {
                         $('.notice-warning').slideUp();
                     }, 7000);
@@ -296,24 +309,20 @@ jQuery(document).ready(function ($) {
                         $('.notice-success').slideUp();
                     }, 7000);
                     
+                    //zero out existing setting
                     $('#idea_push_create_board').val('');
-                    
-                    //get todays date in YYYY-MM-DD
-                    var currentDate = new Date().toISOString().slice(0,10);
-                    var currentTime = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-                    
-                    //console.log(currentTime);
-                    
-                    
+                               
                     //lets push the line item into the ul
-                    $( "#board-settings" ).append( createBoardSettingLineItem(response,boardName,100,'Yes','Yes','Yes','Yes','Yes','Yes','No','No','-1','-1','No','Everyone','-1','No','Most Votes',currentDate,currentTime,'Create as many ideas by [expiry] ([expiry-countdown]) and win.','The winner is [winner-name] with [win-number]','Global','Default','Board','No','No','No'));
-                    
-                    //hide and show challenge fields
-                    hideAndShowChallengeFields();
-                    
+                    $( "#board-settings" ).append(response);
+
+                    //activate tooltips
+                    activateTooltips();
+
+                    //run dependency check to hide neccessary fields
+                    doFieldDependcies();
+
                     //run the presave routine
                     runBoardSaveRoutine();
-
 
                     //lets also save the settings
                     $('#ideapush_settings_form').ajaxSubmit({
@@ -332,10 +341,7 @@ jQuery(document).ready(function ($) {
 
                     return false; 
                     
-                    
-         
-                    
-                    
+
                     
                 }
                 
@@ -348,287 +354,7 @@ jQuery(document).ready(function ($) {
     
     
     
-    
-    
-    
-    
-    
-    
-    
-    
-    function createBoardSettingLineItem(termId,boardName,voteThreshold,holdIdeas,comments,tags,attachments,boardTitle,voteTarget,guestAccess,downVoting,maxVotes,maxIdeas,hideFromSearch,showTo,pagination,enableChallenge,challengeVictory,challengeDate,challengeTime,challengeMessage,challengeVictoryMessage,tagScope,fieldSettings,ideaScope,userIdeaEditDelete,hideLeaderboard,enableMultiIp){
-        
-        function selectElement(defaultValue,selectClass,values){
-            
-            var selectOption = '<td><select class="'+selectClass+'" style="width:150px;">';
-            
-            
-            //cycle through provided options
-            
-            for(i=0; i<values.length; i++){
 
-                if(defaultValue == values[i]){
-                    selectOption += '<option value="'+values[i]+'" selected="selected">'+values[i]+'</option>';      
-                } else {
-                    selectOption += '<option value="'+values[i]+'">'+values[i]+'</option>';      
-                }
-                   
-            }
-            
-
-            selectOption += '</select></td>';
-            
-            return selectOption  
-        }
-        
-        
-        var listItem = '<li data="'+termId+'">';
-        
-            listItem += '<table>';    
-        
-        
-                //board name
-                listItem += '<tr class="board-name">';
-                listItem += '<td><label>Board Name</label></td>';
-                listItem += '<td><input type="text" class="regular-text board-name-input" style="width: 150px;" value="'+boardName+'"></td>';
-                listItem += '</tr>';
-
-                //vote threshold
-                listItem += '<tr class="vote-threshold">';
-                listItem += '<td><label>Vote Threshold</label></td>';    
-                listItem += '<td><input type="number" min="0" class="regular-text vote-threshold-input" style="width: 150px;" value="'+voteThreshold+'"></td>';
-                listItem += '</tr>';    
-
-                //hold ideas
-                listItem += '<tr class="hold-ideas">';
-                listItem += '<td><label>Hold Ideas</label></td>';
-                listItem += selectElement(holdIdeas,'hold-ideas-select',['Yes','No']);    
-                listItem += '</tr>';    
-
-                //comments
-                listItem += '<tr class="comments">';
-                listItem += '<td><label>Show Comments</label></td>';
-                listItem += selectElement(comments,'comments-select',['Yes','No']);
-                listItem += '</tr>';
-
-                //tags
-                listItem += '<tr class="tags">';
-                listItem += '<td><label>Show Tags</label></td>';
-                listItem += selectElement(tags,'tags-select',['Yes','No']);
-                listItem += '</tr>';
-
-                //attachments
-                listItem += '<tr class="attachments">';
-                listItem += '<td><label>Show Attachments</label></td>';
-                listItem += selectElement(attachments,'attachments-select',['Yes','No']);
-                listItem += '</tr>';
-
-                //show board title
-                listItem += '<tr class="board-title">';
-                listItem += '<td><label>Show Board Title</label></td>';
-                listItem += selectElement(boardTitle,'board-title-select',['Yes','No']);
-                listItem += '</tr>';
-        
-                //show vote target
-                listItem += '<tr class="vote-target">';
-                listItem += '<td><label>Show Vote Target</label></td>';
-                listItem += selectElement(voteTarget,'vote-target-select',['Yes','No']);
-                listItem += '</tr>';
-        
-                //enable guess access
-                listItem += '<tr class="guest-access">';
-                listItem += '<td><label>Guest Votes/Ideas</label></td>';
-                listItem += selectElement(guestAccess,'guest-access-select',['Yes','No']);
-                listItem += '</tr>';
-        
-                //enable down voting
-                listItem += '<tr class="down-voting">';
-                listItem += '<td><label>Enable Down Voting</label></td>';
-                listItem += selectElement(downVoting,'down-voting-select',['Yes','No']);
-                listItem += '</tr>';
-        
-                //max votes per a day
-                listItem += '<tr class="max-votes">';
-                listItem += '<td><label>Max Votes Per Day</label></td>';    
-                listItem += '<td><input type="number" min="-1" class="regular-text max-votes-input" style="width: 150px;" value="'+maxVotes+'"></td>';
-                listItem += '</tr>'; 
-        
-                //max ideas per a day
-                listItem += '<tr class="max-ideas">';
-                listItem += '<td><label>Max Ideas Per Day</label></td>';    
-                listItem += '<td><input type="number" min="-1" class="regular-text max-ideas-input" style="width: 150px;" value="'+maxIdeas+'"></td>';
-                listItem += '</tr>'; 
-                
-                //sitewide search
-                listItem += '<tr class="hide-from-search">';
-                listItem += '<td><label>Hide From Search</label></td>';
-                listItem += selectElement(hideFromSearch,'hide-from-search-select',['Yes','No']);
-                listItem += '</tr>';
-                
-                //showTo
-                //show only to   
-                //get user roles
-                var userRoles = $('#idea-push-user-roles').attr('data');
-        
-                var userRolesToArray = userRoles.split('||');
-        
-                
-                
-                listItem += '<tr class="show-board-to">';
-                listItem += '<td><label>Show Board To</label></td>';
-                listItem += '<td><select style="width:150px;" class="show-board-to-select">';
-        
-                if(showTo == 'Everyone'){
-                    listItem += '<option value="Everyone" selected="selected">Everyone</option>';    
-                } else {
-                    listItem += '<option value="Everyone">Everyone</option>';       
-                }
-                        
-        
-                for (var i = 0; i < userRolesToArray.length; i++) {
-                    
-                    
-                    var userRoleArray = userRolesToArray[i];
-                    var userRoleArrayFurtherSplit = userRoleArray.split('|');
-                    
-                    if(userRoleArray.length > 0){
-                        
-                        if(showTo == userRoleArrayFurtherSplit[0]){
-                            listItem += '<option value="'+userRoleArrayFurtherSplit[0]+'" selected="selected">'+userRoleArrayFurtherSplit[1]+'</option>';    
-                        } else {
-                            listItem += '<option value="'+userRoleArrayFurtherSplit[0]+'">'+userRoleArrayFurtherSplit[1]+'</option>';    
-                        }
-                            
-                            
-                    }
- 
-                }
-        
-                listItem += '</select></td>';
-                listItem += '</tr>';
-                
-        
-        
-        
-                //pagination
-                listItem += '<tr class="pagination">';
-                listItem += '<td><label>Pagination Number</label></td>'; 
-        
-                //set initial value if unset
-                if(pagination == null){ 
-                    pagination = -1;    
-                }
-        
-                listItem += '<td><input type="number" min="-1" max="200" class="regular-text pagination-input" style="width: 150px;" value="'+pagination+'"></td>';
-                listItem += '</tr>'; 
-            
-
-               
-                if($('#is-pro-check').hasClass('fa-unlock')){
-                    
-                    //enable challenge
-                    listItem += '<tr class="enable-challenge">';
-                    listItem += '<td><label>Enable Challenge</label></td>';
-                    listItem += selectElement(enableChallenge,'enable-challenge-select',['No','Yes']);
-                    listItem += '</tr>';
-
-
-                    //challenge victory
-                    listItem += '<tr class="challenge-victory challenge-field">';
-                    listItem += '<td><label>Challenge Victory</label></td>';
-                    listItem += selectElement(challengeVictory,'challenge-victory-select',['Most Votes','Most Ideas','Popular Idea']);
-                    listItem += '</tr>';
-
-
-                    //challenge date
-                    listItem += '<tr class="challenge-date challenge-field">';
-                    listItem += '<td><label>Challenge Date</label></td>';
-                    listItem += '<td><input type="date" class="regular-text challenge-date-input" style="width: 150px;" value="'+challengeDate+'"></td>';
-                    listItem += '</tr>';
-
-                    //challenge time
-                    listItem += '<tr class="challenge-time challenge-field">';
-                    listItem += '<td><label>Challenge Time</label></td>';
-                    listItem += '<td><input type="time" class="regular-text challenge-time-input" style="width: 150px;" value="'+challengeTime+'"></td>';
-                    listItem += '</tr>';  
-                    
-                    
-                    //challenge message
-                    listItem += '<tr class="challenge-message challenge-field">';
-                    listItem += '<td><label>Challenge Message</label></td>';
-                    listItem += '<td><textarea class="regular-text challenge-message-input" style="width: 150px;">'+challengeMessage+'</textarea></td>';
-                    listItem += '</tr>';
-                    
-                    //challenge victory message
-                    listItem += '<tr class="challenge-victory-message challenge-field">';
-                    listItem += '<td><label>Challenge Vic. Message</label></td>';
-                    listItem += '<td><textarea class="regular-text challenge-victory-message-input" style="width: 150px;">'+challengeVictoryMessage+'</textarea></td>';
-                    listItem += '</tr>';
-
-                    //tag scope
-                    listItem += '<tr class="tag-scope">';
-                    listItem += '<td><label>Tag Scope</label></td>';
-                    listItem += selectElement(tagScope,'tag-scope-select',['Global','Board']);
-                    listItem += '</tr>';
-
-                    //field settings
-                    var fieldSettingsData = $('#idea-push-form-settings').attr('data');
-                    var fieldSettingsDataToArray = fieldSettingsData.split('|');
-
-                    fieldSettingsDataToArray = fieldSettingsDataToArray.filter(function(e){return e}); 
-
-                    listItem += '<tr class="field-settings">';
-                    listItem += '<td><label>Field Setting</label></td>';
-                    listItem += selectElement(fieldSettings,'field-settings-select',fieldSettingsDataToArray);
-                    listItem += '</tr>';
-
-                    //tag scope
-                    listItem += '<tr class="idea-scope">';
-                    listItem += '<td><label>Idea Scope</label></td>';
-                    listItem += selectElement(ideaScope,'idea-scope-select',['Global','Board']);
-                    listItem += '</tr>';
-
-                    //user edit/delete idea
-                    listItem += '<tr class="user-idea-edit-delete">';
-                    listItem += '<td><label>User Idea Edit/Delete</label></td>';
-                    listItem += selectElement(userIdeaEditDelete,'user-idea-edit-delete-select',['Yes','No']);
-                    listItem += '</tr>';
-
-                    //hide leaderboard
-                    listItem += '<tr class="hide-leaderboard">';
-                    listItem += '<td><label>Hide Leaderboard</label></td>';
-                    listItem += selectElement(hideLeaderboard,'hide-leaderboard-select',['Yes','No']);
-                    listItem += '</tr>';
-
-                    //multiple IP
-                    listItem += '<tr class="enable-multi-ips">';
-                    listItem += '<td><label>Enable Multi IP\'s</label></td>';
-                    listItem += selectElement(enableMultiIp,'enable-multi-ips-select',['No','Yes']);
-                    listItem += '</tr>';
-                    
-                }
-
-                
-                    
-        
-        
-                //copy shortcode and delete board
-                listItem += '<tr class="board-action-buttons">';
-                listItem += '<td colspan="2"><button style="margin-right:6px;" class="copy-board-shortcode button-secondary" data-clipboard-text="[ideapush board=&quot;'+termId+'&quot;]" data="'+termId+'">Copy Shortcode</button><button class="delete-board button-secondary-red" data="'+termId+'">Delete Board</button></td>';
-                listItem += '</tr>';
-        
-        
-                
-        
-        
-            listItem += '</table>'; 
-        listItem += '</li>';
-        
-        return listItem;
-        
-        
-    }
-    
 
     
     //deletes a board
@@ -654,7 +380,7 @@ jQuery(document).ready(function ($) {
     
     
     //clipboard function
-    new Clipboard('.copy-board-shortcode');
+    new ClipboardJS('.copy-board-shortcode');
     $('.wrap').on("click",".copy-board-shortcode",function(event) {
         event.preventDefault(); 
         
@@ -676,74 +402,68 @@ jQuery(document).ready(function ($) {
         
         //we need to get the respective values and separate by | and separate the arrays by ||
         
-        $('#board-settings li').each(function () {
-            
+        $('#board-settings li').each(function (index, element) {
+        
+            //get board id
             var boardId = $(this).attr('data');
-            var boardName = $(this).find('.board-name-input').val();
-            var voteThreshold = $(this).find('.vote-threshold-input').val();
-            var holdIdeas = $(this).find('.hold-ideas-select option:selected').text();
-            var showComments = $(this).find('.comments-select option:selected').text();
-            var showTags = $(this).find('.tags-select option:selected').text();
-            var showAttachments = $(this).find('.attachments-select option:selected').text();
-            var showBoardTitle = $(this).find('.board-title-select option:selected').text();
-            var showVoteTarget = $(this).find('.vote-target-select option:selected').text();
-            var guestAccess = $(this).find('.guest-access-select option:selected').text();
-            var downVoting = $(this).find('.down-voting-select option:selected').text();
-            var maxVotes = $(this).find('.max-votes-input').val();
-            var maxIdeas = $(this).find('.max-ideas-input').val();
-            var hideFromSearch = $(this).find('.hide-from-search-select option:selected').text();
-            var showTo = $(this).find('.show-board-to-select').val();
-            var pagination = $(this).find('.pagination-input').val();            
-            var enableChallenge = $(this).find('.enable-challenge-select option:selected').text();
-            var challengeVictory = $(this).find('.challenge-victory-select option:selected').text();
-            var challengeDate = $(this).find('.challenge-date-input').val();
-            var challengeTime = $(this).find('.challenge-time-input').val();
-            var challengeMessage = $(this).find('.challenge-message-input').val();
-            var challengeVictoryMessage = $(this).find('.challenge-victory-message-input').val();
-            var tagScope = $(this).find('.tag-scope-select option:selected').text();
-            var fieldSettings = $(this).find('.field-settings-select option:selected').text();
-            var ideaScope = $(this).find('.idea-scope-select option:selected').text();
-            var userIdeaEditDelete = $(this).find('.user-idea-edit-delete-select option:selected').text();
-            var hideLeaderboard = $(this).find('.hide-leaderboard-select option:selected').text();
-            var enableMultiIp = $(this).find('.enable-multi-ips-select option:selected').text();
+            var boardName = '';
             
-            
+            //start building of setting
+            var singleBoardSetting = boardId;
 
-            //get current date
-            var today = new Date();
-            var dd = today.getDate();
-            var mm = today.getMonth()+1; 
-            var yyyy = today.getFullYear();
+            //loop through the settings
+            var $this = $(this);
+            var $items = $this.find('.ideapush-board-setting-field');
 
-            if(dd<10) 
-            {
-                dd='0'+dd;
-            } 
+            //now next loop
+            $.each($items, function(index, element){
+                
+                //get the value
+                if($(this).is('select')){
+                    // var fieldValue = $(this).find("option:selected").text();
+                    var fieldValue = $(this).val(); 
+                } else {
+                    var fieldValue = $(this).val();    
+                }
 
-            if(mm<10) 
-            {
-                mm='0'+mm;
-            } 
+                //do specific logic for date
+                if($(this).hasClass('challenge-date-input') && fieldValue == ''){
+                    var today = new Date();
+                    var dd = today.getDate();
+                    var mm = today.getMonth()+1; 
+                    var yyyy = today.getFullYear();
 
-            //get current time
-            var currentTime = new Date().toLocaleTimeString('en-US', { hour12: false, hour: "numeric", minute: "numeric"});
+                    if(dd<10) {
+                        dd='0'+dd;
+                    } 
 
-            //add default values if no values
-            if(challengeDate == ''){
-                challengeDate = yyyy+'-'+mm+'-'+dd;    
-            }
+                    if(mm<10){
+                        mm='0'+mm;
+                    } 
 
-            if(challengeTime == ''){
-                challengeTime = currentTime;    
-            }
-            
-            
-            
-            var singleBoardSetting = boardId+'|'+boardName+'|'+voteThreshold+'|'+holdIdeas+'|'+showComments+'|'+showTags+'|'+showAttachments+'|'+showBoardTitle+'|'+showVoteTarget+'|'+guestAccess+'|'+downVoting+'|'+maxVotes+'|'+maxIdeas+'|'+hideFromSearch+'|'+showTo+'|'+pagination+'|'+enableChallenge +'|'+challengeVictory+'|'+challengeDate +'|'+challengeTime+'|'+challengeMessage+'|'+challengeVictoryMessage+'|'+tagScope+'|'+fieldSettings+'|'+ideaScope+'|'+userIdeaEditDelete+'|'+hideLeaderboard+'|'+enableMultiIp+ '^^^';
+                    fieldValue = yyyy+'-'+mm+'-'+dd; 
 
-            // console.log(singleBoardSetting);
+                }
 
-            
+                //do specific logic for time
+                if($(this).hasClass('challenge-time-input') && fieldValue == ''){
+
+                    fieldValue = new Date().toLocaleTimeString('en-US', { hour12: false, hour: "numeric", minute: "numeric"}); 
+
+                }  
+
+                //do board name
+                if($(this).hasClass('board-name-input')){
+                    boardName += fieldValue;
+                }
+
+                singleBoardSetting += '|'+fieldValue;
+
+            });
+
+
+            singleBoardSetting += '^^^';
+
             data += singleBoardSetting;
             
             var singleComparisonData = boardId+'|'+boardName+'^^^';
@@ -751,13 +471,19 @@ jQuery(document).ready(function ($) {
             comparisonData += singleComparisonData;
             
         });
-        
+
+
+        console.log(data);
+
         $('#idea_push_board_configuration').val(data);  
-        
+
+        var nonce = $('#board-settings').attr('data-nonce');
+
         //lets send off the comparison data to see if we need to delete any existing terms or rename them
         var data = {
             'action': 'taxonomy_save_routine',
             'comparisonData': comparisonData,
+            'nonce': nonce,
         };
 
         jQuery.post(ajaxurl, data, function (response) {
@@ -848,6 +574,7 @@ jQuery(document).ready(function ($) {
                     var fieldName = $(this).find('.custom-field-name').val();
                     var fieldOptions = $(this).find('.custom-field-options').val();
                     var fieldRequired = $(this).find('.custom-field-required').val();
+                    var fieldFilter = $(this).find('.custom-field-filter').val();
 
                     //remove any pipes in options        
                     fieldName.replace('|','');
@@ -876,10 +603,10 @@ jQuery(document).ready(function ($) {
                     if(errors == false){
                         
                         if(index === (amountOfRows - 1)){
-                            console.log('last row found');
-                            data += fieldType+'|'+fieldName+'|'+fieldOptions+'|'+fieldRequired;
+                            // console.log('last row found');
+                            data += fieldType+'|'+fieldName+'|'+fieldOptions+'|'+fieldRequired+'|'+fieldFilter;
                         } else {
-                            data += fieldType+'|'+fieldName+'|'+fieldOptions+'|'+fieldRequired+'||';
+                            data += fieldType+'|'+fieldName+'|'+fieldOptions+'|'+fieldRequired+'|'+fieldFilter+'||';
                         }
 
 
@@ -908,55 +635,6 @@ jQuery(document).ready(function ($) {
     }
 
 
-
-
-    
-    
-    
-    
-    function turnSettingIntoListItems(){
-        
-        var boardConfiguration = $('#idea_push_board_configuration').val();
-        
-        var dataToAppend = '';
-        
-        //turn the value into array
-        //if the board configuration contains ^^^ split by that value, otherwise split by the legacy ||
-        if( boardConfiguration.indexOf('^^^') !== -1 ){
-            var boardConfigurationArray = boardConfiguration.split('^^^');
-        } else {
-            var boardConfigurationArray = boardConfiguration.split('||');
-        }
-        
-        
-        //loop through array
-        for(var i =0; i<boardConfigurationArray.length;i++){
-            
-            //turn this value into array
-            var furtherSplit = boardConfigurationArray[i].split('|');
-            
-            //only append the data if the board has a name
-            
-            if(furtherSplit[0].length > 0){
-            
-                dataToAppend += createBoardSettingLineItem(furtherSplit[0],furtherSplit[1],furtherSplit[2],furtherSplit[3],furtherSplit[4],furtherSplit[5],furtherSplit[6],furtherSplit[7],furtherSplit[8],furtherSplit[9],furtherSplit[10],furtherSplit[11],furtherSplit[12],furtherSplit[13],furtherSplit[14],furtherSplit[15],furtherSplit[16],furtherSplit[17],furtherSplit[18],furtherSplit[19],furtherSplit[20],furtherSplit[21],furtherSplit[22],furtherSplit[23],furtherSplit[24],furtherSplit[25],furtherSplit[26],furtherSplit[27]);
-            }
-            
-        }
-        
-        //append data
-        $( "#board-settings" ).append(dataToAppend);
-        
-    }
-    //run on load
-    if($('#idea_push_board_configuration').length){
-        turnSettingIntoListItems();    
-    }
-    
-    
-    
-    
-    
     
     //adds shortcode button text to tinymce area  
     $('.ideapush_append_buttons_advanced').click(function () {
@@ -1031,17 +709,28 @@ jQuery(document).ready(function ($) {
                 }
   
             }
+
+            var translation = $('#report-translation');
+            var language_text = translation.attr('data-site-language');
             
-            google.charts.load('current', {'packages':['table']});
+            google.charts.load('current', {'packages':['table'], 'language': language_text});
             google.charts.setOnLoadCallback(drawTable);
 
             function drawTable() {
+
+                var translation = $('#report-translation');
+                 var name_text = translation.attr('data-name');
+                 var role_text = translation.attr('data-role');
+                 var ideas_created_text = translation.attr('data-ideas-created');
+                 var up_votes_text = translation.attr('data-up-votes');
+                 var down_votes_text = translation.attr('data-down-votes');
+
                 var data = new google.visualization.DataTable();
-                data.addColumn('string', 'Name');
-                data.addColumn('string', 'Role');
-                data.addColumn('number', 'Ideas Created');
-                data.addColumn('number', 'Up Votes');
-                data.addColumn('number', 'Down Votes');
+                data.addColumn('string', name_text);
+                data.addColumn('string', role_text);
+                data.addColumn('number', ideas_created_text);
+                data.addColumn('number', up_votes_text);
+                data.addColumn('number', down_votes_text);
                 data.addRows(
                     holdingArray     
             );
@@ -1091,27 +780,29 @@ jQuery(document).ready(function ($) {
 
                 console.log(separateDates);
 
-              google.charts.load('current', {'packages':['line']});
+            
+                var translation = $('#report-translation');
+                var language_text = translation.attr('data-site-language');
+
+              google.charts.load('current', {'packages':['line'], 'language': language_text});
               google.charts.setOnLoadCallback(drawChart);
 
               function drawChart() {
 
                   var data = new google.visualization.DataTable();
 
-                  data.addColumn('date', 'Date');
-                  data.addColumn('number', 'Ideas Created');
-                  data.addColumn('number', 'Up Votes');
-                  data.addColumn('number', 'Down Votes');
+                  var translation = $('#report-translation');
+                  var date_text = translation.attr('data-date');
+                  var ideas_created_text = translation.attr('data-ideas-created');
+                  var up_votes_text = translation.attr('data-up-votes');
+                  var down_votes_text = translation.attr('data-down-votes');
+
+                  data.addColumn('date', date_text);
+                  data.addColumn('number', ideas_created_text);
+                  data.addColumn('number', up_votes_text);
+                  data.addColumn('number', down_votes_text);
 
 
-//                data.addRows([
-//                  [new Date(2000,8,5),  1000,      400,      400],
-//                  [new Date(2000,8,6),  1170,      460,      500],
-//                  [new Date(2000,8,7),  660,       1120,      100],
-//                  [new Date(2000,9,2),  1030,      540,      900],
-//                  [new Date(2000,9,6),  1030,      540,      900]
-//                ]);
-                  
                   data.addRows(lineHoldingArray);
 
 
@@ -1294,40 +985,70 @@ jQuery(document).ready(function ($) {
     });
     
     
-    $('#wpbody').on("change", ".enable-challenge-select", function () {
-        
-        var selectValue = $(this).val();
-                
-        var parentContainer = $(this).parent().parent().parent();
-        
-        
-        if(selectValue == 'Yes'){
-            
-            parentContainer.find('.challenge-field').show(); 
-            
-        } else {
-            parentContainer.find('.challenge-field').hide();   
-        }
-        
-    });
+ 
     
-    
-    function hideAndShowChallengeFields(){
-        $('.enable-challenge-select').each(function () {
+
+
+
+
+
+
+
+
+
+
+    //do field dependencies
+    function doFieldDependcies(){
+        $( '#board-settings select' ).each(function( index ) {
+           
+            var isDependency = $(this).attr('data-dependencies');
             var selectValue = $(this).val();
-            var parentContainer = $(this).parent().parent().parent();
-            if(selectValue == 'Yes'){
 
-                parentContainer.find('.challenge-field').show(); 
+            if (typeof isDependency !== typeof undefined && isDependency !== false) {
 
-            } else {
-                parentContainer.find('.challenge-field').hide();   
-            }
 
-        });    
-        
+                var itemsToHide = isDependency.split(',');
+
+                $.each(itemsToHide, function( index, value ) {
+                    if(selectValue == 'Yes'){
+                        $('.'+value).show();
+                    } else {
+                        $('.'+value).hide();   
+                    }
+                });
+
+            }  
+            
+        });
     }
-    hideAndShowChallengeFields();
+    //run initially
+    doFieldDependcies();
+
+
+
+    //run on change
+    $('body').on('change','#board-settings select',function(event) {
+
+        var isDependency = $(this).attr('data-dependencies');
+        var selectValue = $(this).val();
+
+        if (typeof isDependency !== typeof undefined && isDependency !== false) {
+
+            var itemsToHide = isDependency.split(',');
+
+            $.each(itemsToHide, function( index, value ) {
+                if(selectValue == 'Yes'){
+                    $('.'+value).show();
+                } else {
+                    $('.'+value).hide();   
+                }
+            });
+
+        }
+
+    });
+
+
 
 
 
@@ -1422,15 +1143,26 @@ jQuery(document).ready(function ($) {
 
         $('.form-setting-pro-options li').each(function () {
             
-            if( $(this).find('.custom-field-type').val() == 'text' || $(this).find('.custom-field-type').val() == 'textarea'   || $(this).find('.custom-field-type').val() == 'video'     ){
+            if( 
+                $(this).find('.custom-field-type').val() == 'text' || 
+                $(this).find('.custom-field-type').val() == 'textarea' || 
+                $(this).find('.custom-field-type').val() == 'website' || 
+                $(this).find('.custom-field-type').val() == 'video' || 
+                $(this).find('.custom-field-type').val() == 'date' ||
+                $(this).find('.custom-field-type').val() == 'image'     
+            ){
                 $(this).find('.custom-field-options-container').hide();
                 $(this).find('.custom-field-required-container').show();
+                $(this).find('.custom-field-filter-container').hide();
             } else if($(this).find('.custom-field-type').val() == 'checkbox' || $(this).find('.custom-field-type').val() == 'radio') {
                 $(this).find('.custom-field-options-container').show();
                 $(this).find('.custom-field-required-container').show();
+                $(this).find('.custom-field-filter-container').hide();
             } else {
+                //this leaves the dropdown option
                 $(this).find('.custom-field-options-container').show();
                 $(this).find('.custom-field-required-container').hide();
+                $(this).find('.custom-field-filter-container').show();
             }
             
         });

@@ -488,12 +488,13 @@ h1 {
     -webkit-border-radius: 0px !important;
     border-radius: 50% !important;
     border: 0px !important;
-    height: 30px;
+    height: 30px !important;
 /*    outline: 2px solid #ccc !important;*/
     box-shadow: 0px 0px 4px 1px rgba(0,0,0,.3);
     line-height: 27px !important;
     font-size: 14px !important;
     text-indent: 3px !important;
+    width: 30px !important;
 }
 
 #ideapush_settings_form code {
@@ -617,21 +618,23 @@ h1 {
     padding: 10px;
     border-radius: 6px;
     margin-bottom: 10px;
-    width: max-content;
+    width: 346px;
+    max-width: 100%;
     display: inline-block;
     margin-right: 10px;
     vertical-align: top;
+    cursor: move;
+    z-index: 99999;
 }
 
 #board-settings label {
-    font-weight: 700;
+    font-weight: 600;
     color: #425f35;
     margin-right: 5px;
     vertical-align: top;
     padding-top: 6px !important;
     display: inline-block;
-    text-transform: uppercase;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 #board-settings table {
@@ -871,6 +874,7 @@ h1 {
 .form-setting-tools {
     display: inline-block;
     float: right;
+    padding-top: 5px;
 }
 
 .form-setting-tools i {
@@ -997,3 +1001,22 @@ h1 {
 
 .alertify .ok
 {background-color: #78c148 !important;}
+
+.idea_page_idea_push_settings .tippy-popper {
+    font-weight: bold;
+}
+
+
+.idea_page_idea_push_settings .tippy-content a {
+    color: #78c148;
+    text-decoration: none;
+}
+
+.idea_page_idea_push_settings .tippy-tooltip {
+    /* background-color: #e7f4df; */
+    box-shadow: 0px 0px 5px 0px rgba(0,0,0,.2);
+}
+
+fieldset.custom-field-update-field div {
+    display: block;
+}

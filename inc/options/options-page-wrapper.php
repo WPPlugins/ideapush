@@ -105,13 +105,13 @@ $options = get_option('idea_push_settings');
             
                                     if($ideapush_is_pro != "YES" && $ideapush_pro_features[$tabName][0] == "YES") {
                                         
-                                        settings_fields('licence');
-                                        do_settings_sections('licence');     
+                                        settings_fields('ip_licence');
+                                        do_settings_sections('ip_licence');     
                                         
                                     } else {
                                         
-                                        settings_fields($transformedTitle);
-                                        do_settings_sections($transformedTitle);  
+                                        settings_fields('ip_'.$transformedTitle);
+                                        do_settings_sections('ip_'.$transformedTitle);  
                                         
                                             
                                         if($ideapush_pro_features[$tabName][1] == "YES"){
@@ -158,7 +158,7 @@ $options = get_option('idea_push_settings');
 
     ?>
 
-    <form id="ideapush_settings_form" data-tab-memory="<?php echo $tabMemory; ?>" action="options.php" method="post">
+    <form id="ideapush_settings_form" data-tab-memory="<?php echo $tabMemory; ?>" action="options.php" method="post" novalidate>
        
         <div id="tabs" class="nav-tab-wrapper"> 
             <ul class="tab-titles">

@@ -5,8 +5,11 @@
 function idea_push_add_content_after_title( $content ) {
     if ( is_single() && 'idea' == get_post_type()) {
         
+        //enqueue scripts and styles
+        wp_enqueue_style(array('custom-frontend-style-ideapush','ideapush-font'));
+        wp_enqueue_script(array('alertify','custom-frontend-script-ideapush','scroll-reveal','read-more','custom-frontend-script-ideapush-pro'));
+
         //declare variables
-        
         $ideaId = get_the_ID();
         
         
@@ -29,7 +32,7 @@ function idea_push_add_content_after_title( $content ) {
             $currentUserRole = array();
         } else {
             $currentUserObject = get_user_by( 'id', $currentUserId);
-            $currentUserRole = $currentUserObject->roles;
+            $currentUserRole = apply_filters('idea_push_extend_role_permissions', $currentUserObject->roles);
         }
         
         if(in_array($showBoardTo, $currentUserRole) || $showBoardTo == "Everyone"){
@@ -45,6 +48,9 @@ function idea_push_add_content_after_title( $content ) {
             //get dialog text
             //login to vote title
             $custom_content .= '<div style="display: none;" id="dialog-login-to-vote" data="'.__( 'Please enter your name and email to vote', 'ideapush' ).'"></div>';
+
+            //login form
+            $custom_content .= '<div style="display: none;" id="create-user-form" data-first="'.__( 'First name', 'ideapush' ).'" data-last="'.__( 'Last name', 'ideapush' ).'" data-email="'.__( 'Email', 'ideapush' ).'" data-email-confirm="'.__( 'Confirm email', 'ideapush' ).'" data-password="'.__( 'Password', 'ideapush' ).'"></div>';
 
             //login to vote required fields
             $custom_content .= '<div style="display: none;" id="dialog-login-to-vote-required" data="'.__( 'Please ensure all fields are completed and a valid email is entered.', 'ideapush' ).'"></div>';
@@ -69,6 +75,9 @@ function idea_push_add_content_after_title( $content ) {
 
             //duplicate idea success
             $custom_content .= '<div style="display: none;" id="dialog-idea-duplicate-success" data="'.__( 'Idea successfully marked as duplicate', 'ideapush' ).'"></div>';
+
+            //buttons
+            $custom_content .= '<div style="display: none;" id="ok-cancel-buttons" data-submit="'.__( 'Submit', 'ideapush' ).'" data-cancel="'.__( 'Cancel', 'ideapush' ).'" data-yes="'.__( 'Yes', 'ideapush' ).'" data-no="'.__( 'No', 'ideapush' ).'"></div>';
 
 
             global $ideapush_is_pro;
@@ -164,26 +173,72 @@ function idea_push_single_page_below_title($ideaId){
         //get the boardId
         $boardId = idea_push_get_board_id_from_post_id($ideaId);
         
-        //get the board settings
-        $individualBoardSetting = idea_push_get_board_settings($boardId);
-        
-        //get the board name
-        $boardName = $individualBoardSetting[1];
-        
-        //get the idea title
-        $ideaTitle = get_the_title($ideaId);
-        
-        
-        
-        
-        $custom_content .= '<div class="idea-item-breadcrumbs">';
+        if($boardId !== false){
+            //get the board settings
+            $individualBoardSetting = idea_push_get_board_settings($boardId);
+            
+            //get the board name
+            $boardName = $individualBoardSetting[1];
 
-            $custom_content .= '<a href="'.$pageLinkOfPageThatHasShortcode.'">'.$boardName.'</a> <i class="fa fa-angle-right breadcrumb-divider" aria-hidden="true"></i>
+            $formSettings = $individualBoardSetting[23];
+            $currentOption = $options['idea_push_form_settings'];
+            // var_dump($currentOption);
+            if(strlen($currentOption) < 1){
+                $currentOption = '^^^^Default||| || || || || || || ||| ';
+            }
+            $explodedOptions = explode('^^^^',$currentOption);
 
- <a href="#">'.$ideaTitle.'</a>';        
+            foreach($explodedOptions as $formSetting){
 
-        $custom_content .= '</div>';    
+                $explodedSubOptions = explode('|||',$formSetting);
         
+                $settingName = $explodedSubOptions[0];
+        
+                if($settingName == $formSettings){
+                    $customFields = $explodedSubOptions[2];
+                }
+        
+            }  
+
+            
+
+
+
+
+            
+            //get the idea title
+            $ideaTitle = get_the_title($ideaId);
+            
+            
+            
+            
+            $custom_content .= '<div class="idea-item-breadcrumbs">';
+
+                $custom_content .= '<a href="'.$pageLinkOfPageThatHasShortcode.'">'.$boardName.'</a> <i class="ideapush-icon-Submit breadcrumb-divider"></i>
+
+    <a href="#">'.$ideaTitle.'</a>';        
+
+            $custom_content .= '</div>';   
+        
+        } //end board id check
+        
+    }
+
+    //do custom field work
+    $custom_field_array = array();
+
+    if($ideapush_is_pro == "YES" && isset($customFields)){
+        $individual_custom_fields = explode('||',$customFields);
+
+        foreach($individual_custom_fields as $customField){
+            $further_custom_field_info = explode('|',$customField);
+            if(array_key_exists(1,$further_custom_field_info)){
+                $field_type = $further_custom_field_info[0];
+                $field_name = $further_custom_field_info[1];
+                //i dont think we need to get any further info for now
+                $custom_field_array[$field_name] = $field_type;
+            }
+        }
     }
     
     
@@ -216,15 +271,15 @@ function idea_push_single_page_below_title($ideaId){
         $custom_content .= '<div class="idea-item-right-inner">';
         
             $custom_content .= idea_push_get_idea_meta(get_post($ideaId),$getStatus[0]->slug,$getBoardSettings);
-    
-            $custom_content .= idea_push_get_tags_and_attachments($ideaId);
-            
+            if(isset($boardId)){
+                $custom_content .= idea_push_get_tags_and_attachments($ideaId,$custom_field_array,$boardId);
+            }
         $custom_content .= '</div>';
     $custom_content .= '</div>';
 
-
+    
     //admin section below
-    if(current_user_can('administrator')){
+    if(current_user_can('administrator') || current_user_can('idea_push_manager')){
         $custom_content .= '<div class="idea-item-admin-functions">';
             //add admin stuff here
             $custom_content .= '<div class="idea-item-admin-functions-title-area">';
@@ -240,11 +295,11 @@ function idea_push_single_page_below_title($ideaId){
 
 
             $custom_content .= '<a class="idea-item-edit" href="'.get_edit_post_link().'">';
-                $custom_content .= '<i class="fa fa-pencil-square-o edit-idea-icon" aria-hidden="true"></i> '.__( 'Edit', 'ideapush' );
+                $custom_content .= '<i class="ideapush-icon-Edit edit-idea-icon" aria-hidden="true"></i> '.__( 'Edit', 'ideapush' );
             $custom_content .= '</a>';
 
             $custom_content .= '<a href="#" data="'.$ideaId.'" class="idea-item-delete">';
-                $custom_content .= '<i class="fa fa-trash-o delete-idea-icon" aria-hidden="true"></i> '.__( 'Delete', 'ideapush' );
+                $custom_content .= '<i class="ideapush-icon-Delete delete-idea-icon" aria-hidden="true"></i> '.__( 'Delete', 'ideapush' );
             $custom_content .= '</a>';
 
 
@@ -254,7 +309,7 @@ function idea_push_single_page_below_title($ideaId){
     }
 
     //do video
-    //show video if pro
+    //show video and image if pro
     if($ideapush_is_pro == "YES" && isset($options['idea_push_show_custom_fields'])){
 
         $custom_content .= '<div class="ideapush-video-section">';
@@ -278,6 +333,14 @@ function idea_push_single_page_below_title($ideaId){
                     $custom_content .= '<div class="idea-item-attachment-inline-youtube"><iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/'.$video_id.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
                 }
 
+                //this for shortened youtube videos
+                if(strpos(strtolower($value[0]), 'youtu.be') !== false){
+
+                    $video_id = str_replace('https://youtu.be/','',$value[0]);
+
+                    $custom_content .= '<div class="idea-item-attachment-inline-youtube"><iframe width="853" height="480" src="https://www.youtube-nocookie.com/embed/'.$video_id.'" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+                }
+
                 if(strpos(strtolower($value[0]), 'vimeo.com') !== false){
                     //do vimeo
                     $positionOfId = strpos ( $value[0] ,'vimeo.com/' );
@@ -287,6 +350,26 @@ function idea_push_single_page_below_title($ideaId){
 
                     $custom_content .= '<div class="idea-item-attachment-inline-vimeo" style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/'.$video_id.'" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>';
                 }
+
+                //do images
+                $actual_field_name = str_replace('ideapush-custom-field-','',$key);
+
+                if(is_array($custom_field_array) && array_key_exists($actual_field_name,$custom_field_array) && $custom_field_array[$actual_field_name] == 'image'){
+                    $image_url = wp_get_attachment_image_src( $value[0], 'full',false );
+
+                    if(!$image_url){
+                        $image_url = wp_get_attachment_url( $value[0] ); 
+
+                        $custom_content .= '<a class="idea-item-attachment-inline-file" target="_blank" href="'.$image_url.'">'.__('Download file','ideapush').'</a>';
+
+                    } else {
+                        $image_url = $image_url[0];
+                        $custom_content .= '<img class="idea-item-attachment-inline-image" src="'.$image_url.'">'; 
+                    }
+                }
+
+
+
 
             }    
         } 
@@ -322,20 +405,22 @@ add_action( 'wp_ajax_nopriv_below_title_header', 'idea_push_single_page_below_ti
 function idea_push_what_page_has_shortcode($ideaId) {
     
     $boardId = idea_push_get_board_id_from_post_id($ideaId);
-    
-    $shortcode = '[ideapush board="'.$boardId.'"]';
-    
-    
-    $pages = get_pages();
-    foreach($pages as $page) {
+
+    if($boardId !== false){
+        $shortcode = '[ideapush board="'.$boardId.'"]';
         
-        $pageId = $page->ID;    
-        $pageContent = $page->post_content;
-        $pageLink = get_permalink($pageId);
         
-        if(strpos($pageContent, $shortcode) !== false){
-            return $pageLink;
-            break;
+        $pages = get_pages();
+        foreach($pages as $page) {
+            
+            $pageId = $page->ID;    
+            $pageContent = $page->post_content;
+            $pageLink = get_permalink($pageId);
+            
+            if(strpos($pageContent, $shortcode) !== false){
+                return $pageLink;
+                break;
+            }
         }
     }
     

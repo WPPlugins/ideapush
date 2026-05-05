@@ -1,7 +1,7 @@
 <?php
 
-function idea_push_header_render_output($boardNumber,$showing){
-    
+function idea_push_header_render_output($boardNumber,$defaultShowing,$defaultStatus,$defaultTag,$defaultCustom){
+
     global $ideapush_is_pro;
     
     $individualBoardSetting = idea_push_get_board_settings($boardNumber);
@@ -18,6 +18,7 @@ function idea_push_header_render_output($boardNumber,$showing){
     $showVoteTarget = $individualBoardSetting[8];
     $guestAccess = $individualBoardSetting[9];
     $downVoting = $individualBoardSetting[10];
+    $formSettings = $individualBoardSetting[23];
     $multiIp = $individualBoardSetting[27];
     
     if(!isset($multiIp)){
@@ -28,48 +29,17 @@ function idea_push_header_render_output($boardNumber,$showing){
     
     //get options
     $options = get_option('idea_push_settings');
-    
-    //get query strings
-    //showing
-    $defaultShowing = $showing;   
-        
-    if(isset($_GET['status'])){
-        $defaultStatus = sanitize_text_field($_GET['status']);
-    } else {
-        $defaultStatus = 'open';    
-    }
-    
-    if(isset($_GET['tag'])){
-
-        $defaultTag = sanitize_text_field($_GET['tag']);
-
-        if($defaultTag == 'All'){
-            $defaultTag = 'all'; 
-        } else {
-            if(get_term_by( 'name', $defaultTag, 'tags') == false){
-                $defaultTag = get_term_by( 'name', 'BoardTag-'.$boardNumber.'-'.$defaultTag, 'tags');
-            } else {
-                $defaultTag = get_term_by( 'name', $defaultTag, 'tags');
-            }
-            $defaultTag = $defaultTag->term_id;
-        }
-
-    } else {
-        $defaultTag = 'all';    
-    }
-    
-    
-    
+ 
     $html = '';
     
     //filter
     $html .= '<div class="ideapush-idea-filter">';
 
-        $html .= '<span class="showing-text">'.__( 'Showing', 'ideapush' ).'</span>';
-        $html .= '<select data-user-id="'.$currentUserId.'" class="ideapush-sort">';
-
+        // $html .= '<span class="showing-text">'.__( 'Showing', 'ideapush' ).'</span>';
+        //do icon
+        $html .= '<i class="ideapush-icon-Sort"></i>';
         
-
+        $html .= '<select title="'.__( 'Sort Options', 'ideapush' ).'" data-user-id="'.$currentUserId.'" class="ideapush-sort">';
             $html .= '<option value="popular" '.idea_push_check_default_showing('popular',$defaultShowing).'>'.__( 'Popular', 'ideapush' ).'</option>';
             $html .= '<option value="recent" '.idea_push_check_default_showing('recent',$defaultShowing).'>'.__( 'Recent', 'ideapush' ).'</option>';
             $html .= '<option value="trending" '.idea_push_check_default_showing('trending',$defaultShowing).'>'.__( 'Trending', 'ideapush' ).'</option>';
@@ -80,28 +50,14 @@ function idea_push_header_render_output($boardNumber,$showing){
                 
                 $html .= '<option value="my-voted" '.idea_push_check_default_showing('my-voted',$defaultShowing).'>'.__( 'My Voted', 'ideapush' ).'</option>';
             }
-
-
-
         $html .= '</select>';
         
 
 
-
-
-
-
-
-
-
-
-
-
-
-        $html .= ' <span class="ideas-that-are-text">'.__( 'ideas that are', 'ideapush' ).'</span>';
-        $html .= '<select class="ideapush-status-filter">';
-
-    
+        // $html .= ' <span class="ideas-that-are-text">'.__( 'ideas that are', 'ideapush' ).'</span>';
+        $html .= '<i class="ideapush-icon-Filter"></i>';
+        $html .= '<select title="'.__( 'Sort By Status', 'ideapush' ).'" class="ideapush-status-filter">';
+        
             //declare the standard statuses    
             $statusOptions = array('open','reviewed','approved','declined','in-progress','completed','all-statuses');
      
@@ -139,55 +95,15 @@ function idea_push_header_render_output($boardNumber,$showing){
 
 
 
-
-
-
-    
-
         //now conditionally show the tags
         if($showTags == 'Yes'){
 
-
-            function idea_push_get_tags($boardId){
-
-                $args = array(
-                    'post_type' => 'idea',
-                    'post_status' => 'publish',
-                    'posts_per_page' => -1,
-                    'tax_query' => array(
-//                                            "relation" => "AND", // important apparently
-                        array(
-                            'taxonomy' => 'boards',
-                            'field'    => 'term_id',
-                            'terms'    => array($boardId)
-                        ),
-                        //if you want to get posts that below to a particular staus we could do that as well by uncommenting below and also adding the status parameter into this function
-//                                            array(
-//                                                'taxonomy' => 'status',
-//                                                'field'    => 'slug',
-//                                                'terms'    => array($status)
-//                                            ),
-                    )
-                );
-
-                $ideaPosts = get_posts($args);
-
-                $ideaPostsIds = wp_list_pluck($ideaPosts,'ID');
-
-                $ideaPostsFilter = wp_get_object_terms($ideaPostsIds, 'tags');
-
-                return $ideaPostsFilter;
-            }
+            // $html .= ' <span class="with-tags-text">'.__( 'with tags', 'ideapush' ).'</span>'; 
+            $html .= '<select title="'.__( 'Sort By Tag', 'ideapush' ).'" class="ideapush-tags-filter">';
 
 
 
-
-            $html .= ' <span class="with-tags-text">'.__( 'with tags', 'ideapush' ).'</span>'; 
-            $html .= '<select class="ideapush-tags-filter">';
-
-
-
-                $html .= '<option value="all">All</option>';
+                $html .= '<option value="all">'.__( 'All', 'ideapush' ).'</option>';
 
                 $tagTerms = idea_push_get_tags($boardId);
 
@@ -234,44 +150,120 @@ function idea_push_header_render_output($boardNumber,$showing){
     
         }
 
+        //show custom field dropdown filters
+        if($ideapush_is_pro == "YES"){
+
+            //turn the default values into an array
+            if(strlen($defaultCustom)>0){
+                $customFieldDefaultsTempArray = array();
+                $customFieldDefaultsExploded = explode('||',$defaultCustom);
+
+                foreach($customFieldDefaultsExploded as $customFieldDefaultField){
+                    $customFieldDefaultFieldOptions = explode('|',$customFieldDefaultField);
+                    $customFieldDefaultsTempArray[$customFieldDefaultFieldOptions[0]] = $customFieldDefaultFieldOptions[1];
+                }
+
+                $defaultCustom = $customFieldDefaultsTempArray;
+
+            } else {
+                $defaultCustom = array();
+            }
+
+            $currentOption = $options['idea_push_form_settings'];
+
+            if(strlen($currentOption) < 1){
+                $currentOption = '^^^^Default||| || || || || || || ||| ';
+            }
+        
+        
+            if(strpos($currentOption, '^^^^') !== false){
+                $explodedOptions = explode('^^^^',$currentOption);
+            } else {
+                $explodedOptions = explode('||||',$currentOption);   
+            }
+        
+            
+        
+            foreach($explodedOptions as $formSetting){
+        
+                $explodedSubOptions = explode('|||',$formSetting);
+        
+                $settingName = $explodedSubOptions[0];
+        
+                if($settingName == $formSettings){
+        
+                    $customFields = $explodedSubOptions[2];
+
+                    $explodedCustomFields = explode('||',$customFields);
+
+                    foreach($explodedCustomFields as $customField){
+
+                        //lets further explode things to get the field properties
+                        $customFieldProperty = explode('|',$customField);
+
+                        //only continue if we have a label
+                        if(array_key_exists(1,$customFieldProperty)){
+
+                            $fieldType = $customFieldProperty[0];
+                            $fieldLabel = $customFieldProperty[1];
+                            $fieldOptions = $customFieldProperty[2];
+                            $fieldRequired = $customFieldProperty[3];
+                            $fieldFilter = $customFieldProperty[4];
+                            $fieldOptionsArray = explode(',',$fieldOptions);
+
+                            //only continue if select and field is enabled for filtering
+                            if($fieldType == 'select' && $fieldFilter == 'yes'){
+
+                                $html .= '<select data="'.$fieldLabel.'" title="'.__('Sorty By','ideapush').' '.$fieldLabel.'" class="ideapush-custom-field-filter">';
+
+                                    //do initial 
+                                    //for now we are not going to offer any default functionality
+                                    if(array_key_exists($fieldLabel,$defaultCustom) && $defaultCustom[$fieldLabel] == 'all'){
+                                        $html .= '<option selected="selected" value="all">'.__($fieldLabel,'ideapush').'</option>'; 
+                                    } else {
+                                        $html .= '<option value="all">'.__($fieldLabel,'ideapush').'</option>'; 
+                                    }
+
+                                    
+
+                                    foreach($fieldOptionsArray as $option){
+
+                                        if(array_key_exists($fieldLabel,$defaultCustom) && $defaultCustom[$fieldLabel] == $option){
+                                            $html .= '<option selected="selected" value="'.$option.'">'.$option.'</option>';
+                                        } else {
+                                            $html .= '<option value="'.$option.'">'.$option.'</option>';
+                                        }
+
+                                        
+                                    }   
+
+                                
+                                $html .= '</select>';
+                            }
+                        }
+                    }
+
+
+
+
+        
+                }
+        
+            } 
+
+        }
+
+
+
+
     $html .= '</div>';
 
     //search
     $html .= '<div class="ideapush-idea-search">';
-        $html .= '<input class="ideapush-search-input" placeholder="Search"><i class="fa fa-search search-icon" aria-hidden="true"></i></input>';
+        $html .= '<input title="'.__( 'Search', 'ideapush' ).'" class="ideapush-search-input" placeholder="'.__( 'Search', 'ideapush' ).'"><i class="ideapush-icon-Search search-icon"></i></input>';
     $html .= '</div>';
 
 
-
-
-    //output suggested tags for pro users
-    //we are going to output this here as that way when new ideas are created those tags can be used in new ideas created
-    //because when we publish an idea we rerender the header
-    //here is where we will output tags
-    if($ideapush_is_pro == 'YES'){
-
-        //we need to get the actual existings tags    
-        $tagScope = $individualBoardSetting[22]; //can be either Board or Global
-
-        if(!isset($tagScope)){
-            $tagScope = 'Global';
-        }
-        
-        //output suggested tags
-        $html .= idea_push_output_suggested_tags($tagScope,$boardId);
-
-        //output suggested tags
-        //temporarily lets make the ideascope 'Board'
-        $ideaScope = $individualBoardSetting[24];
-        if(!isset($ideaScope)){
-            $ideaScope = 'Board';
-        }
-
-        //we want to output this anyway even if suggested ideas are disabled because we can use this for the duplicate idea feature
-        $html .= idea_push_output_suggested_ideas($ideaScope,$boardId);
-
-    }
-    
     return $html;
     
 }

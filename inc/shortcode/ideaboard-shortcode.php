@@ -1,7 +1,11 @@
 <?php
 // shortcode
 function idea_push_board_shortcode($atts) {
-    
+
+    //enqueue scripts and styles
+    wp_enqueue_style(array('custom-frontend-style-ideapush','ideapush-font'));
+    wp_enqueue_script(array('alertify','custom-frontend-script-ideapush','scroll-reveal','read-more','custom-frontend-script-ideapush-pro'));
+
     //get options
     $options = get_option('idea_push_settings');
     
@@ -10,76 +14,6 @@ function idea_push_board_shortcode($atts) {
 
     //set a default attribute for board
     $a = shortcode_atts(array('board' => ''),$atts);
-    
-
-
-
-    /**
-    * 
-    *
-    *
-    * Get the query strings and if there are no query strings setting the defaults set another value instead
-    */
-
-
-    //get query strings
-    if(isset($_GET['showing'])){
-        $defaultShowing = sanitize_text_field($_GET['showing']);
-    } else {
-        $defaultShowing = 'popular';    
-    }
-
-
-
-
-
-
-
-
-    
-    if(isset($_GET['status'])){
-        $defaultStatus = sanitize_text_field($_GET['status']);
-    } else {
-        $defaultStatus = 'open';    
-    }
-
-    if(isset($_GET['tag'])){
-        $defaultTag = sanitize_text_field($_GET['tag']);
-
-        //now lets get the tag id from the name
-        //first we are going to check with a board prefix and if this fails get it without
-
-        if($defaultTag == 'All'){
-            $defaultTag = 'all'; 
-        } else {
-
-            if(get_term_by( 'name', $defaultTag, 'tags') == false){
-                $defaultTag = get_term_by( 'name', 'BoardTag-'.$a['board'].'-'.$defaultTag, 'tags');
-            } else {
-                $defaultTag = get_term_by( 'name', $defaultTag, 'tags');
-            }
-    
-            $defaultTag = $defaultTag->term_id;
-
-        }
-
-    } else {
-        $defaultTag = 'all';    
-    }
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
     
     
     //only do something if the board property is populated
@@ -106,6 +40,8 @@ function idea_push_board_shortcode($atts) {
             $downVoting = $individualBoardSetting[10];
             $showBoardTo = $individualBoardSetting[14];
             $formSettings = $individualBoardSetting[23];
+            $defaultShowingSetting = $individualBoardSetting[28];
+            $defaultStatusSetting = $individualBoardSetting[29];
             
             $multiIp = 'No';
 
@@ -118,11 +54,76 @@ function idea_push_board_shortcode($atts) {
                 $challengeMessage = $individualBoardSetting[20];
                 $challengeVictoryMessage = $individualBoardSetting[21];  
                 $hideLeaderboard = $individualBoardSetting[26];
-                $multiIp = $individualBoardSetting[27];    
+                $multiIp = $individualBoardSetting[27]; 
+                $enableVoteBank = $individualBoardSetting[30];    
+                $hideCommentsWidget = $individualBoardSetting[31];
             }
             
+
+            //set the defaults for the filters
+            //first we will get the query string, if this is not set we will get the option, if this doesn't exist we will set a default value
+
+            if(isset($_GET['showing'])){
+                $defaultShowing = sanitize_text_field($_GET['showing']);
+            } elseif(isset($defaultShowingSetting) && strlen($defaultShowingSetting)>0){
+
+                $defaultShowingSetting = strtolower($defaultShowingSetting);
+                $defaultShowingSetting = str_replace(" ", "-", $defaultShowingSetting);
+                $defaultShowing = $defaultShowingSetting; 
+
+            } else {
+                $defaultShowing = 'popular';    
+            }
+
+
+            if(isset($_GET['status'])){
+                $defaultStatus = sanitize_text_field($_GET['status']);
+            } elseif(isset($defaultStatusSetting) && strlen($defaultStatusSetting)>0){
+
+                $defaultStatusSetting = strtolower($defaultStatusSetting);
+                $defaultStatusSetting = str_replace(" ", "-", $defaultStatusSetting);
+                $defaultStatus = $defaultStatusSetting; 
+
+            } else {
+                $defaultStatus = 'open';    
+            }
+
+
+            if(isset($_GET['tag'])){
+                $defaultTag = sanitize_text_field($_GET['tag']);
+
+                //now lets get the tag id from the name
+                //first we are going to check with a board prefix and if this fails get it without
+
+                if($defaultTag == 'All'){
+                    $defaultTag = 'all'; 
+                } else {
+
+                    if(get_term_by( 'name', $defaultTag, 'tags') == false){
+                        $defaultTag = get_term_by( 'name', 'BoardTag-'.$a['board'].'-'.$defaultTag, 'tags');
+                    } else {
+                        $defaultTag = get_term_by( 'name', $defaultTag, 'tags');
+                    }
             
+                    $defaultTag = $defaultTag->term_id;
+
+                }
+
+            } else {
+                $defaultTag = 'all';    
+            }
+
+
+
+
+            //do default custom fields - nothing to do for not
+            if(isset($_GET['custom'])){
+                $defaultCustomFields = sanitize_text_field($_GET['custom']);
+            } else {
+                $defaultCustomFields = '';
+            }
             
+
             
             //lets call this function once and use throughout
             //this function will reutn the user id or false
@@ -136,12 +137,9 @@ function idea_push_board_shortcode($atts) {
             //checking whether the user exists or not
             if($currentUserId !== false){
                 $currentUserObject = get_user_by( 'id', $currentUserId);
-                $currentUserRole = $currentUserObject->roles;
-                
-                //echo 'The user roles are: '.implode(",", $currentUserRole).'</br>'; 
-                
+                $currentUserRole = apply_filters('idea_push_extend_role_permissions', $currentUserObject->roles);
+
                 //the error is saying the currentuserrole is not an array and it's null
-                
                 if(in_array($showBoardTo, $currentUserRole)){
                     $userRoleCheck = true;
                 } else {
@@ -161,41 +159,16 @@ function idea_push_board_shortcode($atts) {
                 //lets create our holding variable
                 $html = '';
 
-                $primaryColor = esc_html($options['idea_push_primary_link_colour']);
+                $html .= idea_push_output_styles();
 
-                //lets output some css
-                $html .= '<style>
+                //we need to output whether we are rendering HTML - this is used by the search and replace functionality
+                if( isset($options['idea_push_render_html']) ){
+                    $render_html_search_help = 'true';
+                } else {
+                    $render_html_search_help = 'false';  
+                }
 
-
-                .ideapush-container i, .ideapush-container a, .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover, .ideapush-dialog .close-button, .ideapush-dialog-image .close-button, .idea-page-number.active,.idea-page-number:hover
-                {color: '.$primaryColor.';}
-
-
-
-
-                .ideapush-container .idea-item-tag:hover, .ideapush-container .idea-item-file:hover, .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus, .ideapush-dialog .close-button, .ideapush-dialog-image .close-button, .idea-page-number.active,.idea-page-number:hover, .ideapush-container .challenge-message-box
-                {border-color: '.$primaryColor.';}
-
-
-
-                .submit-new-idea,.submit-new-idea:hover,.submit-new-idea:focus, .update-user-profile,.update-user-profile:hover,.update-user-profile:focus, .ideapush-dialog .ui-button,.ideapush-dialog .ui-button:hover,.ideapush-dialog .ui-button:focus, .admin-star-outer,.admin-star-outer-large, .create-idea-form-reveal,.create-idea-form-reveal:hover,.create-idea-form-reveal:focus, .ideapush-container .challenge-message-box
-                {background-color: '.$primaryColor.';}
-
-                .alertify .cancel
-                {color: '.$primaryColor.' !important;}
-
-                .alertify .ok, .alertify .cancel
-                {border-color: '.$primaryColor.' !important;}
-
-                .alertify .ok
-                {background-color: '.$primaryColor.' !important;}
-
-
-                </style>';
-
-
-
-                $html .= '<div class="ideapush-container" data="'.esc_attr($boardId).'">';
+                $html .= '<div class="ideapush-container" data="'.esc_attr($boardId).'" data-render-html="'.$render_html_search_help.'">';
 
                     //header
                     $html .= '<div class="ideapush-container-header">';
@@ -208,8 +181,8 @@ function idea_push_board_shortcode($atts) {
 
                         //board target
                         //only show board title if it is nominated in the settings
-                        if($showVoteTarget == 'Yes'){
-                            $html .= '<div class="ideapush-vote-target">'.__( 'Get your idea to', 'ideapush' ).' '.esc_html($voteThreshold).' '.__( 'to be reviewed', 'ideapush' ).'</div>';    
+                        if($showVoteTarget == 'Yes'){                            
+                            $html .= '<div class="ideapush-vote-target">'.sprintf(__('Get your idea to %d to be reviewed','ideapush'),$voteThreshold).'</div>'; 
                         }
 
                 
@@ -237,10 +210,15 @@ function idea_push_board_shortcode($atts) {
                             if($ideapush_is_pro == 'YES' && isset($enableChallenge) && $enableChallenge == 'Yes' && strtotime(current_time('mysql')) > strtotime($challengeDate.' '.$challengeTime.':00') ){
                                 $html .= idea_push_challenge_victory_message($individualBoardSetting);  
                             }
+
+                            //show vote bank box   
+                            if($ideapush_is_pro == 'YES' && isset($enableVoteBank) && $enableVoteBank == 'Yes' && $currentUserId !== false){
+                                $html .= idea_push_vote_bank_message($currentUserId);  
+                            }
                             
 
                             //fetch header
-                            $html .= idea_push_header_render_output($a['board'],$defaultShowing);
+                            $html .= idea_push_header_render_output($a['board'],$defaultShowing,$defaultStatus,$defaultTag,$defaultCustomFields);
 
 
                         $html .= '</div>'; //end header
@@ -249,7 +227,7 @@ function idea_push_board_shortcode($atts) {
                         //dynamic data
                         $html .= '<ul class="dynamic-idea-listing" data="'.esc_attr($boardId).'">';
 
-                            $html .= idea_push_list_items($boardId,$defaultShowing,$defaultStatus,$defaultTag);
+                            $html .= idea_push_list_items($boardId,$defaultShowing,$defaultStatus,$defaultTag,$defaultCustomFields);
 
                         $html .= '</ul>';
 
@@ -318,6 +296,11 @@ function idea_push_board_shortcode($atts) {
                                     if($hideLeaderboard !== 'Yes'){
                                         $html .= idea_push_leader_board_render_output($a['board']); 
                                     }
+
+
+                                    if($hideCommentsWidget !== 'Yes'){
+                                        $html .= idea_push_comments_widget_render_output($a['board']); 
+                                    }
                                 }
 
                             $html .= '</div>'; //end container    
@@ -334,44 +317,12 @@ function idea_push_board_shortcode($atts) {
 
 
                 //output dialogs
-                //published dialog
-                $html .= '<div style="display: none;" id="dialog-idea-published" data="'.__( 'Idea submitted successfully, now showing your ideas', 'ideapush' ).'"></div>';
-
-                //reviewed dialog
-                $html .= '<div style="display: none;" id="dialog-idea-reviewed" data="'.__( 'Your idea has been submitted and will be reviewed soon', 'ideapush' ).'"></div>';
-
-                //recaptcha fail dialog
-                $html .= '<div style="display: none;" id="dialog-recaptcha-fail" data="'.__( 'Please make sure the reCAPTCHA is validated and all fields are completed', 'ideapush' ).'"></div>';
-                
-                //math fail dialog
-                $html .= '<div style="display: none;" id="dialog-math-fail" data="'.__( 'You did not enter in a correct math value', 'ideapush' ).'"></div>';
-                
-                //honey fail dialog
-                $html .= '<div style="display: none;" id="dialog-honey-fail" data="'.__( 'It looks like you could be a robot, or alternatively please turn off any form autofill you have setup', 'ideapush' ).'"></div>';
-
-                //file fail dialog
-                $html .= '<div style="display: none;" id="dialog-file-fail" data="'.__( 'Please make sure all fields are completed', 'ideapush' ).'"></div>';
-
-                //attachment fail dialog
-                $html .= '<div style="display: none;" id="dialog-attachment-fail" data="'.__( 'Please make sure all fields are completed', 'ideapush' ).'"></div>';
-
-                //login to vote title
-                $html .= '<div style="display: none;" id="dialog-login-to-vote" data="'.__( 'Please enter your name and email to vote', 'ideapush' ).'"></div>';
-
-                //login to vote required fields
-                $html .= '<div style="display: none;" id="dialog-login-to-vote-required" data="'.__( 'Please ensure all fields are completed and a valid email is entered.', 'ideapush' ).'"></div>';
 
                 //vote limit dialog
                 $html .= '<div style="display: none;" id="dialog-no-vote" data="'.__( 'You have reached your daily vote limit or voting has been disabled on this board.', 'ideapush' ).'"></div>';
 
                 //idea limit dialog
                 $html .= '<div style="display: none;" id="dialog-no-idea" data="'.__( 'You have reached your daily idea creation limit or idea creation has been disabled on this board.', 'ideapush' ).'"></div>';
-                
-                //existing account
-                $html .= '<div style="display: none;" id="dialog-existing-account" data="'.__( 'An account already exists with this email, please login to associate the idea with your existing account.', 'ideapush' ).'"></div>';
-                
-                //user profile error
-                $html .= '<div style="display: none;" id="dialog-user-profile-error" data="'.__( 'Please ensure a first and last is completed and your email is a valid email.', 'ideapush' ).'"></div>';
 
                 //user delete idea dialog
                 $html .= '<div style="display: none;" id="dialog-idea-delete" data="'.__( 'Are you sure you want to delete this idea?', 'ideapush' ).'"></div>';
@@ -390,6 +341,15 @@ function idea_push_board_shortcode($atts) {
 
                 //duplicate idea success
                 $html .= '<div style="display: none;" id="dialog-idea-duplicate-success" data="'.__( 'Idea successfully marked as duplicate', 'ideapush' ).'"></div>';
+
+                //login form
+                $html .= '<div style="display: none;" id="create-user-form" data-first="'.__( 'First name', 'ideapush' ).'" data-last="'.__( 'Last name', 'ideapush' ).'" data-email="'.__( 'Email', 'ideapush' ).'" data-email-confirm="'.__( 'Confirm email', 'ideapush' ).'" data-password="'.__( 'Password', 'ideapush' ).'"></div>';
+
+                //duplicate idea
+                $html .= '<div style="display: none;" id="duplicate-idea-placeholder" data="'.__( 'Enter original idea title here', 'ideapush' ).'"></div>';
+
+                //buttons
+                $html .= '<div style="display: none;" id="ok-cancel-buttons" data-submit="'.__( 'Submit', 'ideapush' ).'" data-cancel="'.__( 'Cancel', 'ideapush' ).'" data-yes="'.__( 'Yes', 'ideapush' ).'" data-no="'.__( 'No', 'ideapush' ).'"></div>';
 
 
                 return $html;
